@@ -1,0 +1,352 @@
+{
+  "models": {
+    "XGBoost \u2014 GRS": {
+      "auc": 0.695,
+      "auc_ci": [
+        0.6718,
+        0.7186
+      ],
+      "pr_auc": 0.3614,
+      "pr_auc_ci": [
+        0.3213,
+        0.4018
+      ],
+      "brier": 0.1483,
+      "base_rate": 0.2005
+    },
+    "XGBoost, theory-monotone": {
+      "auc": 0.6219,
+      "auc_ci": [
+        0.598,
+        0.6439
+      ],
+      "pr_auc": 0.2764,
+      "pr_auc_ci": [
+        0.2466,
+        0.3103
+      ],
+      "brier": 0.1584,
+      "base_rate": 0.2005
+    },
+    "Explainable Boosting Machine": {
+      "auc": 0.6832,
+      "auc_ci": [
+        0.6607,
+        0.7053
+      ],
+      "pr_auc": 0.3365,
+      "pr_auc_ci": [
+        0.3021,
+        0.3748
+      ],
+      "brier": 0.1498,
+      "base_rate": 0.2005
+    },
+    "Logistic regression": {
+      "auc": 0.6095,
+      "auc_ci": [
+        0.5847,
+        0.634
+      ],
+      "pr_auc": 0.2572,
+      "pr_auc_ci": [
+        0.2281,
+        0.2899
+      ],
+      "brier": 0.1576,
+      "base_rate": 0.2005
+    },
+    "Baseline: size + verbosity": {
+      "auc": 0.5965,
+      "auc_ci": [
+        0.5667,
+        0.6239
+      ],
+      "pr_auc": 0.2608,
+      "pr_auc_ci": [
+        0.2338,
+        0.2971
+      ],
+      "brier": 0.1575,
+      "base_rate": 0.2005
+    }
+  },
+  "delta_auc_grs_vs_logit_ci": [
+    0.0529,
+    0.1182
+  ],
+  "permutation_test": {
+    "null_auc_mean": 0.4959,
+    "null_auc_95pct": 0.5199,
+    "observed_auc": 0.695,
+    "p_value": 0.009900990099009901
+  },
+  "temporal_holdout": {
+    "train": "FY22-23..FY24-25",
+    "test": "FY25-26",
+    "n_train": 2717,
+    "n_test": 1054,
+    "auc": 0.6929,
+    "pr_auc": 0.3702
+  },
+  "ablation": {
+    "Linguistic quality": {
+      "auc_without": 0.628,
+      "delta_auc": -0.067,
+      "auc_alone": 0.6626
+    },
+    "Consistency": {
+      "auc_without": 0.694,
+      "delta_auc": -0.001,
+      "auc_alone": 0.5439
+    },
+    "Data integrity": {
+      "auc_without": 0.6789,
+      "delta_auc": -0.0161,
+      "auc_alone": 0.6045
+    },
+    "Assurance": {
+      "auc_without": 0.6932,
+      "delta_auc": -0.0018,
+      "auc_alone": 0.5112
+    },
+    "Controls": {
+      "auc_without": 0.6852,
+      "delta_auc": -0.0098,
+      "auc_alone": 0.5135
+    }
+  },
+  "shap_global_top": {
+    "intensity_mismatch": 0.31380000710487366,
+    "cb_specificity": 0.24469999969005585,
+    "hedge_density": 0.21389999985694885,
+    "puffery_density": 0.1770000010728836,
+    "log_turnover": 0.1712000072002411,
+    "specificity_index": 0.16599999368190765,
+    "aspiration_density": 0.1453000009059906,
+    "vagueness_ratio": 0.12950000166893005,
+    "verbatim_carryover": 0.10920000076293945,
+    "high_impact": 0.10339999943971634
+  },
+  "shap_top_interactions": [
+    {
+      "a": "intensity_mismatch",
+      "b": "log_turnover",
+      "mean_abs": 0.0528
+    },
+    {
+      "a": "intensity_mismatch",
+      "b": "high_impact",
+      "mean_abs": 0.0473
+    },
+    {
+      "a": "hedge_density",
+      "b": "intensity_mismatch",
+      "mean_abs": 0.0468
+    },
+    {
+      "a": "puffery_density",
+      "b": "log_turnover",
+      "mean_abs": 0.0448
+    },
+    {
+      "a": "specificity_index",
+      "b": "puffery_density",
+      "mean_abs": 0.0377
+    },
+    {
+      "a": "cb_specificity",
+      "b": "intensity_mismatch",
+      "mean_abs": 0.0357
+    },
+    {
+      "a": "vagueness_ratio",
+      "b": "aspiration_density",
+      "mean_abs": 0.0344
+    },
+    {
+      "a": "specificity_index",
+      "b": "cb_specificity",
+      "mean_abs": 0.0336
+    }
+  ],
+  "interaction_share_of_attribution": 0.4408,
+  "explanation_agreement_kendall": {
+    "SHAP": {
+      "SHAP": 1.0,
+      "EBM": 0.81,
+      "Permutation": 0.688,
+      "Logit |\u03b2|": 0.065
+    },
+    "EBM": {
+      "SHAP": 0.81,
+      "EBM": 1.0,
+      "Permutation": 0.706,
+      "Logit |\u03b2|": 0.238
+    },
+    "Permutation": {
+      "SHAP": 0.688,
+      "EBM": 0.706,
+      "Permutation": 1.0,
+      "Logit |\u03b2|": 0.134
+    },
+    "Logit |\u03b2|": {
+      "SHAP": 0.065,
+      "EBM": 0.238,
+      "Permutation": 0.134,
+      "Logit |\u03b2|": 1.0
+    }
+  },
+  "top5_consensus": [
+    "cb_specificity",
+    "log_turnover"
+  ],
+  "shap_fold_stability_spearman": {
+    "mean": 0.9391,
+    "min": 0.9221
+  },
+  "faithfulness": {
+    "auc_after_removing_top5_shap": 0.6014,
+    "auc_after_removing_random5": 0.6794,
+    "curve_shap": [
+      0.695,
+      0.6649,
+      0.6477,
+      0.6203,
+      0.6078,
+      0.6014,
+      0.574,
+      0.5574,
+      0.5309,
+      0.5252,
+      0.5237
+    ],
+    "curve_random": [
+      0.695,
+      0.6906,
+      0.6847,
+      0.6848,
+      0.683,
+      0.6794,
+      0.6807,
+      0.6764,
+      0.6755,
+      0.6647,
+      0.6495
+    ]
+  },
+  "grs_bands": {
+    "Low": {
+      "n": 1882,
+      "decoupled_rate": 0.1126
+    },
+    "Moderate": {
+      "n": 1130,
+      "decoupled_rate": 0.231
+    },
+    "High": {
+      "n": 567,
+      "decoupled_rate": 0.3369
+    },
+    "Critical": {
+      "n": 192,
+      "decoupled_rate": 0.4792
+    }
+  },
+  "lift_top_decile": 2.173,
+  "triage_top20_recall": 0.3743,
+  "external_validity_broken_promise": {
+    "n": 2149,
+    "base_rate": 0.382,
+    "auc_grs": 0.4974,
+    "auc_grs_ci": [
+      0.4752,
+      0.5232
+    ],
+    "broken_rate_by_grs_quintile": [
+      0.393,
+      0.393,
+      0.3619,
+      0.3698,
+      0.3925
+    ],
+    "logit_or_per_10pts": 0.9927,
+    "logit_p": 0.6492557316082486,
+    "controlled_logit": {
+      "n": 1354,
+      "or_per_10pts": 1.0072,
+      "p": 0.7346901508276573,
+      "or_current_trend_z": 0.8793,
+      "p_current_trend": 2.7727979020344185e-05
+    }
+  },
+  "persistence": {
+    "n": 2513,
+    "auc_grs_for_next_year_decoupled": 0.6256,
+    "or_per_10pts_controlling_current_label": 1.0835,
+    "p": 3.5392976630499294e-05,
+    "next_year_decoupled_rate_by_grs_quintile": [
+      0.0972,
+      0.1849,
+      0.2187,
+      0.276,
+      0.3002
+    ]
+  },
+  "calibration": {
+    "brier": 0.1483,
+    "max_abs_gap": 0.0515
+  },
+  "counterfactuals": {
+    "n_cases": 189,
+    "share_reaching_below_threshold": 0.8466,
+    "median_changes": 2.0,
+    "most_common_first_change": {
+      "puffery_density": 85,
+      "hedge_density": 58,
+      "specificity_index": 35
+    }
+  },
+  "local_cases": [
+    {
+      "company": "PTC Industries Limited",
+      "fy": "FY2022-23",
+      "GRS": 100.0,
+      "drivers": "log_turnover (+1.31); hedge_density (+0.91); baseline_share (+0.41)"
+    },
+    {
+      "company": "Nahar Spinning Mills Limited",
+      "fy": "FY2024-25",
+      "GRS": 47.2,
+      "drivers": "aspiration_density (+0.12); cb_specificity (+0.10); vagueness_ratio (+0.10)"
+    },
+    {
+      "company": "PC Jeweller Limited",
+      "fy": "FY2025-26",
+      "GRS": 0.1,
+      "drivers": "verbatim_carryover (+0.04); boilerplate_share (+0.04); claim_contradiction_rate (+0.01)"
+    }
+  ],
+  "grs_by_sector_mean": {
+    "Agri & Food": 54.5,
+    "Automobiles & Components": 54.5,
+    "Capital Goods": 49.6,
+    "Cement & Building Materials": 53.5,
+    "Chemicals & Plastics": 48.8,
+    "Construction & Real Estate": 46.9,
+    "Electrical & Electronics": 48.0,
+    "Financial Services": 42.9,
+    "IT, Telecom & Media": 47.5,
+    "Metals & Mining Products": 51.8,
+    "Oil, Gas & Mining": 50.6,
+    "Other Manufacturing": 46.8,
+    "Pharma & Healthcare": 52.5,
+    "Power & Utilities": 51.4,
+    "Services (Other)": 54.0,
+    "Textiles & Apparel": 53.5,
+    "Trade & Retail": 50.1,
+    "Transport & Logistics": 54.3,
+    "Unclassified": 66.5
+  },
+  "grs_sector_kruskal_p": 6.81215343188184e-06
+}

@@ -1,0 +1,952 @@
+{
+  "coverage": {
+    "filings_total": 4713,
+    "firms_total": 1382,
+    "balanced_panel_firms": 942,
+    "filings_by_fy": {
+      "FY22-23": 1076,
+      "FY23-24": 1178,
+      "FY24-25": 1227,
+      "FY25-26": 1232
+    },
+    "sectors": 19,
+    "text_sentences_env": 163961,
+    "analysis_sample_filings": 3771,
+    "analysis_sample_firms": 1211
+  },
+  "disclosure_trends": {
+    "median_by_fy": {
+      "env_words": {
+        "FY22-23": 514.0,
+        "FY23-24": 584.0,
+        "FY24-25": 660.0,
+        "FY25-26": 756.0
+      },
+      "n_claims": {
+        "FY22-23": 6.0,
+        "FY23-24": 7.0,
+        "FY24-25": 9.0,
+        "FY25-26": 10.0
+      },
+      "claim_share": {
+        "FY22-23": 0.24,
+        "FY23-24": 0.245,
+        "FY24-25": 0.261,
+        "FY25-26": 0.268
+      },
+      "specificity_index": {
+        "FY22-23": 0.0,
+        "FY23-24": 0.0,
+        "FY24-25": 0.071,
+        "FY25-26": 0.078
+      },
+      "vagueness_ratio": {
+        "FY22-23": 0.417,
+        "FY23-24": 0.429,
+        "FY24-25": 0.429,
+        "FY25-26": 0.438
+      },
+      "commitment_share": {
+        "FY22-23": 0.421,
+        "FY23-24": 0.421,
+        "FY24-25": 0.416,
+        "FY25-26": 0.382
+      },
+      "commit_unquantified": {
+        "FY22-23": 0.909,
+        "FY23-24": 0.913,
+        "FY24-25": 0.896,
+        "FY25-26": 0.889
+      },
+      "boilerplate_share": {
+        "FY22-23": 0.0,
+        "FY23-24": 0.0,
+        "FY24-25": 0.0,
+        "FY25-26": 0.0
+      },
+      "verbatim_carryover": {
+        "FY22-23": null,
+        "FY23-24": 0.2,
+        "FY24-25": 0.229,
+        "FY25-26": 0.2
+      },
+      "baseline_share": {
+        "FY22-23": 0.0,
+        "FY23-24": 0.0,
+        "FY24-25": 0.0,
+        "FY25-26": 0.0
+      },
+      "hedge_density": {
+        "FY22-23": 0.146,
+        "FY23-24": 0.259,
+        "FY24-25": 0.237,
+        "FY25-26": 0.216
+      },
+      "puffery_density": {
+        "FY22-23": 0.543,
+        "FY23-24": 0.598,
+        "FY24-25": 0.663,
+        "FY25-26": 0.535
+      }
+    },
+    "balanced_panel_FY23_vs_FY26": {
+      "env_words": {
+        "n": 935,
+        "median_first": 512.0,
+        "median_last": 813.0,
+        "share_firms_increase": 0.773,
+        "wilcoxon_p": 1.5635231244057898e-77
+      },
+      "n_claims": {
+        "n": 935,
+        "median_first": 6.0,
+        "median_last": 10.0,
+        "share_firms_increase": 0.695,
+        "wilcoxon_p": 1.5012350821184202e-68
+      },
+      "claim_share": {
+        "n": 935,
+        "median_first": 0.24,
+        "median_last": 0.269,
+        "share_firms_increase": 0.571,
+        "wilcoxon_p": 3.305230141307509e-12
+      },
+      "specificity_index": {
+        "n": 884,
+        "median_first": 0.0,
+        "median_last": 0.09,
+        "share_firms_increase": 0.411,
+        "wilcoxon_p": 1.505033882722351e-05
+      },
+      "vagueness_ratio": {
+        "n": 884,
+        "median_first": 0.413,
+        "median_last": 0.432,
+        "share_firms_increase": 0.471,
+        "wilcoxon_p": 0.14810951586938317
+      },
+      "commitment_share": {
+        "n": 935,
+        "median_first": 0.421,
+        "median_last": 0.386,
+        "share_firms_increase": 0.391,
+        "wilcoxon_p": 1.3827922631591325e-11
+      },
+      "commit_unquantified": {
+        "n": 917,
+        "median_first": 0.909,
+        "median_last": 0.875,
+        "share_firms_increase": 0.305,
+        "wilcoxon_p": 1.1827210060592073e-10
+      },
+      "boilerplate_share": {
+        "n": 935,
+        "median_first": 0.0,
+        "median_last": 0.0,
+        "share_firms_increase": 0.071,
+        "wilcoxon_p": 0.00032794590335055495
+      },
+      "baseline_share": {
+        "n": 884,
+        "median_first": 0.0,
+        "median_last": 0.0,
+        "share_firms_increase": 0.076,
+        "wilcoxon_p": 0.3892031771070328
+      },
+      "hedge_density": {
+        "n": 884,
+        "median_first": 0.22,
+        "median_last": 0.243,
+        "share_firms_increase": 0.311,
+        "wilcoxon_p": 3.0431202547764456e-06
+      },
+      "puffery_density": {
+        "n": 884,
+        "median_first": 0.524,
+        "median_last": 0.542,
+        "share_firms_increase": 0.402,
+        "wilcoxon_p": 0.4289634538207465
+      }
+    }
+  },
+  "performance_trends_balanced": {
+    "int_s12": {
+      "FY22-23": 12.3344,
+      "FY23-24": 11.8816,
+      "FY24-25": 11.1686,
+      "FY25-26": 9.43
+    },
+    "int_energy": {
+      "FY22-23": 65.8914,
+      "FY23-24": 66.0358,
+      "FY24-25": 71.0774,
+      "FY25-26": 74.9404
+    },
+    "int_water": {
+      "FY22-23": 96.3172,
+      "FY23-24": 83.4168,
+      "FY24-25": 76.0593,
+      "FY25-26": 66.6107
+    },
+    "renew_share": {
+      "FY22-23": 0.0058,
+      "FY23-24": 0.0416,
+      "FY24-25": 0.0599,
+      "FY25-26": 0.0705
+    },
+    "waste_recovery": {
+      "FY22-23": 0.3773,
+      "FY23-24": 0.4725,
+      "FY24-25": 0.632,
+      "FY25-26": 0.6866
+    },
+    "share_intensity_falling": {
+      "FY22-23": null,
+      "FY23-24": 0.5378,
+      "FY24-25": 0.5964,
+      "FY25-26": 0.6582
+    },
+    "kpi_completeness": {
+      "FY22-23": 0.8339,
+      "FY23-24": 0.8935,
+      "FY24-25": 0.92,
+      "FY25-26": 0.934
+    },
+    "scope3_disclosed": {
+      "FY22-23": 0.1762,
+      "FY23-24": 0.2665,
+      "FY24-25": 0.3471,
+      "FY25-26": 0.4172
+    }
+  },
+  "assurance_integrity_trends_all": {
+    "core_assured": {
+      "FY22-23": 0.0,
+      "FY23-24": 0.1858,
+      "FY24-25": 0.2518,
+      "FY25-26": 0.4107
+    },
+    "core_assessed_or_assured": {
+      "FY22-23": 0.0,
+      "FY23-24": 0.1858,
+      "FY24-25": 0.2738,
+      "FY25-26": 0.4448
+    },
+    "ghg_indep_assessed": {
+      "FY22-23": 0.2128,
+      "FY23-24": 0.3333,
+      "FY24-25": 0.3948,
+      "FY25-26": 0.5322
+    },
+    "ghg_reasonable": {
+      "FY22-23": null,
+      "FY23-24": 0.8848,
+      "FY24-25": 0.8468,
+      "FY25-26": 0.8532
+    },
+    "revised": {
+      "FY22-23": 0.0,
+      "FY23-24": 0.0,
+      "FY24-25": 0.0,
+      "FY25-26": 0.0
+    },
+    "intensity_mismatch_flag": {
+      "FY22-23": 0.2362,
+      "FY23-24": 0.067,
+      "FY24-25": 0.0683,
+      "FY25-26": 0.0769
+    },
+    "restated_s12_gt10": {
+      "FY22-23": null,
+      "FY23-24": 0.2534,
+      "FY24-25": 0.1397,
+      "FY25-26": 0.1033
+    },
+    "restated_energy_gt10": {
+      "FY22-23": null,
+      "FY23-24": 0.1892,
+      "FY24-25": 0.2244,
+      "FY25-26": 0.173
+    }
+  },
+  "intensity_change": {
+    "median_annual_dlog": -0.0497,
+    "median_annual_pct": -4.85,
+    "wilcoxon_p_vs_zero": 4.109847466572841e-17,
+    "n": 2337
+  },
+  "sector_heterogeneity": {
+    "vagueness_ratio": {
+      "H": 58.1,
+      "p": 4.124632982193389e-06,
+      "epsilon_sq": 0.013,
+      "high_vs_low_impact_cliffs_delta": -0.046,
+      "high_vs_low_impact_p": 0.010709971913125874
+    },
+    "specificity_index": {
+      "H": 54.6,
+      "p": 1.4951611165884053e-05,
+      "epsilon_sq": 0.012,
+      "high_vs_low_impact_cliffs_delta": 0.03,
+      "high_vs_low_impact_p": 0.08031623786748159
+    },
+    "boilerplate_share": {
+      "H": 47.3,
+      "p": 0.0001920397163141377,
+      "epsilon_sq": 0.01,
+      "high_vs_low_impact_cliffs_delta": 0.02,
+      "high_vs_low_impact_p": 0.028265066808522064
+    }
+  },
+  "univariate": {
+    "verbatim_carryover": {
+      "cliffs_delta": -0.112,
+      "q": 0.0002721782231853553,
+      "mean_decoupled": 0.228,
+      "mean_other": 0.278
+    },
+    "intensity_mismatch": {
+      "cliffs_delta": -0.096,
+      "q": 0.00048146690058527926,
+      "mean_decoupled": 0.037,
+      "mean_other": 0.028
+    },
+    "commit_unquantified": {
+      "cliffs_delta": -0.07,
+      "q": 0.004682281008570064,
+      "mean_decoupled": 0.85,
+      "mean_other": 0.859
+    },
+    "boilerplate_share": {
+      "cliffs_delta": -0.045,
+      "q": 0.0005457327693860065,
+      "mean_decoupled": 0.003,
+      "mean_other": 0.005
+    },
+    "log_turnover": {
+      "cliffs_delta": -0.028,
+      "q": 0.29921739285199367,
+      "mean_decoupled": 3.394,
+      "mean_other": 3.441
+    },
+    "turnover_scale_error": {
+      "cliffs_delta": -0.021,
+      "q": 0.10540921363206071,
+      "mean_decoupled": 0.074,
+      "mean_other": 0.096
+    },
+    "high_impact": {
+      "cliffs_delta": -0.012,
+      "q": 0.6409560319368475,
+      "mean_decoupled": 0.378,
+      "mean_other": 0.39
+    },
+    "core_assured": {
+      "cliffs_delta": -0.002,
+      "q": 0.9333111235384841,
+      "mean_decoupled": 0.321,
+      "mean_other": 0.323
+    },
+    "scope3_disclosed": {
+      "cliffs_delta": 0.005,
+      "q": 0.8340618444781632,
+      "mean_decoupled": 0.339,
+      "mean_other": 0.334
+    },
+    "ghg_indep_assessed": {
+      "cliffs_delta": 0.025,
+      "q": 0.29364876251608313,
+      "mean_decoupled": 0.422,
+      "mean_other": 0.397
+    },
+    "restatement_max": {
+      "cliffs_delta": 0.025,
+      "q": 0.4108050071821284,
+      "mean_decoupled": 1.558,
+      "mean_other": 1.533
+    },
+    "benford_mad": {
+      "cliffs_delta": 0.03,
+      "q": 0.6906240436467017,
+      "mean_decoupled": 0.035,
+      "mean_other": 0.034
+    },
+    "baseline_share": {
+      "cliffs_delta": 0.037,
+      "q": 0.0029613005618357303,
+      "mean_decoupled": 0.007,
+      "mean_other": 0.008
+    },
+    "cross_year_sim": {
+      "cliffs_delta": 0.037,
+      "q": 0.25452540596131845,
+      "mean_decoupled": 0.932,
+      "mean_other": 0.925
+    },
+    "hedge_density": {
+      "cliffs_delta": 0.069,
+      "q": 0.0044593781743784665,
+      "mean_decoupled": 0.44,
+      "mean_other": 0.439
+    },
+    "specificity_index": {
+      "cliffs_delta": 0.072,
+      "q": 0.0032769869597247684,
+      "mean_decoupled": 0.132,
+      "mean_other": 0.126
+    },
+    "kpi_completeness": {
+      "cliffs_delta": 0.073,
+      "q": 8.154459458825557e-05,
+      "mean_decoupled": 0.968,
+      "mean_other": 0.944
+    },
+    "cb_specificity": {
+      "cliffs_delta": 0.076,
+      "q": 0.0029613005618357303,
+      "mean_decoupled": 0.523,
+      "mean_other": 0.497
+    },
+    "vagueness_ratio": {
+      "cliffs_delta": 0.088,
+      "q": 0.0005457327693860065,
+      "mean_decoupled": 0.45,
+      "mean_other": 0.427
+    },
+    "aspiration_density": {
+      "cliffs_delta": 0.093,
+      "q": 0.0004004196099742482,
+      "mean_decoupled": 1.896,
+      "mean_other": 1.754
+    },
+    "puffery_density": {
+      "cliffs_delta": 0.101,
+      "q": 0.00016585964621852175,
+      "mean_decoupled": 0.839,
+      "mean_other": 0.741
+    },
+    "claim_contradiction_rate": {
+      "cliffs_delta": 0.138,
+      "q": 0.09496552807755716,
+      "mean_decoupled": 0.326,
+      "mean_other": 0.185
+    }
+  },
+  "vif_max": {
+    "feature": "vagueness_ratio",
+    "vif": 2.88
+  },
+  "regression_dropped_constant": [],
+  "regressions": {
+    "ols": {
+      "n": 3771,
+      "r2": 0.078,
+      "adj_r2": 0.069,
+      "coefs": {
+        "vagueness_ratio": {
+          "b": 0.027,
+          "p": 0.5598782905020481
+        },
+        "specificity_index": {
+          "b": -0.112,
+          "p": 0.012485923214008793
+        },
+        "cb_specificity": {
+          "b": 0.119,
+          "p": 0.0020681094528648123
+        },
+        "hedge_density": {
+          "b": 0.011,
+          "p": 0.7058704699393817
+        },
+        "puffery_density": {
+          "b": 0.118,
+          "p": 0.00027307970951980464
+        },
+        "aspiration_density": {
+          "b": 0.057,
+          "p": 0.15244847078121743
+        },
+        "commit_unquantified": {
+          "b": -0.157,
+          "p": 0.0001317334605221437
+        },
+        "baseline_share": {
+          "b": -0.0,
+          "p": 0.9945178356102538
+        },
+        "boilerplate_share": {
+          "b": -0.096,
+          "p": 0.0027530725451617027
+        },
+        "intensity_mismatch": {
+          "b": 0.051,
+          "p": 0.09789398486852666
+        },
+        "benford_mad": {
+          "b": -0.018,
+          "p": 0.49894152823672633
+        },
+        "kpi_completeness": {
+          "b": 0.252,
+          "p": 1.8880992603420473e-10
+        },
+        "scope3_disclosed": {
+          "b": 0.031,
+          "p": 0.32470610668139355
+        },
+        "turnover_scale_error": {
+          "b": -0.032,
+          "p": 0.18838288493160837
+        },
+        "core_assured": {
+          "b": -0.017,
+          "p": 0.6521260463739238
+        },
+        "ghg_indep_assessed": {
+          "b": 0.086,
+          "p": 0.031244206564295277
+        },
+        "log_turnover": {
+          "b": -0.105,
+          "p": 0.008617184599084298
+        }
+      }
+    },
+    "panel_fe": {
+      "n": 3771,
+      "entities": 1211,
+      "r2_within": 0.103,
+      "coefs": {
+        "vagueness_ratio": {
+          "b": 0.061,
+          "p": 0.23141647853890324
+        },
+        "specificity_index": {
+          "b": 0.022,
+          "p": 0.6430976759573916
+        },
+        "cb_specificity": {
+          "b": 0.103,
+          "p": 0.014142670448256123
+        },
+        "hedge_density": {
+          "b": -0.03,
+          "p": 0.3919948367916044
+        },
+        "puffery_density": {
+          "b": 0.069,
+          "p": 0.049516269535795354
+        },
+        "aspiration_density": {
+          "b": 0.092,
+          "p": 0.02606901217361024
+        },
+        "commit_unquantified": {
+          "b": -0.021,
+          "p": 0.6468734379698047
+        },
+        "baseline_share": {
+          "b": -0.014,
+          "p": 0.5923852416852904
+        },
+        "boilerplate_share": {
+          "b": -0.036,
+          "p": 0.17847775635144347
+        },
+        "intensity_mismatch": {
+          "b": 0.007,
+          "p": 0.7940032474791603
+        },
+        "benford_mad": {
+          "b": -0.014,
+          "p": 0.5760337840418641
+        },
+        "kpi_completeness": {
+          "b": 0.095,
+          "p": 0.031187875665348752
+        },
+        "scope3_disclosed": {
+          "b": -0.024,
+          "p": 0.5370577817871034
+        },
+        "turnover_scale_error": {
+          "b": 0.003,
+          "p": 0.9104442291307899
+        },
+        "core_assured": {
+          "b": 0.005,
+          "p": 0.8938589647077824
+        },
+        "ghg_indep_assessed": {
+          "b": -0.057,
+          "p": 0.14816024477875067
+        },
+        "log_turnover": {
+          "b": -1.109,
+          "p": 0.0
+        }
+      }
+    },
+    "logit": {
+      "n": 3771,
+      "pseudo_r2": 0.026,
+      "ame": {
+        "C(fy)[T.FY2023-24]": {
+          "dydx": -0.004,
+          "p": 0.8176883339681061
+        },
+        "C(fy)[T.FY2024-25]": {
+          "dydx": -0.0058,
+          "p": 0.7430934020893247
+        },
+        "C(fy)[T.FY2025-26]": {
+          "dydx": -0.0062,
+          "p": 0.7475636590649735
+        },
+        "vagueness_ratio": {
+          "dydx": 0.0148,
+          "p": 0.18285706939678936
+        },
+        "specificity_index": {
+          "dydx": -0.0115,
+          "p": 0.2709650225993864
+        },
+        "cb_specificity": {
+          "dydx": 0.028,
+          "p": 0.000702980840453454
+        },
+        "hedge_density": {
+          "dydx": -0.0035,
+          "p": 0.624889638550456
+        },
+        "puffery_density": {
+          "dydx": 0.0139,
+          "p": 0.08376128844396429
+        },
+        "aspiration_density": {
+          "dydx": 0.017,
+          "p": 0.05978376168692739
+        },
+        "commit_unquantified": {
+          "dydx": -0.0191,
+          "p": 0.06376592597716572
+        },
+        "baseline_share": {
+          "dydx": -0.0022,
+          "p": 0.7443801555867342
+        },
+        "boilerplate_share": {
+          "dydx": -0.0214,
+          "p": 0.07280428740301692
+        },
+        "intensity_mismatch": {
+          "dydx": 0.0125,
+          "p": 0.04060335993601582
+        },
+        "benford_mad": {
+          "dydx": 0.0024,
+          "p": 0.7780234147286429
+        },
+        "kpi_completeness": {
+          "dydx": 0.0401,
+          "p": 2.1293938053985465e-05
+        },
+        "scope3_disclosed": {
+          "dydx": -0.0028,
+          "p": 0.7596357675826918
+        },
+        "turnover_scale_error": {
+          "dydx": -0.0124,
+          "p": 0.1054625728836805
+        },
+        "core_assured": {
+          "dydx": -0.0125,
+          "p": 0.2544376824130853
+        },
+        "ghg_indep_assessed": {
+          "dydx": 0.021,
+          "p": 0.06450693052495125
+        },
+        "log_turnover": {
+          "dydx": -0.0272,
+          "p": 0.006851743093237645
+        },
+        "high_impact": {
+          "dydx": -0.0044,
+          "p": 0.629466638977523
+        }
+      }
+    }
+  },
+  "assurance_within_firm": {
+    "specificity_index": {
+      "beta_assured": -0.0061,
+      "se": 0.0093,
+      "p": 0.51387631639779,
+      "n": 3413,
+      "switching_firms": 313,
+      "outcome_mean": 0.1175
+    },
+    "vagueness_ratio": {
+      "beta_assured": 0.0188,
+      "se": 0.0141,
+      "p": 0.18034919914250835,
+      "n": 3413,
+      "switching_firms": 313,
+      "outcome_mean": 0.4382
+    },
+    "baseline_share": {
+      "beta_assured": -0.0018,
+      "se": 0.0023,
+      "p": 0.4235325809900301,
+      "n": 3413,
+      "switching_firms": 313,
+      "outcome_mean": 0.0069
+    },
+    "boilerplate_share": {
+      "beta_assured": 0.002,
+      "se": 0.0013,
+      "p": 0.1183398013470971,
+      "n": 3569,
+      "switching_firms": 320,
+      "outcome_mean": 0.0051
+    },
+    "restatement_max": {
+      "beta_assured": 0.3246,
+      "se": 0.3904,
+      "p": 0.4058178419774401,
+      "n": 3166,
+      "switching_firms": 290,
+      "outcome_mean": 1.5471
+    },
+    "intensity_mismatch": {
+      "beta_assured": 0.0018,
+      "se": 0.0052,
+      "p": 0.7217316430017564,
+      "n": 3043,
+      "switching_firms": 293,
+      "outcome_mean": 0.0225
+    },
+    "kpi_completeness": {
+      "beta_assured": 0.0202,
+      "se": 0.0114,
+      "p": 0.076517251312473,
+      "n": 3575,
+      "switching_firms": 320,
+      "outcome_mean": 0.8999
+    },
+    "scope3_disclosed": {
+      "beta_assured": 0.0465,
+      "se": 0.026,
+      "p": 0.07368164218253392,
+      "n": 3575,
+      "switching_firms": 320,
+      "outcome_mean": 0.3211
+    }
+  },
+  "benford": {
+    "all": {
+      "n": 24267,
+      "mad": 0.0016,
+      "chi2": 10.8,
+      "p": 0.2111080568744054,
+      "observed": [
+        0.3007,
+        0.1773,
+        0.1278,
+        0.0995,
+        0.0788,
+        0.0648,
+        0.0587,
+        0.0483,
+        0.044
+      ]
+    },
+    "FY22-23": {
+      "n": 5171,
+      "mad": 0.0051,
+      "chi2": 18.0,
+      "p": 0.02108359649408639,
+      "observed": [
+        0.2955,
+        0.1849,
+        0.133,
+        0.0998,
+        0.0806,
+        0.0634,
+        0.0596,
+        0.0456,
+        0.0375
+      ]
+    },
+    "FY23-24": {
+      "n": 5988,
+      "mad": 0.0021,
+      "chi2": 4.2,
+      "p": 0.838693725829953,
+      "observed": [
+        0.2994,
+        0.1784,
+        0.1303,
+        0.0984,
+        0.078,
+        0.0661,
+        0.0585,
+        0.0473,
+        0.0438
+      ]
+    },
+    "FY24-25": {
+      "n": 6440,
+      "mad": 0.0014,
+      "chi2": 1.1,
+      "p": 0.9974425726912203,
+      "observed": [
+        0.3045,
+        0.1736,
+        0.1231,
+        0.0981,
+        0.0781,
+        0.0661,
+        0.0593,
+        0.0514,
+        0.0457
+      ]
+    },
+    "FY25-26": {
+      "n": 6668,
+      "mad": 0.002,
+      "chi2": 4.6,
+      "p": 0.8002847398468707,
+      "observed": [
+        0.3023,
+        0.1741,
+        0.1261,
+        0.1015,
+        0.0787,
+        0.0633,
+        0.0577,
+        0.0484,
+        0.0477
+      ]
+    },
+    "assured": {
+      "n": 6007,
+      "mad": 0.0024,
+      "chi2": 9.0,
+      "p": 0.3399569808185783,
+      "observed": [
+        0.3006,
+        0.178,
+        0.1172,
+        0.0969,
+        0.0784,
+        0.0649,
+        0.0601,
+        0.0578,
+        0.0461
+      ]
+    },
+    "not_assured": {
+      "n": 13071,
+      "mad": 0.0025,
+      "chi2": 15.8,
+      "p": 0.045557887434254894,
+      "observed": [
+        0.3025,
+        0.1743,
+        0.1307,
+        0.1007,
+        0.0782,
+        0.0653,
+        0.0577,
+        0.0451,
+        0.0455
+      ]
+    }
+  },
+  "claim_verification": {
+    "numeric_reduction_claims": 475,
+    "checkable": 218,
+    "contradicted": 48,
+    "contradiction_rate": 0.22,
+    "firms_with_contradiction": 42,
+    "by_topic": {
+      "emissions": {
+        "consistent": 136,
+        "contradicted": 30,
+        "not checkable": 157
+      },
+      "energy": {
+        "consistent": 34,
+        "contradicted": 18,
+        "not checkable": 31
+      },
+      "water": {
+        "consistent": 0,
+        "contradicted": 0,
+        "not checkable": 69
+      }
+    }
+  },
+  "talk_walk": {
+    "spearman_rho": 0.036,
+    "p": 0.02540409486599414,
+    "n": 3771,
+    "rho_by_sector": {
+      "Textiles & Apparel": -0.235,
+      "Oil, Gas & Mining": -0.169,
+      "Trade & Retail": -0.087,
+      "Metals & Mining Products": -0.075,
+      "Services (Other)": -0.067,
+      "Cement & Building Materials": -0.053,
+      "Agri & Food": 0.007,
+      "Pharma & Healthcare": 0.025,
+      "Financial Services": 0.036,
+      "Other Manufacturing": 0.044,
+      "Electrical & Electronics": 0.051,
+      "Chemicals & Plastics": 0.058,
+      "Power & Utilities": 0.059,
+      "Capital Goods": 0.125,
+      "Construction & Real Estate": 0.161,
+      "Automobiles & Components": 0.212,
+      "IT, Telecom & Media": 0.246,
+      "Transport & Logistics": 0.272
+    },
+    "decoupled_share": 0.2,
+    "broken_promise_rate": 0.382,
+    "broken_promise_n": 2149
+  },
+  "claim_level": {
+    "env_claims": 43816,
+    "specific_share": 0.1338,
+    "vague_share": 0.4254,
+    "baseline_share": 0.0087,
+    "quantified_with_unit_share": 0.1051,
+    "by_fy": {
+      "FY22-23": {
+        "n": 7830,
+        "specific": 0.1276,
+        "vague": 0.4216
+      },
+      "FY23-24": {
+        "n": 9940,
+        "specific": 0.1315,
+        "vague": 0.4265
+      },
+      "FY24-25": {
+        "n": 12372,
+        "specific": 0.137,
+        "vague": 0.4173
+      },
+      "FY25-26": {
+        "n": 13674,
+        "specific": 0.1361,
+        "vague": 0.4341
+      }
+    },
+    "commitment_sentences": 67226,
+    "commitments_no_number_no_year": 0.846
+  }
+}

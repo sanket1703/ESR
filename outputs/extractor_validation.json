@@ -1,0 +1,32 @@
+{
+  "climatebert/environmental-claims": {
+    "n_test": 265,
+    "accuracy": 0.8755,
+    "f1": 0.7027,
+    "f1_type": "binary"
+  },
+  "climatebert/distilroberta-base-climate-commitment": {
+    "n_test": 320,
+    "accuracy": 0.8031,
+    "f1": 0.7273,
+    "f1_type": "binary"
+  },
+  "climatebert/distilroberta-base-climate-specificity": {
+    "n_test": 320,
+    "accuracy": 0.7812,
+    "f1": 0.6667,
+    "f1_type": "binary"
+  },
+  "climatebert/distilroberta-base-climate-sentiment": {
+    "n_test": 320,
+    "accuracy": 0.7969,
+    "f1": 0.7837,
+    "f1_type": "macro",
+    "per_class_f1": {
+      "risk": 0.8597,
+      "neutral": 0.7944,
+      "opportunity": 0.697
+    },
+    "note": "dataset labels remapped to model order (dataset 0=risk,2=opportunity; model 0=opportunity,2=risk)"
+  }
+}

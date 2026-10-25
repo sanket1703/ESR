@@ -1,0 +1,23 @@
+,description
+vagueness_ratio,Share of environmental claims that are hedged/aspirational/puffed and unquantified
+specificity_index,"Share of claims carrying number+unit, or number anchored to a date/baseline"
+cb_specificity,ClimateBERT specificity: share of claims classified specific
+hedge_density,Hedging words per 100 claim words
+puffery_density,Puffery / unqualified superlatives per 100 claim words
+aspiration_density,"Aspirational ('strive', 'journey', 'committed to') words per 100 claim words"
+commit_unquantified,Share of commitments with no number and no target year
+baseline_share,Share of claims that state a baseline/comparison
+cross_year_sim,Embedding cosine similarity to own previous-year narrative
+verbatim_carryover,Share of sentences copied verbatim from own previous year
+boilerplate_share,Share of sentences found verbatim in ≥6 companies' filings the same year
+intensity_mismatch,|log10(reported ÷ recomputed intensity)| off a power of ten
+restatement_max,Largest |log change| between prior-year value restated now and originally filed
+benford_mad,Nigrini MAD of first digits of all numeric facts vs Benford
+kpi_completeness,Share of 6 core environmental KPIs reported (non-zero)
+scope3_disclosed,Scope 3 emissions disclosed
+turnover_scale_error,"Turnover XBRL-tagged in the wrong unit scale (₹ lakh/crore as ₹), detected against revenue fields"
+claim_contradiction_rate,Share of checkable % reduction claims contradicted by own XBRL data
+core_assured,BRSR Core independently assured
+ghg_indep_assessed,GHG data independently assessed/assured
+log_turnover,log10 turnover (₹ crore) — size control
+high_impact,"High-impact sector (oil & gas, cement, metals, power, chemicals, paper, textiles)"

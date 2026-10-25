@@ -1,0 +1,143 @@
+                                   auc  ... base_rate
+XGBoost — GRS                 0.695002  ...  0.200477
+XGBoost, theory-monotone      0.621922  ...  0.200477
+Explainable Boosting Machine  0.683223  ...  0.200477
+Logistic regression            0.60948  ...  0.200477
+Baseline: size + verbosity     0.59649  ...  0.200477
+
+[5 rows x 6 columns]
+{
+ "permutation_test": {
+  "null_auc_mean": 0.4959,
+  "null_auc_95pct": 0.5199,
+  "observed_auc": 0.695,
+  "p_value": 0.009900990099009901
+ },
+ "temporal_holdout": {
+  "train": "FY22-23..FY24-25",
+  "test": "FY25-26",
+  "n_train": 2717,
+  "n_test": 1054,
+  "auc": 0.6929,
+  "pr_auc": 0.3702
+ },
+ "ablation": {
+  "Linguistic quality": {
+   "auc_without": 0.628,
+   "delta_auc": -0.067,
+   "auc_alone": 0.6626
+  },
+  "Consistency": {
+   "auc_without": 0.694,
+   "delta_auc": -0.001,
+   "auc_alone": 0.5439
+  },
+  "Data integrity": {
+   "auc_without": 0.6789,
+   "delta_auc": -0.0161,
+   "auc_alone": 0.6045
+  },
+  "Assurance": {
+   "auc_without": 0.6932,
+   "delta_auc": -0.0018,
+   "auc_alone": 0.5112
+  },
+  "Controls": {
+   "auc_without": 0.6852,
+   "delta_auc": -0.0098,
+   "auc_alone": 0.5135
+  }
+ },
+ "shap_fold_stability_spearman": {
+  "mean": 0.9391,
+  "min": 0.9221
+ },
+ "faithfulness": {
+  "auc_after_removing_top5_shap": 0.6014,
+  "auc_after_removing_random5": 0.6794,
+  "curve_shap": [
+   0.695,
+   0.6649,
+   0.6477,
+   0.6203,
+   0.6078,
+   0.6014,
+   0.574,
+   0.5574,
+   0.5309,
+   0.5252,
+   0.5237
+  ],
+  "curve_random": [
+   0.695,
+   0.6906,
+   0.6847,
+   0.6848,
+   0.683,
+   0.6794,
+   0.6807,
+   0.6764,
+   0.6755,
+   0.6647,
+   0.6495
+  ]
+ },
+ "external_validity_broken_promise": {
+  "n": 2149,
+  "base_rate": 0.382,
+  "auc_grs": 0.4974,
+  "auc_grs_ci": [
+   0.4752,
+   0.5232
+  ],
+  "broken_rate_by_grs_quintile": [
+   0.393,
+   0.393,
+   0.3619,
+   0.3698,
+   0.3925
+  ],
+  "logit_or_per_10pts": 0.9927,
+  "logit_p": 0.6492557316082486,
+  "controlled_logit": {
+   "n": 1354,
+   "or_per_10pts": 1.0072,
+   "p": 0.7346901508276573,
+   "or_current_trend_z": 0.8793,
+   "p_current_trend": 2.7727979020344185e-05
+  }
+ },
+ "counterfactuals": {
+  "n_cases": 189,
+  "share_reaching_below_threshold": 0.8466,
+  "median_changes": 2.0,
+  "most_common_first_change": {
+   "puffery_density": 85,
+   "hedge_density": 58,
+   "specificity_index": 35
+  }
+ },
+ "grs_bands": {
+  "Low": {
+   "n": 1882,
+   "decoupled_rate": 0.1126
+  },
+  "Moderate": {
+   "n": 1130,
+   "decoupled_rate": 0.231
+  },
+  "High": {
+   "n": 567,
+   "decoupled_rate": 0.3369
+  },
+  "Critical": {
+   "n": 192,
+   "decoupled_rate": 0.4792
+  }
+ },
+ "lift_top_decile": 2.173,
+ "top5_consensus": [
+  "cb_specificity",
+  "log_turnover"
+ ]
+}

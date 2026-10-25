@@ -1,0 +1,129 @@
+{
+ "coverage": {
+  "filings_total": 4713,
+  "firms_total": 1382,
+  "balanced_panel_firms": 942,
+  "filings_by_fy": {
+   "FY22-23": 1076,
+   "FY23-24": 1178,
+   "FY24-25": 1227,
+   "FY25-26": 1232
+  },
+  "sectors": 19,
+  "text_sentences_env": 163961,
+  "analysis_sample_filings": 3771,
+  "analysis_sample_firms": 1211
+ },
+ "talk_walk": {
+  "spearman_rho": 0.036,
+  "p": 0.02540409486599414,
+  "n": 3771,
+  "rho_by_sector": {
+   "Textiles & Apparel": -0.235,
+   "Oil, Gas & Mining": -0.169,
+   "Trade & Retail": -0.087,
+   "Metals & Mining Products": -0.075,
+   "Services (Other)": -0.067,
+   "Cement & Building Materials": -0.053,
+   "Agri & Food": 0.007,
+   "Pharma & Healthcare": 0.025,
+   "Financial Services": 0.036,
+   "Other Manufacturing": 0.044,
+   "Electrical & Electronics": 0.051,
+   "Chemicals & Plastics": 0.058,
+   "Power & Utilities": 0.059,
+   "Capital Goods": 0.125,
+   "Construction & Real Estate": 0.161,
+   "Automobiles & Components": 0.212,
+   "IT, Telecom & Media": 0.246,
+   "Transport & Logistics": 0.272
+  },
+  "decoupled_share": 0.2,
+  "broken_promise_rate": 0.382,
+  "broken_promise_n": 2149
+ },
+ "claim_verification": {
+  "numeric_reduction_claims": 475,
+  "checkable": 218,
+  "contradicted": 48,
+  "contradiction_rate": 0.22,
+  "firms_with_contradiction": 42,
+  "by_topic": {
+   "emissions": {
+    "consistent": 136,
+    "contradicted": 30,
+    "not checkable": 157
+   },
+   "energy": {
+    "consistent": 34,
+    "contradicted": 18,
+    "not checkable": 31
+   },
+   "water": {
+    "consistent": 0,
+    "contradicted": 0,
+    "not checkable": 69
+   }
+  }
+ },
+ "intensity_change": {
+  "median_annual_dlog": -0.0497,
+  "median_annual_pct": -4.85,
+  "wilcoxon_p_vs_zero": 4.109847466572841e-17,
+  "n": 2337
+ },
+ "vif_max": {
+  "feature": "vagueness_ratio",
+  "vif": 2.88
+ }
+}
+                     feature  cliffs_delta      q_bh
+9         verbatim_carryover     -0.111689  0.000272
+11        intensity_mismatch     -0.096230  0.000481
+6        commit_unquantified     -0.070163  0.004682
+10         boilerplate_share     -0.045085  0.000546
+20              log_turnover     -0.028120  0.299217
+16      turnover_scale_error     -0.021448  0.105409
+21               high_impact     -0.011743  0.640956
+18              core_assured     -0.001785  0.933311
+15          scope3_disclosed      0.004959  0.834062
+19        ghg_indep_assessed      0.025005  0.293649
+12           restatement_max      0.025369  0.410805
+13               benford_mad      0.030251  0.690624
+7             baseline_share      0.036540  0.002961
+8             cross_year_sim      0.036965  0.254525
+3              hedge_density      0.069304  0.004459
+1          specificity_index      0.072251  0.003277
+14          kpi_completeness      0.072681  0.000082
+2             cb_specificity      0.075943  0.002961
+0            vagueness_ratio      0.088095  0.000546
+5         aspiration_density      0.093151  0.000400
+4            puffery_density      0.100779  0.000166
+17  claim_contradiction_rate      0.137841  0.094966
+                       coef     se      p
+vagueness_ratio       0.027  0.047  0.560
+specificity_index    -0.112  0.045  0.012
+cb_specificity        0.119  0.039  0.002
+hedge_density         0.011  0.030  0.706
+puffery_density       0.118  0.032  0.000
+aspiration_density    0.057  0.040  0.152
+commit_unquantified  -0.157  0.041  0.000
+baseline_share       -0.000  0.024  0.995
+boilerplate_share    -0.096  0.032  0.003
+intensity_mismatch    0.051  0.031  0.098
+benford_mad          -0.018  0.026  0.499
+kpi_completeness      0.252  0.040  0.000
+scope3_disclosed      0.031  0.031  0.325
+turnover_scale_error -0.032  0.024  0.188
+core_assured         -0.017  0.038  0.652
+ghg_indep_assessed    0.086  0.040  0.031
+log_turnover         -0.105  0.040  0.009
+                    beta_assured      se         p       n  switching_firms  outcome_mean
+specificity_index        -0.0061  0.0093  0.513876  3413.0            313.0        0.1175
+vagueness_ratio           0.0188  0.0141  0.180349  3413.0            313.0        0.4382
+baseline_share           -0.0018  0.0023  0.423533  3413.0            313.0        0.0069
+boilerplate_share         0.0020  0.0013  0.118340  3569.0            320.0        0.0051
+restatement_max           0.3246  0.3904  0.405818  3166.0            290.0        1.5471
+intensity_mismatch        0.0018  0.0052  0.721732  3043.0            293.0        0.0225
+kpi_completeness          0.0202  0.0114  0.076517  3575.0            320.0        0.8999
+scope3_disclosed          0.0465  0.0260  0.073682  3575.0            320.0        0.3211

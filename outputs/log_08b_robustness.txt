@@ -1,0 +1,61 @@
+{'label': 'TALK_HIGH', 'feature_set': 'all features', 'auc': 0.7281204208235718, 'pr_auc': 0.4011768482541597, 'base_rate': np.float64(0.20047732696897375), 'auc_next_year_broken_promise': 0.504941813539175}
+{'label': 'TALK_HIGH', 'feature_set': 'no size control', 'auc': 0.7346126510305615, 'pr_auc': 0.4144848143586414, 'base_rate': np.float64(0.20047732696897375), 'auc_next_year_broken_promise': 0.5025892241316057}
+{'label': 'TALK_HIGH', 'feature_set': 'text only', 'auc': 0.7342131932927953, 'pr_auc': 0.41439605434453125, 'base_rate': np.float64(0.20047732696897375), 'auc_next_year_broken_promise': 0.5033445291519305}
+{'label': 'WALK_LOW', 'feature_set': 'all features', 'auc': 0.6675335842831697, 'pr_auc': 0.36143455528665214, 'base_rate': np.float64(0.20047732696897375), 'auc_next_year_broken_promise': 0.5063496984283052}
+{'label': 'WALK_LOW', 'feature_set': 'no size control', 'auc': 0.6551512718593979, 'pr_auc': 0.321364153901681, 'base_rate': np.float64(0.20047732696897375), 'auc_next_year_broken_promise': 0.5062965014748397}
+{'label': 'WALK_LOW', 'feature_set': 'text only', 'auc': 0.5322009880052998, 'pr_auc': 0.22068560280716804, 'base_rate': np.float64(0.20047732696897375), 'auc_next_year_broken_promise': 0.5157628076251413}
+{'label': 'DECOUPLED', 'feature_set': 'all features', 'auc': 0.6953839707985644, 'pr_auc': 0.3625622076089633, 'base_rate': np.float64(0.20047732696897375), 'auc_next_year_broken_promise': 0.4989897164785818}
+{'label': 'DECOUPLED', 'feature_set': 'no size control', 'auc': 0.6909662446146692, 'pr_auc': 0.345203015550034, 'base_rate': np.float64(0.20047732696897375), 'auc_next_year_broken_promise': 0.5023498378410108}
+{'label': 'DECOUPLED', 'feature_set': 'text only', 'auc': 0.6640395904077496, 'pr_auc': 0.31064937154086014, 'base_rate': np.float64(0.20047732696897375), 'auc_next_year_broken_promise': 0.5100826570594191}
+{'label': 'DECOUPLED_SA', 'feature_set': 'all features', 'auc': 0.6814358542385077, 'pr_auc': 0.3343096415468507, 'base_rate': np.float64(0.20047732696897375), 'auc_next_year_broken_promise': 0.49866732459680374}
+{'label': 'DECOUPLED_SA', 'feature_set': 'no size control', 'auc': 0.6828981196311213, 'pr_auc': 0.3381716815054268, 'base_rate': np.float64(0.20047732696897375), 'auc_next_year_broken_promise': 0.49551769807610463}
+{'label': 'DECOUPLED_SA', 'feature_set': 'text only', 'auc': 0.675260163029649, 'pr_auc': 0.3152535768314754, 'base_rate': np.float64(0.20047732696897375), 'auc_next_year_broken_promise': 0.5032780329600987}
+{'label': 'DECOUPLED_10', 'feature_set': 'all features', 'auc': 0.7165517498879873, 'pr_auc': 0.21979560599208908, 'base_rate': np.float64(0.10050384513391673), 'auc_next_year_broken_promise': 0.4865723551942239}
+{'label': 'DECOUPLED_10', 'feature_set': 'no size control', 'auc': 0.7106197416239359, 'pr_auc': 0.20546090503201592, 'base_rate': np.float64(0.10050384513391673), 'auc_next_year_broken_promise': 0.48848652833012923}
+{'label': 'DECOUPLED_10', 'feature_set': 'text only', 'auc': 0.6740697497137452, 'pr_auc': 0.1870282651313259, 'base_rate': np.float64(0.10050384513391673), 'auc_next_year_broken_promise': 0.49696089473606975}
+{'label': 'DECOUPLED_30', 'feature_set': 'all features', 'auc': 0.7005608169552612, 'pr_auc': 0.48856249254646766, 'base_rate': np.float64(0.30045080880403074), 'auc_next_year_broken_promise': 0.5007915339800126}
+{'label': 'DECOUPLED_30', 'feature_set': 'no size control', 'auc': 0.693956278894854, 'pr_auc': 0.4773123908299922, 'base_rate': np.float64(0.30045080880403074), 'auc_next_year_broken_promise': 0.49926533172886434}
+{'label': 'DECOUPLED_30', 'feature_set': 'text only', 'auc': 0.6636301070577553, 'pr_auc': 0.4295532434919737, 'base_rate': np.float64(0.30045080880403074), 'auc_next_year_broken_promise': 0.5053371219347549}
+           label      feature_set     auc  pr_auc  base_rate  auc_next_year_broken_promise
+0      TALK_HIGH     all features  0.7281  0.4012     0.2005                        0.5049
+1      TALK_HIGH  no size control  0.7346  0.4145     0.2005                        0.5026
+2      TALK_HIGH        text only  0.7342  0.4144     0.2005                        0.5033
+3       WALK_LOW     all features  0.6675  0.3614     0.2005                        0.5063
+4       WALK_LOW  no size control  0.6552  0.3214     0.2005                        0.5063
+5       WALK_LOW        text only  0.5322  0.2207     0.2005                        0.5158
+6      DECOUPLED     all features  0.6954  0.3626     0.2005                        0.4990
+7      DECOUPLED  no size control  0.6910  0.3452     0.2005                        0.5023
+8      DECOUPLED        text only  0.6640  0.3106     0.2005                        0.5101
+9   DECOUPLED_SA     all features  0.6814  0.3343     0.2005                        0.4987
+10  DECOUPLED_SA  no size control  0.6829  0.3382     0.2005                        0.4955
+11  DECOUPLED_SA        text only  0.6753  0.3153     0.2005                        0.5033
+12  DECOUPLED_10     all features  0.7166  0.2198     0.1005                        0.4866
+13  DECOUPLED_10  no size control  0.7106  0.2055     0.1005                        0.4885
+14  DECOUPLED_10        text only  0.6741  0.1870     0.1005                        0.4970
+15  DECOUPLED_30     all features  0.7006  0.4886     0.3005                        0.5008
+16  DECOUPLED_30  no size control  0.6940  0.4773     0.3005                        0.4993
+17  DECOUPLED_30        text only  0.6636  0.4296     0.3005                        0.5053
+{'overlap_DECOUPLED_vs_SA_jaccard': 0.8507, 'corr_size_WALK_SA': -0.0068}
+                          cliffs_delta             p
+verbatim_carryover             -0.1157  1.874952e-05
+intensity_mismatch             -0.0985  7.340636e-05
+commit_unquantified            -0.0957  3.847369e-05
+boilerplate_share              -0.0499  3.090128e-05
+benford_mad                    -0.0397  5.131512e-01
+turnover_scale_error           -0.0181  1.214663e-01
+high_impact                    -0.0084  6.704707e-01
+restatement_max                 0.0068  7.965735e-01
+scope3_disclosed                0.0165  3.888839e-01
+core_assured                    0.0357  9.445375e-02
+baseline_share                  0.0428  1.407902e-04
+cross_year_sim                  0.0467  8.497350e-02
+ghg_indep_assessed              0.0495  1.377915e-02
+hedge_density                   0.0572  1.157518e-02
+vagueness_ratio                 0.0687  3.434888e-03
+aspiration_density              0.0709  2.519861e-03
+log_turnover                    0.0788  7.927715e-04
+kpi_completeness                0.0826  1.462118e-07
+specificity_index               0.0898  7.919012e-05
+cb_specificity                  0.0983  2.785363e-05
+puffery_density                 0.1204  2.362074e-07
+claim_contradiction_rate        0.1499  3.477438e-02

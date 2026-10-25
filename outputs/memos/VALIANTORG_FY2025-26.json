@@ -1,0 +1,384 @@
+{
+  "timestamp": "2026-09-12T19:17:01",
+  "mode_requested": "offline",
+  "mode_used": "offline",
+  "llm_model": null,
+  "score_model": "models/grs_xgb.json",
+  "score_model_sha256": "57d69e77d73b237d",
+  "evidence_sha256": "11f1e0e05fb257e9",
+  "guard_issues_initial": [],
+  "guard_issues_final": [],
+  "evidence": {
+    "score": {
+      "symbol": "VALIANTORG",
+      "company": "Valiant Organics Limited",
+      "fy": "FY2025-26",
+      "sector": "Chemicals & Plastics",
+      "GRS": 100.0,
+      "band": "Critical",
+      "probability": 0.784,
+      "drivers": [
+        {
+          "id": "S1",
+          "feature": "intensity_mismatch",
+          "description": "|log10(reported \u00f7 recomputed intensity)| off a power of ten",
+          "value": 0.0,
+          "sector_percentile": 5,
+          "shap": 0.924,
+          "direction": "raises risk"
+        },
+        {
+          "id": "S2",
+          "feature": "hedge_density",
+          "description": "Hedging words per 100 claim words",
+          "value": 0.242,
+          "sector_percentile": 47,
+          "shap": 0.426,
+          "direction": "raises risk"
+        },
+        {
+          "id": "S3",
+          "feature": "puffery_density",
+          "description": "Puffery / unqualified superlatives per 100 claim words",
+          "value": 0.242,
+          "sector_percentile": 21,
+          "shap": 0.35,
+          "direction": "raises risk"
+        },
+        {
+          "id": "S4",
+          "feature": "cross_year_sim",
+          "description": "Embedding cosine similarity to own previous-year narrative",
+          "value": 0.955,
+          "sector_percentile": 40,
+          "shap": 0.228,
+          "direction": "raises risk"
+        },
+        {
+          "id": "S5",
+          "feature": "verbatim_carryover",
+          "description": "Share of sentences copied verbatim from own previous year",
+          "value": 0.0,
+          "sector_percentile": 0,
+          "shap": 0.214,
+          "direction": "raises risk"
+        },
+        {
+          "id": "S6",
+          "feature": "specificity_index",
+          "description": "Share of claims carrying number+unit, or number anchored to a date/baseline",
+          "value": 0.103,
+          "sector_percentile": 51,
+          "shap": 0.21,
+          "direction": "raises risk"
+        }
+      ],
+      "mitigants": [
+        {
+          "id": "M1",
+          "feature": "cb_specificity",
+          "description": "ClimateBERT specificity: share of claims classified specific",
+          "value": 0.31,
+          "sector_percentile": 18,
+          "shap": -0.207,
+          "direction": "lowers risk"
+        },
+        {
+          "id": "M2",
+          "feature": "high_impact",
+          "description": "High-impact sector (oil & gas, cement, metals, power, chemicals, paper, textiles)",
+          "value": 1.0,
+          "sector_percentile": 0,
+          "shap": -0.1,
+          "direction": "lowers risk"
+        }
+      ]
+    },
+    "kpis": [
+      {
+        "id": "K1",
+        "metric": "Scope 1+2 intensity (tCO2e per \u20b9 crore)",
+        "value": 242.6251,
+        "sector_median": 36.5806
+      },
+      {
+        "id": "K2",
+        "metric": "YoY change in intensity (log points)",
+        "value": 0.2225,
+        "sector_median": -0.0647
+      },
+      {
+        "id": "K3",
+        "metric": "Renewable share of energy",
+        "value": 0.0095,
+        "sector_median": 0.1185
+      },
+      {
+        "id": "K4",
+        "metric": "Waste recovery rate",
+        "value": 0.4733,
+        "sector_median": 0.6952
+      },
+      {
+        "id": "K5",
+        "metric": "Core KPI completeness",
+        "value": 1.0,
+        "sector_median": 1.0
+      },
+      {
+        "id": "K6",
+        "metric": "Largest prior-year restatement (log)",
+        "value": 7.0199,
+        "sector_median": 0.0
+      },
+      {
+        "id": "K7",
+        "metric": "Reported vs recomputed intensity mismatch (log10)",
+        "value": 0.0,
+        "sector_median": 0.0
+      },
+      {
+        "id": "K8",
+        "metric": "BRSR Core assured (1 = yes)",
+        "value": 0.0,
+        "sector_median": 0.0
+      },
+      {
+        "id": "K9",
+        "metric": "GHG independently assessed (1 = yes)",
+        "value": 0.0,
+        "sector_median": 0.0
+      }
+    ],
+    "claims": [
+      {
+        "id": "C1",
+        "text": "The Company remains committed to continuously enhancing its water management practices through process optimization, infrastructure improvements, and increased reuse of treated water wherever operationally feasible.",
+        "field": "NotesPrinciple6ExplanatoryTextBlock",
+        "topic": "Water",
+        "quantified": false,
+        "has_year": false,
+        "baseline": false,
+        "hedges": 0,
+        "aspirational": 1,
+        "puffery": 0
+      },
+      {
+        "id": "C2",
+        "text": "These initiatives have enhanced wastewater treatment efficiency, improved water recycling and strengthened compliance with applicable environmental requirements.",
+        "field": "DetailsOfCoverageAndImplementationIfForZeroLiquidDischargeExplanatoryTextBlock",
+        "topic": "Water",
+        "quantified": false,
+        "has_year": false,
+        "baseline": false,
+        "hedges": 0,
+        "aspirational": 1,
+        "puffery": 0
+      },
+      {
+        "id": "C3",
+        "text": "Development of greenbelt areas at manufacturing facilities, including approximately 15,500 sq. metres at Jhagadia Unit 2 and an additional 500 sq. metres at another manufacturing location, contributing to carbon sequestration, biodiversity enhancement and improved environmental performance.",
+        "field": "DetailsOfProjectRelatedToReducingGreenHouseGasEmissionExplanatoryTextBlock",
+        "topic": "Biodiversity & land",
+        "quantified": false,
+        "has_year": false,
+        "baseline": false,
+        "hedges": 1,
+        "aspirational": 0,
+        "puffery": 0
+      },
+      {
+        "id": "C4",
+        "text": "Key efforts included enhancing resource efficiency, strengthening water conservation and Zero Liquid Discharge (ZLD) infrastructure, improving waste management practices, increasing renewable energy adoption, and implementing process improvements aimed at reducing emissions and optimizing operational performance.",
+        "field": "StatementByDirectorResponsibleForTheBusinessResponsibilityReportHighlightingESGR",
+        "topic": "Water",
+        "quantified": false,
+        "has_year": false,
+        "baseline": false,
+        "hedges": 0,
+        "aspirational": 1,
+        "puffery": 0
+      },
+      {
+        "id": "C5",
+        "text": "The Company also continues to implement initiatives to minimise the use and impact of hazardous chemicals through process optimisation, efficient manufacturing technologies and improved process controls.",
+        "field": "DetailsOfWasteManagementPracticesAdoptedInYourEstablishmentsAndTheStrategyAdopte",
+        "topic": "Waste & circularity",
+        "quantified": false,
+        "has_year": false,
+        "baseline": false,
+        "hedges": 0,
+        "aspirational": 2,
+        "puffery": 0
+      },
+      {
+        "id": "C6",
+        "text": "These measures collectively support the Company's ongoing efforts towards efficient water utilisation, pollution prevention and sustainable manufacturing.",
+        "field": "DetailsOfCoverageAndImplementationIfForZeroLiquidDischargeExplanatoryTextBlock",
+        "topic": "Water",
+        "quantified": false,
+        "has_year": false,
+        "baseline": false,
+        "hedges": 0,
+        "aspirational": 2,
+        "puffery": 0
+      },
+      {
+        "id": "C7",
+        "text": "The Company continues to adopt the principles of Reduce, Reuse and Recycle to minimise waste generation and improve resource utilisation.",
+        "field": "DetailsOfWasteManagementPracticesAdoptedInYourEstablishmentsAndTheStrategyAdopte",
+        "topic": "Waste & circularity",
+        "quantified": false,
+        "has_year": false,
+        "baseline": false,
+        "hedges": 0,
+        "aspirational": 1,
+        "puffery": 0
+      },
+      {
+        "id": "C8",
+        "text": "E4 - The Company continues to adopt a structured approach to water management with a strong emphasis on water conservation, treatment, recycling, and reuse across its manufacturing facilities.",
+        "field": "NotesPrinciple6ExplanatoryTextBlock",
+        "topic": "Water",
+        "quantified": false,
+        "has_year": false,
+        "baseline": false,
+        "hedges": 0,
+        "aspirational": 1,
+        "puffery": 0
+      }
+    ],
+    "verifications": [],
+    "claim_tags": [
+      {
+        "claim_id": "C1",
+        "brsr_core_attribute": "Water footprint",
+        "ngrbc_principle": "P6",
+        "claim_type": "achievement",
+        "quantified": false,
+        "has_baseline": false,
+        "has_deadline": false
+      },
+      {
+        "claim_id": "C2",
+        "brsr_core_attribute": "Water footprint",
+        "ngrbc_principle": "P6",
+        "claim_type": "aspiration",
+        "quantified": false,
+        "has_baseline": false,
+        "has_deadline": false
+      },
+      {
+        "claim_id": "C3",
+        "brsr_core_attribute": "Not a BRSR Core attribute",
+        "ngrbc_principle": "P6",
+        "claim_type": "initiative",
+        "quantified": false,
+        "has_baseline": false,
+        "has_deadline": false
+      },
+      {
+        "claim_id": "C4",
+        "brsr_core_attribute": "Water footprint",
+        "ngrbc_principle": "P6",
+        "claim_type": "achievement",
+        "quantified": false,
+        "has_baseline": false,
+        "has_deadline": false
+      },
+      {
+        "claim_id": "C5",
+        "brsr_core_attribute": "Circularity / waste",
+        "ngrbc_principle": "P6",
+        "claim_type": "aspiration",
+        "quantified": false,
+        "has_baseline": false,
+        "has_deadline": false
+      },
+      {
+        "claim_id": "C6",
+        "brsr_core_attribute": "Water footprint",
+        "ngrbc_principle": "P6",
+        "claim_type": "aspiration",
+        "quantified": false,
+        "has_baseline": false,
+        "has_deadline": false
+      },
+      {
+        "claim_id": "C7",
+        "brsr_core_attribute": "Circularity / waste",
+        "ngrbc_principle": "P6",
+        "claim_type": "achievement",
+        "quantified": false,
+        "has_baseline": false,
+        "has_deadline": false
+      },
+      {
+        "claim_id": "C8",
+        "brsr_core_attribute": "Water footprint",
+        "ngrbc_principle": "P6",
+        "claim_type": "aspiration",
+        "quantified": false,
+        "has_baseline": false,
+        "has_deadline": false
+      }
+    ]
+  },
+  "memo": {
+    "headline": "Valiant Organics Limited (FY2025-26): GRS 100/100 \u2014 Critical triage priority within Chemicals & Plastics.",
+    "key_drivers": [
+      {
+        "driver": "intensity_mismatch",
+        "evidence_ids": [
+          "S1"
+        ],
+        "explanation": "|log10(reported \u00f7 recomputed intensity)| off a power of ten = 0.0, 5th percentile in sector (SHAP +0.924)."
+      },
+      {
+        "driver": "hedge_density",
+        "evidence_ids": [
+          "S2"
+        ],
+        "explanation": "Hedging words per 100 claim words = 0.242, 47th percentile in sector (SHAP +0.426)."
+      },
+      {
+        "driver": "puffery_density",
+        "evidence_ids": [
+          "S3"
+        ],
+        "explanation": "Puffery / unqualified superlatives per 100 claim words = 0.242, 21th percentile in sector (SHAP +0.350)."
+      },
+      {
+        "driver": "cross_year_sim",
+        "evidence_ids": [
+          "S4"
+        ],
+        "explanation": "Embedding cosine similarity to own previous-year narrative = 0.955, 40th percentile in sector (SHAP +0.228)."
+      }
+    ],
+    "mitigating_factors": [
+      {
+        "driver": "cb_specificity",
+        "evidence_ids": [
+          "M1"
+        ],
+        "explanation": "ClimateBERT specificity: share of claims classified specific = 0.31, 18th percentile in sector (SHAP -0.207)."
+      },
+      {
+        "driver": "high_impact",
+        "evidence_ids": [
+          "M2"
+        ],
+        "explanation": "High-impact sector (oil & gas, cement, metals, power, chemicals, paper, textiles) = 1.0, 0th percentile in sector (SHAP -0.100)."
+      }
+    ],
+    "suggested_procedures": [
+      "Perform standard BRSR Core assurance procedures on Principle 6 disclosures."
+    ],
+    "limitations": [
+      "The GRS is a statistical triage signal, not a finding of greenwashing or intent.",
+      "Labels are derived from sector-relative talk\u2013performance gaps, not from adjudicated cases.",
+      "Scores rank filings within a fiscal year; they are not comparable as absolute probabilities across years."
+    ]
+  }
+}

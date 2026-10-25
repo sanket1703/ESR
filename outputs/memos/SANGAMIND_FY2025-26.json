@@ -1,0 +1,385 @@
+{
+  "timestamp": "2026-09-12T19:17:01",
+  "mode_requested": "offline",
+  "mode_used": "offline",
+  "llm_model": null,
+  "score_model": "models/grs_xgb.json",
+  "score_model_sha256": "57d69e77d73b237d",
+  "evidence_sha256": "99120c1c6cb659c5",
+  "guard_issues_initial": [],
+  "guard_issues_final": [],
+  "evidence": {
+    "score": {
+      "symbol": "SANGAMIND",
+      "company": "SANGAM (INDIA) LIMITED",
+      "fy": "FY2025-26",
+      "sector": "Textiles & Apparel",
+      "GRS": 99.6,
+      "band": "Critical",
+      "probability": 0.687,
+      "drivers": [
+        {
+          "id": "S1",
+          "feature": "specificity_index",
+          "description": "Share of claims carrying number+unit, or number anchored to a date/baseline",
+          "value": 0.056,
+          "sector_percentile": 26,
+          "shap": 0.552,
+          "direction": "raises risk"
+        },
+        {
+          "id": "S2",
+          "feature": "intensity_mismatch",
+          "description": "|log10(reported \u00f7 recomputed intensity)| off a power of ten",
+          "value": 0.0,
+          "sector_percentile": 14,
+          "shap": 0.497,
+          "direction": "raises risk"
+        },
+        {
+          "id": "S3",
+          "feature": "hedge_density",
+          "description": "Hedging words per 100 claim words",
+          "value": 0.192,
+          "sector_percentile": 37,
+          "shap": 0.447,
+          "direction": "raises risk"
+        },
+        {
+          "id": "S4",
+          "feature": "vagueness_ratio",
+          "description": "Share of environmental claims that are hedged/aspirational/puffed and unquantified",
+          "value": 0.611,
+          "sector_percentile": 84,
+          "shap": 0.236,
+          "direction": "raises risk"
+        },
+        {
+          "id": "S5",
+          "feature": "cross_year_sim",
+          "description": "Embedding cosine similarity to own previous-year narrative",
+          "value": 0.954,
+          "sector_percentile": 47,
+          "shap": 0.19,
+          "direction": "raises risk"
+        },
+        {
+          "id": "S6",
+          "feature": "verbatim_carryover",
+          "description": "Share of sentences copied verbatim from own previous year",
+          "value": 0.0,
+          "sector_percentile": 0,
+          "shap": 0.183,
+          "direction": "raises risk"
+        }
+      ],
+      "mitigants": [
+        {
+          "id": "M1",
+          "feature": "high_impact",
+          "description": "High-impact sector (oil & gas, cement, metals, power, chemicals, paper, textiles)",
+          "value": 1.0,
+          "sector_percentile": 0,
+          "shap": -0.127,
+          "direction": "lowers risk"
+        },
+        {
+          "id": "M2",
+          "feature": "log_turnover",
+          "description": "log10 turnover (\u20b9 crore) \u2014 size control",
+          "value": 3.504,
+          "sector_percentile": 70,
+          "shap": -0.115,
+          "direction": "lowers risk"
+        }
+      ]
+    },
+    "kpis": [
+      {
+        "id": "K1",
+        "metric": "Scope 1+2 intensity (tCO2e per \u20b9 crore)",
+        "value": 120.5446,
+        "sector_median": 37.0443
+      },
+      {
+        "id": "K2",
+        "metric": "YoY change in intensity (log points)",
+        "value": -0.0503,
+        "sector_median": 0.0179
+      },
+      {
+        "id": "K3",
+        "metric": "Renewable share of energy",
+        "value": 0.0361,
+        "sector_median": 0.1199
+      },
+      {
+        "id": "K4",
+        "metric": "Waste recovery rate",
+        "value": 0.1218,
+        "sector_median": 0.6633
+      },
+      {
+        "id": "K5",
+        "metric": "Core KPI completeness",
+        "value": 1.0,
+        "sector_median": 1.0
+      },
+      {
+        "id": "K6",
+        "metric": "Largest prior-year restatement (log)",
+        "value": 0.0,
+        "sector_median": 0.0
+      },
+      {
+        "id": "K7",
+        "metric": "Reported vs recomputed intensity mismatch (log10)",
+        "value": 0.0,
+        "sector_median": 0.0
+      },
+      {
+        "id": "K8",
+        "metric": "BRSR Core assured (1 = yes)",
+        "value": 0.0,
+        "sector_median": 0.0
+      },
+      {
+        "id": "K9",
+        "metric": "GHG independently assessed (1 = yes)",
+        "value": 0.0,
+        "sector_median": 0.5
+      }
+    ],
+    "claims": [
+      {
+        "id": "C1",
+        "text": "As Director of the Company, I am pleased to present our Business Responsibility and Sustainability Report, which reflects our continued commitment to integrating Environmental, Social, and Governance (ESG) principles into our business strategy.",
+        "field": "StatementByDirectorResponsibleForTheBusinessResponsibilityReportHighlightingESGR",
+        "topic": "Governance & policy",
+        "quantified": false,
+        "has_year": false,
+        "baseline": false,
+        "hedges": 0,
+        "aspirational": 1,
+        "puffery": 0
+      },
+      {
+        "id": "C2",
+        "text": "Additionally, except for the Sareri plant, all facilities follow the Zero Liquid Discharge (ZLD) principle, demonstrating the Company\u2019s commitment to sustainable water management and environmentally responsible operations",
+        "field": "DetailsOfCoverageAndImplementationIfForZeroLiquidDischargeExplanatoryTextBlock",
+        "topic": "Water",
+        "quantified": false,
+        "has_year": false,
+        "baseline": false,
+        "hedges": 0,
+        "aspirational": 1,
+        "puffery": 0
+      },
+      {
+        "id": "C3",
+        "text": "The Company recognizes that improper waste and effluent management can pose significant risks to the environment and human health, and is therefore committed to managing such waste in a safe and sustainable manner.",
+        "field": "DetailsOfWasteManagementPracticesAdoptedInYourEstablishmentsAndTheStrategyAdopte",
+        "topic": "Waste & circularity",
+        "quantified": false,
+        "has_year": false,
+        "baseline": false,
+        "hedges": 0,
+        "aspirational": 1,
+        "puffery": 1
+      },
+      {
+        "id": "C4",
+        "text": "Through these initiatives, SIL continues to strengthen its commitment towards climate action by enhancing renewable energy usage, improving operational efficiency, promoting resource circularity, and reducing overall GHG emissions across its operations.",
+        "field": "DetailsOfProjectRelatedToReducingGreenHouseGasEmissionExplanatoryTextBlock",
+        "topic": "Energy",
+        "quantified": false,
+        "has_year": false,
+        "baseline": false,
+        "hedges": 0,
+        "aspirational": 3,
+        "puffery": 0
+      },
+      {
+        "id": "C5",
+        "text": "This backward integration initiative supports sustainable value chain development by: o Increasing the use of recycled raw materials, o Reducing waste generation and landfill disposal of plastic bottles, o Lowering carbon emissions associated with virgin fibre manufacturing, o Reducing logistics and operational inefficiencies through integrated operations, and o Strengthening the Company\u2019s ESG and",
+        "field": "DetailsOfProjectRelatedToReducingGreenHouseGasEmissionExplanatoryTextBlock",
+        "topic": "Waste & circularity",
+        "quantified": false,
+        "has_year": false,
+        "baseline": false,
+        "hedges": 0,
+        "aspirational": 1,
+        "puffery": 0
+      },
+      {
+        "id": "C6",
+        "text": "These solar installations generate clean and renewable energy, thereby reducing dependence on fossil fuel-based electricity and lowering GHG emissions.",
+        "field": "DetailsOfProjectRelatedToReducingGreenHouseGasEmissionExplanatoryTextBlock",
+        "topic": "Energy",
+        "quantified": false,
+        "has_year": false,
+        "baseline": false,
+        "hedges": 0,
+        "aspirational": 0,
+        "puffery": 1
+      },
+      {
+        "id": "C7",
+        "text": "Sangam (India) Limited (SIL) has undertaken multiple projects and initiatives focused on reducing greenhouse gas (GHG) emissions through renewable energy adoption, energy efficiency improvement, and circular economy practices.",
+        "field": "DetailsOfProjectRelatedToReducingGreenHouseGasEmissionExplanatoryTextBlock",
+        "topic": "GHG emissions",
+        "quantified": false,
+        "has_year": false,
+        "baseline": false,
+        "hedges": 0,
+        "aspirational": 1,
+        "puffery": 0
+      },
+      {
+        "id": "C8",
+        "text": "The system enables the simultaneous production and utilization of steam, contributing to improved operational efficiency and a significant reduction in the Company's carbon footprint.",
+        "field": "DetailsOfProjectRelatedToReducingGreenHouseGasEmissionExplanatoryTextBlock",
+        "topic": "Energy",
+        "quantified": false,
+        "has_year": false,
+        "baseline": false,
+        "hedges": 0,
+        "aspirational": 0,
+        "puffery": 1
+      }
+    ],
+    "verifications": [],
+    "claim_tags": [
+      {
+        "claim_id": "C1",
+        "brsr_core_attribute": "Not a BRSR Core attribute",
+        "ngrbc_principle": "P6",
+        "claim_type": "aspiration",
+        "quantified": false,
+        "has_baseline": false,
+        "has_deadline": false
+      },
+      {
+        "claim_id": "C2",
+        "brsr_core_attribute": "Water footprint",
+        "ngrbc_principle": "P6",
+        "claim_type": "aspiration",
+        "quantified": false,
+        "has_baseline": false,
+        "has_deadline": false
+      },
+      {
+        "claim_id": "C3",
+        "brsr_core_attribute": "Circularity / waste",
+        "ngrbc_principle": "P6",
+        "claim_type": "aspiration",
+        "quantified": false,
+        "has_baseline": false,
+        "has_deadline": false
+      },
+      {
+        "claim_id": "C4",
+        "brsr_core_attribute": "Energy footprint",
+        "ngrbc_principle": "P6",
+        "claim_type": "achievement",
+        "quantified": false,
+        "has_baseline": false,
+        "has_deadline": false
+      },
+      {
+        "claim_id": "C5",
+        "brsr_core_attribute": "Circularity / waste",
+        "ngrbc_principle": "P6",
+        "claim_type": "achievement",
+        "quantified": false,
+        "has_baseline": false,
+        "has_deadline": false
+      },
+      {
+        "claim_id": "C6",
+        "brsr_core_attribute": "Energy footprint",
+        "ngrbc_principle": "P6",
+        "claim_type": "achievement",
+        "quantified": false,
+        "has_baseline": false,
+        "has_deadline": false
+      },
+      {
+        "claim_id": "C7",
+        "brsr_core_attribute": "GHG footprint",
+        "ngrbc_principle": "P6",
+        "claim_type": "achievement",
+        "quantified": false,
+        "has_baseline": false,
+        "has_deadline": false
+      },
+      {
+        "claim_id": "C8",
+        "brsr_core_attribute": "Energy footprint",
+        "ngrbc_principle": "P6",
+        "claim_type": "achievement",
+        "quantified": false,
+        "has_baseline": false,
+        "has_deadline": false
+      }
+    ]
+  },
+  "memo": {
+    "headline": "SANGAM (INDIA) LIMITED (FY2025-26): GRS 100/100 \u2014 Critical triage priority within Textiles & Apparel.",
+    "key_drivers": [
+      {
+        "driver": "specificity_index",
+        "evidence_ids": [
+          "S1"
+        ],
+        "explanation": "Share of claims carrying number+unit, or number anchored to a date/baseline = 0.056, 26th percentile in sector (SHAP +0.552)."
+      },
+      {
+        "driver": "intensity_mismatch",
+        "evidence_ids": [
+          "S2"
+        ],
+        "explanation": "|log10(reported \u00f7 recomputed intensity)| off a power of ten = 0.0, 14th percentile in sector (SHAP +0.497)."
+      },
+      {
+        "driver": "hedge_density",
+        "evidence_ids": [
+          "S3"
+        ],
+        "explanation": "Hedging words per 100 claim words = 0.192, 37th percentile in sector (SHAP +0.447)."
+      },
+      {
+        "driver": "vagueness_ratio",
+        "evidence_ids": [
+          "S4"
+        ],
+        "explanation": "Share of environmental claims that are hedged/aspirational/puffed and unquantified = 0.611, 84th percentile in sector (SHAP +0.236)."
+      }
+    ],
+    "mitigating_factors": [
+      {
+        "driver": "high_impact",
+        "evidence_ids": [
+          "M1"
+        ],
+        "explanation": "High-impact sector (oil & gas, cement, metals, power, chemicals, paper, textiles) = 1.0, 0th percentile in sector (SHAP -0.127)."
+      },
+      {
+        "driver": "log_turnover",
+        "evidence_ids": [
+          "M2"
+        ],
+        "explanation": "log10 turnover (\u20b9 crore) \u2014 size control = 3.504, 70th percentile in sector (SHAP -0.115)."
+      }
+    ],
+    "suggested_procedures": [
+      "Match each environmental claim to a BRSR Core KPI and confirm the underlying calculation.",
+      "Request quantified support (baseline, unit, period) for the hedged environmental claims listed."
+    ],
+    "limitations": [
+      "The GRS is a statistical triage signal, not a finding of greenwashing or intent.",
+      "Labels are derived from sector-relative talk\u2013performance gaps, not from adjudicated cases.",
+      "Scores rank filings within a fiscal year; they are not comparable as absolute probabilities across years."
+    ]
+  }
+}

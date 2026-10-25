@@ -1,0 +1,18 @@
+{
+  "threshold_selected_on_validation": 0.05,
+  "validation_f1_at_threshold": 0.8507,
+  "test": {
+    "0.5": {
+      "test_acc": 0.8755,
+      "test_precision": 0.8864,
+      "test_recall": 0.5821,
+      "test_f1": 0.7027
+    },
+    "0.05": {
+      "test_acc": 0.8792,
+      "test_precision": 0.7966,
+      "test_recall": 0.7015,
+      "test_f1": 0.746
+    }
+  }
+}

@@ -1,0 +1,384 @@
+{
+  "timestamp": "2026-09-12T19:17:01",
+  "mode_requested": "offline",
+  "mode_used": "offline",
+  "llm_model": null,
+  "score_model": "models/grs_xgb.json",
+  "score_model_sha256": "57d69e77d73b237d",
+  "evidence_sha256": "fbd3d737050f334a",
+  "guard_issues_initial": [],
+  "guard_issues_final": [],
+  "evidence": {
+    "score": {
+      "symbol": "RENUKA",
+      "company": "Shree Renuka Sugars Limited",
+      "fy": "FY2025-26",
+      "sector": "Agri & Food",
+      "GRS": 99.8,
+      "band": "Critical",
+      "probability": 0.706,
+      "drivers": [
+        {
+          "id": "S1",
+          "feature": "intensity_mismatch",
+          "description": "|log10(reported \u00f7 recomputed intensity)| off a power of ten",
+          "value": 0.0,
+          "sector_percentile": 5,
+          "shap": 0.813,
+          "direction": "raises risk"
+        },
+        {
+          "id": "S2",
+          "feature": "hedge_density",
+          "description": "Hedging words per 100 claim words",
+          "value": 0.214,
+          "sector_percentile": 43,
+          "shap": 0.368,
+          "direction": "raises risk"
+        },
+        {
+          "id": "S3",
+          "feature": "log_turnover",
+          "description": "log10 turnover (\u20b9 crore) \u2014 size control",
+          "value": 3.931,
+          "sector_percentile": 77,
+          "shap": -0.207,
+          "direction": "lowers risk"
+        },
+        {
+          "id": "S4",
+          "feature": "vagueness_ratio",
+          "description": "Share of environmental claims that are hedged/aspirational/puffed and unquantified",
+          "value": 0.588,
+          "sector_percentile": 75,
+          "shap": 0.167,
+          "direction": "raises risk"
+        },
+        {
+          "id": "S5",
+          "feature": "cb_specificity",
+          "description": "ClimateBERT specificity: share of claims classified specific",
+          "value": 0.588,
+          "sector_percentile": 71,
+          "shap": 0.156,
+          "direction": "raises risk"
+        },
+        {
+          "id": "S6",
+          "feature": "verbatim_carryover",
+          "description": "Share of sentences copied verbatim from own previous year",
+          "value": 0.012,
+          "sector_percentile": 18,
+          "shap": 0.139,
+          "direction": "raises risk"
+        }
+      ],
+      "mitigants": [
+        {
+          "id": "M1",
+          "feature": "log_turnover",
+          "description": "log10 turnover (\u20b9 crore) \u2014 size control",
+          "value": 3.931,
+          "sector_percentile": 77,
+          "shap": -0.207,
+          "direction": "lowers risk"
+        },
+        {
+          "id": "M2",
+          "feature": "aspiration_density",
+          "description": "Aspirational ('strive', 'journey', 'committed to') words per 100 claim words",
+          "value": 2.141,
+          "sector_percentile": 59,
+          "shap": -0.077,
+          "direction": "lowers risk"
+        }
+      ]
+    },
+    "kpis": [
+      {
+        "id": "K1",
+        "metric": "Scope 1+2 intensity (tCO2e per \u20b9 crore)",
+        "value": 38.488,
+        "sector_median": 12.5359
+      },
+      {
+        "id": "K2",
+        "metric": "YoY change in intensity (log points)",
+        "value": -1.2954,
+        "sector_median": -0.1155
+      },
+      {
+        "id": "K3",
+        "metric": "Renewable share of energy",
+        "value": 0.793,
+        "sector_median": 0.6283
+      },
+      {
+        "id": "K4",
+        "metric": "Waste recovery rate",
+        "value": 0.6472,
+        "sector_median": 0.7528
+      },
+      {
+        "id": "K5",
+        "metric": "Core KPI completeness",
+        "value": 1.0,
+        "sector_median": 1.0
+      },
+      {
+        "id": "K6",
+        "metric": "Largest prior-year restatement (log)",
+        "value": 1.5145,
+        "sector_median": 0.0001
+      },
+      {
+        "id": "K7",
+        "metric": "Reported vs recomputed intensity mismatch (log10)",
+        "value": 0.0,
+        "sector_median": 0.0
+      },
+      {
+        "id": "K8",
+        "metric": "BRSR Core assured (1 = yes)",
+        "value": 0.0,
+        "sector_median": 0.0
+      },
+      {
+        "id": "K9",
+        "metric": "GHG independently assessed (1 = yes)",
+        "value": 0.0,
+        "sector_median": 1.0
+      }
+    ],
+    "claims": [
+      {
+        "id": "C1",
+        "text": "We are committed to Zero Liquid Discharge and generate a significant portion of our energy from bagasse, enabling us to make productive use of renewable biomass while reducing carbon emissions.",
+        "field": "StatementByDirectorResponsibleForTheBusinessResponsibilityReportHighlightingESGR",
+        "topic": "Water",
+        "quantified": false,
+        "has_year": false,
+        "baseline": false,
+        "hedges": 0,
+        "aspirational": 1,
+        "puffery": 1
+      },
+      {
+        "id": "C2",
+        "text": "The Company adopts a systematic approach for the management of hazardous waste, with a focus on reuse, recovery, and environmentally sound disposal.",
+        "field": "DetailsOfWasteManagementPracticesAdoptedInYourEstablishmentsAndTheStrategyAdopte",
+        "topic": "Waste & circularity",
+        "quantified": false,
+        "has_year": false,
+        "baseline": false,
+        "hedges": 0,
+        "aspirational": 1,
+        "puffery": 0
+      },
+      {
+        "id": "C3",
+        "text": "Through this ongoing afforestation and green belt development programme, Shree Renuka Sugars Limited remains committed to reducing its environmental footprint, enhancing natural carbon sinks, and supporting its long-term decarbonisation and sustainability objectives.",
+        "field": "DetailsOfProjectRelatedToReducingGreenHouseGasEmissionExplanatoryTextBlock",
+        "topic": "Biodiversity & land",
+        "quantified": false,
+        "has_year": false,
+        "baseline": false,
+        "hedges": 0,
+        "aspirational": 1,
+        "puffery": 1
+      },
+      {
+        "id": "C4",
+        "text": "In the future, we will strive to further enhance the efficiency of our energy and resources consumption, implement practical and innovative solutions, and grow our sustainability efforts.",
+        "field": "StatementByDirectorResponsibleForTheBusinessResponsibilityReportHighlightingESGR",
+        "topic": "Energy",
+        "quantified": false,
+        "has_year": false,
+        "baseline": false,
+        "hedges": 0,
+        "aspirational": 2,
+        "puffery": 0
+      },
+      {
+        "id": "C5",
+        "text": "We strive to play our part in India's energy security and sustainability goals by producing ethanol responsibly, operating efficiently and continuing to engage with farmers, while creating a responsible and resilient business for the future.",
+        "field": "StatementByDirectorResponsibleForTheBusinessResponsibilityReportHighlightingESGR",
+        "topic": "Waste & circularity",
+        "quantified": false,
+        "has_year": false,
+        "baseline": false,
+        "hedges": 0,
+        "aspirational": 1,
+        "puffery": 0
+      },
+      {
+        "id": "C6",
+        "text": "Zero Liquid Discharge (ZLD) Initiatives: Shree Renuka Sugars Limited is actively progressing towards achieving sustainable water management through the implementation of Zero Liquid Discharge (ZLD) systems at its select units: Ajinkyatara Unit: At this unit, a ZLD approach is practiced wherein acidic and alkaline water generated from the Water Treatment Plant (WTP) is neutralized in a dedicated ne",
+        "field": "DetailsOfCoverageAndImplementationIfForZeroLiquidDischargeExplanatoryTextBlock",
+        "topic": "Water",
+        "quantified": false,
+        "has_year": false,
+        "baseline": false,
+        "hedges": 0,
+        "aspirational": 1,
+        "puffery": 0
+      },
+      {
+        "id": "C7",
+        "text": "These plantations contribute to enhancing green cover while supporting ecosystem restoration, habitat creation, and long-term carbon absorption.",
+        "field": "DetailsOfProjectRelatedToReducingGreenHouseGasEmissionExplanatoryTextBlock",
+        "topic": "Biodiversity & land",
+        "quantified": false,
+        "has_year": false,
+        "baseline": false,
+        "hedges": 0,
+        "aspirational": 0,
+        "puffery": 1
+      },
+      {
+        "id": "C8",
+        "text": "The initiative focuses on enhancing carbon sequestration, improving local biodiversity, reducing dust and noise pollution, moderating the microclimate, and creating healthier ecosystems around operational facilities.",
+        "field": "DetailsOfProjectRelatedToReducingGreenHouseGasEmissionExplanatoryTextBlock",
+        "topic": "Air & pollution",
+        "quantified": false,
+        "has_year": false,
+        "baseline": false,
+        "hedges": 1,
+        "aspirational": 2,
+        "puffery": 0
+      }
+    ],
+    "verifications": [],
+    "claim_tags": [
+      {
+        "claim_id": "C1",
+        "brsr_core_attribute": "Water footprint",
+        "ngrbc_principle": "P6",
+        "claim_type": "achievement",
+        "quantified": false,
+        "has_baseline": false,
+        "has_deadline": false
+      },
+      {
+        "claim_id": "C2",
+        "brsr_core_attribute": "Circularity / waste",
+        "ngrbc_principle": "P6",
+        "claim_type": "aspiration",
+        "quantified": false,
+        "has_baseline": false,
+        "has_deadline": false
+      },
+      {
+        "claim_id": "C3",
+        "brsr_core_attribute": "Not a BRSR Core attribute",
+        "ngrbc_principle": "P6",
+        "claim_type": "achievement",
+        "quantified": false,
+        "has_baseline": false,
+        "has_deadline": false
+      },
+      {
+        "claim_id": "C4",
+        "brsr_core_attribute": "Energy footprint",
+        "ngrbc_principle": "P6",
+        "claim_type": "aspiration",
+        "quantified": false,
+        "has_baseline": false,
+        "has_deadline": false
+      },
+      {
+        "claim_id": "C5",
+        "brsr_core_attribute": "Circularity / waste",
+        "ngrbc_principle": "P6",
+        "claim_type": "aspiration",
+        "quantified": false,
+        "has_baseline": false,
+        "has_deadline": false
+      },
+      {
+        "claim_id": "C6",
+        "brsr_core_attribute": "Water footprint",
+        "ngrbc_principle": "P6",
+        "claim_type": "achievement",
+        "quantified": false,
+        "has_baseline": false,
+        "has_deadline": false
+      },
+      {
+        "claim_id": "C7",
+        "brsr_core_attribute": "Not a BRSR Core attribute",
+        "ngrbc_principle": "P6",
+        "claim_type": "initiative",
+        "quantified": false,
+        "has_baseline": false,
+        "has_deadline": false
+      },
+      {
+        "claim_id": "C8",
+        "brsr_core_attribute": "Not a BRSR Core attribute",
+        "ngrbc_principle": "P6",
+        "claim_type": "achievement",
+        "quantified": false,
+        "has_baseline": false,
+        "has_deadline": false
+      }
+    ]
+  },
+  "memo": {
+    "headline": "Shree Renuka Sugars Limited (FY2025-26): GRS 100/100 \u2014 Critical triage priority within Agri & Food.",
+    "key_drivers": [
+      {
+        "driver": "intensity_mismatch",
+        "evidence_ids": [
+          "S1"
+        ],
+        "explanation": "|log10(reported \u00f7 recomputed intensity)| off a power of ten = 0.0, 5th percentile in sector (SHAP +0.813)."
+      },
+      {
+        "driver": "hedge_density",
+        "evidence_ids": [
+          "S2"
+        ],
+        "explanation": "Hedging words per 100 claim words = 0.214, 43th percentile in sector (SHAP +0.368)."
+      },
+      {
+        "driver": "vagueness_ratio",
+        "evidence_ids": [
+          "S4"
+        ],
+        "explanation": "Share of environmental claims that are hedged/aspirational/puffed and unquantified = 0.588, 75th percentile in sector (SHAP +0.167)."
+      },
+      {
+        "driver": "cb_specificity",
+        "evidence_ids": [
+          "S5"
+        ],
+        "explanation": "ClimateBERT specificity: share of claims classified specific = 0.588, 71th percentile in sector (SHAP +0.156)."
+      }
+    ],
+    "mitigating_factors": [
+      {
+        "driver": "log_turnover",
+        "evidence_ids": [
+          "S3"
+        ],
+        "explanation": "log10 turnover (\u20b9 crore) \u2014 size control = 3.931, 77th percentile in sector (SHAP -0.207)."
+      },
+      {
+        "driver": "aspiration_density",
+        "evidence_ids": [
+          "M2"
+        ],
+        "explanation": "Aspirational ('strive', 'journey', 'committed to') words per 100 claim words = 2.141, 59th percentile in sector (SHAP -0.077)."
+      }
+    ],
+    "suggested_procedures": [
+      "Request quantified support (baseline, unit, period) for the hedged environmental claims listed."
+    ],
+    "limitations": [
+      "The GRS is a statistical triage signal, not a finding of greenwashing or intent.",
+      "Labels are derived from sector-relative talk\u2013performance gaps, not from adjudicated cases.",
+      "Scores rank filings within a fiscal year; they are not comparable as absolute probabilities across years."
+    ]
+  }
+}

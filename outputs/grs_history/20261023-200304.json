@@ -1,0 +1,15 @@
+{
+  "id": "20261023-200304",
+  "created": "2026-10-23T20:03:04+00:00",
+  "hash": "ed7ce20ddfc8c274",
+  "label": "Before emissions/energy unit reconciliation (original thesis run)",
+  "filings": 3771,
+  "companies": 1211,
+  "fys": [
+    "FY2022-23",
+    "FY2023-24",
+    "FY2024-25",
+    "FY2025-26"
+  ],
+  "model_auc": 0.695
+}

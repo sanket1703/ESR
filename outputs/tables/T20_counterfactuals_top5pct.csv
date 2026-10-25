@@ -1,0 +1,190 @@
+symbol,fy,p_before,p_after,n_changes,changes,below_triage_threshold
+AARTIDRUGS,FY2023-24,0.688144,0.25801858,2,hedge_density → puffery_density,True
+AARTIDRUGS,FY2024-25,0.7241429,0.26533702,3,hedge_density → puffery_density → specificity_index,True
+ABCAPITAL,FY2023-24,0.65628195,0.30447778,4,puffery_density → vagueness_ratio → specificity_index → commit_unquantified,True
+ACUTAAS,FY2025-26,0.3895379,0.29041275,1,hedge_density,True
+ADANIENSOL,FY2024-25,0.35035738,0.20582475,1,puffery_density,True
+ADANIGREEN,FY2024-25,0.38674453,0.15107389,1,hedge_density,True
+ADANIPORTS,FY2022-23,0.38003245,0.24932718,1,puffery_density,True
+ADANIPORTS,FY2024-25,0.36060262,0.26732978,1,specificity_index,True
+ADANIPOWER,FY2024-25,0.33858472,0.24117248,1,puffery_density,True
+ADANITRANS,FY2022-23,0.50228924,0.28729278,1,puffery_density,True
+AKUMS,FY2025-26,0.44639716,0.29975477,1,puffery_density,True
+ALIVUS,FY2025-26,0.5000096,0.2501207,2,puffery_density → specificity_index,True
+AMIORG,FY2022-23,0.3736099,0.2544148,1,hedge_density,True
+ASHAPURMIN,FY2025-26,0.60068166,0.27203685,4,specificity_index → hedge_density → vagueness_ratio → puffery_density,True
+ASKAUTOLTD,FY2024-25,0.5141394,0.30284235,3,puffery_density → vagueness_ratio → specificity_index,True
+ASTEC,FY2024-25,0.38270056,0.28713003,1,hedge_density,True
+ASTRAMICRO,FY2023-24,0.503532,0.28969207,2,hedge_density → vagueness_ratio,True
+AWHCL,FY2023-24,0.769859,0.60899156,4,puffery_density → hedge_density → vagueness_ratio → core_assured,False
+AWHCL,FY2024-25,0.78585076,0.64168113,4,puffery_density → hedge_density → vagueness_ratio → core_assured,False
+AWHCL,FY2025-26,0.8232255,0.59513193,4,puffery_density → hedge_density → vagueness_ratio → core_assured,False
+AXISCADES,FY2025-26,0.3637853,0.22998346,1,puffery_density,True
+BAJAJHCARE,FY2022-23,0.47566375,0.2345689,2,specificity_index → hedge_density,True
+BAJAJHCARE,FY2024-25,0.6379188,0.34940827,4,hedge_density → puffery_density → specificity_index → commit_unquantified,False
+BAJAJHCARE,FY2025-26,0.38106686,0.3061395,1,hedge_density,True
+BALRAMCHIN,FY2024-25,0.30618107,0.20836143,1,specificity_index,True
+BBL,FY2024-25,0.44362226,0.3037813,3,puffery_density → specificity_index → commit_unquantified,True
+BIKAJI,FY2024-25,0.70522195,0.2286256,3,hedge_density → specificity_index → puffery_density,True
+BLUEDART,FY2023-24,0.5835663,0.24208815,2,puffery_density → hedge_density,True
+BLUEDART,FY2024-25,0.51901776,0.26723355,3,puffery_density → vagueness_ratio → hedge_density,True
+BLUEJET,FY2023-24,0.55444175,0.3036224,4,specificity_index → puffery_density → commit_unquantified → core_assured,True
+BOMDYEING,FY2025-26,0.4716663,0.24712414,2,puffery_density → specificity_index,True
+BRIGADE,FY2023-24,0.39475486,0.21516304,1,hedge_density,True
+CENTURYPLY,FY2023-24,0.75483483,0.27576035,4,hedge_density → puffery_density → vagueness_ratio → specificity_index,True
+COALINDIA,FY2023-24,0.52484834,0.30096495,1,puffery_density,True
+COALINDIA,FY2025-26,0.47141764,0.25475624,2,specificity_index → puffery_density,True
+CONCORDBIO,FY2025-26,0.5995211,0.37117264,4,specificity_index → hedge_density → commit_unquantified → puffery_density,False
+CYIENT,FY2024-25,0.6765702,0.27562562,3,puffery_density → specificity_index → hedge_density,True
+DALBHARAT,FY2024-25,0.33455,0.22334573,1,hedge_density,True
+DCMSHRIRAM,FY2024-25,0.54543054,0.25614113,2,hedge_density → puffery_density,True
+DEVYANI,FY2024-25,0.5527716,0.2162352,2,puffery_density → specificity_index,True
+DEVYANI,FY2025-26,0.5041647,0.23941119,2,puffery_density → specificity_index,True
+EIDPARRY,FY2024-25,0.5113676,0.2837483,2,specificity_index → puffery_density,True
+EIDPARRY,FY2025-26,0.4014903,0.26434258,1,puffery_density,True
+EMAMIPAP,FY2025-26,0.4150573,0.28804126,1,hedge_density,True
+EPIGRAL,FY2024-25,0.6967781,0.29010007,4,hedge_density → specificity_index → puffery_density → vagueness_ratio,True
+EPIGRAL,FY2025-26,0.5600456,0.31480843,4,hedge_density → vagueness_ratio → puffery_density → core_assured,False
+EVERESTIND,FY2023-24,0.5676481,0.26848084,2,specificity_index → puffery_density,True
+FINEORG,FY2022-23,0.29039976,0.22146182,1,puffery_density,True
+GAEL,FY2023-24,0.49374855,0.2638371,2,puffery_density → vagueness_ratio,True
+GAEL,FY2024-25,0.56803715,0.31500566,4,puffery_density → hedge_density → vagueness_ratio → specificity_index,False
+GALLANTT,FY2024-25,0.38072693,0.2436688,1,puffery_density,True
+GANESHBE,FY2024-25,0.6428677,0.4281415,4,puffery_density → vagueness_ratio → specificity_index → core_assured,False
+GESHIP,FY2025-26,0.58929086,0.2382889,2,puffery_density → hedge_density,True
+GMRINFRA,FY2022-23,0.7629668,0.57009226,4,specificity_index → vagueness_ratio → core_assured → puffery_density,False
+GRANULES,FY2023-24,0.5175165,0.29525134,1,puffery_density,True
+GREAVESCOT,FY2023-24,0.43847293,0.29655743,1,puffery_density,True
+GRWRHITECH,FY2025-26,0.5150027,0.23232397,2,puffery_density → specificity_index,True
+GUJALKALI,FY2024-25,0.6285191,0.227886,3,specificity_index → vagueness_ratio → puffery_density,True
+HAPPYFORGE,FY2024-25,0.51823294,0.24744412,2,puffery_density → hedge_density,True
+HDFCAMC,FY2024-25,0.25824687,0.1571042,1,puffery_density,True
+HEG,FY2024-25,0.27979997,0.15613887,1,hedge_density,True
+HERITGFOOD,FY2024-25,0.4913327,0.21260622,2,specificity_index → puffery_density,True
+HESTERBIO,FY2024-25,0.66986185,0.28111804,3,specificity_index → hedge_density → puffery_density,True
+HGINFRA,FY2022-23,0.5070369,0.23647521,2,puffery_density → specificity_index,True
+HIKAL,FY2024-25,0.36596096,0.21499805,1,puffery_density,True
+HPL,FY2025-26,0.4590958,0.27179328,1,puffery_density,True
+HSCL,FY2023-24,0.4666239,0.2349488,2,puffery_density → specificity_index,True
+ICIL,FY2022-23,0.6649756,0.27163678,2,puffery_density → specificity_index,True
+INDGN,FY2024-25,0.4297622,0.26475614,1,hedge_density,True
+INFOBEAN,FY2022-23,0.67750466,0.3331204,4,vagueness_ratio → specificity_index → hedge_density → core_assured,False
+IOC,FY2022-23,0.5403443,0.2982227,2,puffery_density → vagueness_ratio,True
+IOC,FY2023-24,0.36000842,0.24326713,1,puffery_density,True
+IOC,FY2024-25,0.39458224,0.27699098,1,vagueness_ratio,True
+JAIBALAJI,FY2024-25,0.53210133,0.2978999,2,puffery_density → vagueness_ratio,True
+JINDALPOLY,FY2022-23,0.5850704,0.28955773,2,puffery_density → vagueness_ratio,True
+JINDWORLD,FY2024-25,0.52637786,0.23787299,2,puffery_density → specificity_index,True
+JISLJALEQS,FY2024-25,0.32156506,0.22196455,1,puffery_density,True
+JKCEMENT,FY2025-26,0.48425266,0.23720267,2,hedge_density → puffery_density,True
+JKIL,FY2024-25,0.68179965,0.26044387,4,puffery_density → specificity_index → vagueness_ratio → hedge_density,True
+JKIL,FY2025-26,0.72515124,0.25341097,4,puffery_density → specificity_index → hedge_density → vagueness_ratio,True
+JSWINFRA,FY2025-26,0.4792395,0.26311743,2,puffery_density → specificity_index,True
+KAJARIACER,FY2025-26,0.45470884,0.24185634,2,puffery_density → hedge_density,True
+KIRIINDUS,FY2025-26,0.6886547,0.26761568,4,puffery_density → hedge_density → vagueness_ratio → specificity_index,True
+KIRLOSBROS,FY2022-23,0.36480185,0.21880895,1,hedge_density,True
+KIRLOSBROS,FY2024-25,0.6002772,0.30139133,2,specificity_index → hedge_density,True
+KRN,FY2025-26,0.5422468,0.2768748,2,hedge_density → puffery_density,True
+KSL,FY2024-25,0.7066453,0.3177739,4,puffery_density → specificity_index → hedge_density → vagueness_ratio,False
+LANDMARK,FY2025-26,0.4392854,0.29717055,1,puffery_density,True
+LLOYDSME,FY2025-26,0.65444696,0.29888412,2,hedge_density → puffery_density,True
+LT,FY2025-26,0.36900687,0.23226166,1,puffery_density,True
+LUMAXIND,FY2024-25,0.5697434,0.22151476,2,puffery_density → hedge_density,True
+MANALIPETC,FY2025-26,0.63279676,0.30878004,4,specificity_index → hedge_density → puffery_density → vagueness_ratio,False
+MANKIND,FY2023-24,0.37305954,0.2763937,1,hedge_density,True
+MANKIND,FY2024-25,0.46605822,0.27033198,2,vagueness_ratio → hedge_density,True
+MAXESTATES,FY2023-24,0.33536685,0.25884,1,specificity_index,True
+MAXESTATES,FY2024-25,0.85756636,0.6146668,4,hedge_density → puffery_density → vagueness_ratio → specificity_index,False
+MAXESTATES,FY2025-26,0.83182347,0.5368624,4,hedge_density → puffery_density → vagueness_ratio → specificity_index,False
+MAYURUNIQ,FY2024-25,0.6522525,0.22123705,3,hedge_density → puffery_density → specificity_index,True
+MAYURUNIQ,FY2025-26,0.69642353,0.2580257,2,hedge_density → puffery_density,True
+MGL,FY2025-26,0.39544195,0.25139412,1,hedge_density,True
+MHRIL,FY2024-25,0.50190485,0.29862952,1,puffery_density,True
+MITCON,FY2022-23,0.33871213,0.29332298,1,core_assured,True
+MOL,FY2024-25,0.6085154,0.22840896,3,specificity_index → puffery_density → hedge_density,True
+MOLDTKPAC,FY2024-25,0.4693186,0.28243408,2,puffery_density → hedge_density,True
+NATIONALUM,FY2022-23,0.5490777,0.27356622,2,puffery_density → specificity_index,True
+NAVNETEDUL,FY2022-23,0.61296654,0.28424296,2,specificity_index → puffery_density,True
+NDL,FY2024-25,0.50177574,0.24118935,2,hedge_density → puffery_density,True
+NDL,FY2025-26,0.62778914,0.2866036,2,specificity_index → puffery_density,True
+NEOGEN,FY2025-26,0.40601438,0.30605358,1,hedge_density,True
+NESTLEIND,FY2024-25,0.5129998,0.2462793,2,hedge_density → vagueness_ratio,True
+NEULANDLAB,FY2024-25,0.5519235,0.25150695,1,hedge_density,True
+NH,FY2025-26,0.3698264,0.14228632,1,hedge_density,True
+NIITLTD,FY2025-26,0.44807613,0.41800216,4,vagueness_ratio → ghg_indep_assessed → core_assured → commit_unquantified,False
+OBEROIRLTY,FY2023-24,0.3452051,0.18786715,1,puffery_density,True
+OLAELEC,FY2025-26,0.6931649,0.24244443,2,hedge_density → specificity_index,True
+PARADEEP,FY2024-25,0.59398323,0.26470014,3,hedge_density → specificity_index → puffery_density,True
+PARKHOTELS,FY2024-25,0.4098348,0.23197344,1,puffery_density,True
+PARKHOTELS,FY2025-26,0.47014257,0.19863117,2,puffery_density → hedge_density,True
+PCBL,FY2024-25,0.6375307,0.2925929,4,specificity_index → puffery_density → hedge_density → vagueness_ratio,True
+PCBL,FY2025-26,0.7735127,0.28333774,4,hedge_density → specificity_index → puffery_density → vagueness_ratio,True
+POONAWALLA,FY2025-26,0.5051693,0.27718037,2,hedge_density → puffery_density,True
+POWERINDIA,FY2022-23,0.61306673,0.2848781,2,hedge_density → puffery_density,True
+PPLPHARMA,FY2025-26,0.34095415,0.23034856,1,puffery_density,True
+PRECAM,FY2025-26,0.6749622,0.2787129,3,puffery_density → specificity_index → vagueness_ratio,True
+PRIVISCL,FY2024-25,0.56112725,0.26409423,1,hedge_density,True
+PRIVISCL,FY2025-26,0.59523624,0.25178632,2,hedge_density → puffery_density,True
+PTCIL,FY2022-23,0.9165779,0.6461202,4,hedge_density → vagueness_ratio → puffery_density → core_assured,False
+PTCIL,FY2023-24,0.4510819,0.24563396,2,hedge_density → vagueness_ratio,True
+PTCIL,FY2024-25,0.45836166,0.23930232,2,puffery_density → hedge_density,True
+PTCIL,FY2025-26,0.34424654,0.21576335,1,puffery_density,True
+PURVA,FY2025-26,0.3693598,0.18724622,1,hedge_density,True
+RAIN,FY2023-24,0.36333093,0.24345228,1,puffery_density,True
+RAINBOW,FY2025-26,0.5271932,0.25736526,2,puffery_density → specificity_index,True
+RANEHOLDIN,FY2025-26,0.30877313,0.22118782,1,vagueness_ratio,True
+RELIANCE,FY2022-23,0.3241429,0.22169408,1,specificity_index,True
+RELIANCE,FY2024-25,0.46219006,0.2773922,3,specificity_index → hedge_density → vagueness_ratio,True
+RELIANCE,FY2025-26,0.3327579,0.23160017,1,specificity_index,True
+RENUKA,FY2023-24,0.5530634,0.2451746,3,vagueness_ratio → puffery_density → specificity_index,True
+RENUKA,FY2025-26,0.534973,0.30280966,3,hedge_density → vagueness_ratio → puffery_density,True
+RUSHIL,FY2024-25,0.47614217,0.2963287,2,specificity_index → puffery_density,True
+RUSTOMJEE,FY2022-23,0.7151298,0.2730539,4,vagueness_ratio → specificity_index → hedge_density → puffery_density,True
+RUSTOMJEE,FY2023-24,0.51941174,0.20595641,2,puffery_density → hedge_density,True
+SAKSOFT,FY2025-26,0.51849693,0.2826321,2,specificity_index → hedge_density,True
+SAMMAANCAP,FY2024-25,0.53182435,0.2956845,2,puffery_density → hedge_density,True
+SANGAMIND,FY2024-25,0.5315695,0.26751283,2,puffery_density → specificity_index,True
+SANGAMIND,FY2025-26,0.65837175,0.23546256,3,specificity_index → hedge_density → vagueness_ratio,True
+SANGHVIMOV,FY2025-26,0.6942232,0.3771222,4,puffery_density → specificity_index → vagueness_ratio → commit_unquantified,False
+SEQUENT,FY2022-23,0.36678714,0.2906242,1,vagueness_ratio,True
+SHREDIGCEM,FY2025-26,0.44419315,0.32006484,4,puffery_density → specificity_index → vagueness_ratio → core_assured,False
+SHREYAS,FY2022-23,0.38232622,0.2988146,1,specificity_index,True
+SHREYAS,FY2023-24,0.41821033,0.36454242,4,scope3_disclosed → core_assured → specificity_index → vagueness_ratio,False
+SHRIPISTON,FY2025-26,0.6599158,0.22428243,3,hedge_density → puffery_density → specificity_index,True
+SHYAMMETL,FY2023-24,0.56281996,0.21625756,3,puffery_density → hedge_density → vagueness_ratio,True
+SIGACHI,FY2024-25,0.6142622,0.29964367,4,specificity_index → puffery_density → vagueness_ratio → hedge_density,True
+SIYSIL,FY2025-26,0.56351304,0.27566323,2,specificity_index → puffery_density,True
+SMSPHARMA,FY2024-25,0.49631065,0.28966781,2,specificity_index → puffery_density,True
+SOLARINDS,FY2023-24,0.41411266,0.25891286,2,hedge_density → puffery_density,True
+SOLARINDS,FY2024-25,0.516806,0.28866416,2,specificity_index → puffery_density,True
+SRF,FY2024-25,0.63834727,0.30031437,4,puffery_density → vagueness_ratio → hedge_density → scope3_disclosed,True
+SRF,FY2025-26,0.58419436,0.27929434,4,puffery_density → vagueness_ratio → hedge_density → specificity_index,True
+STEELXIND,FY2025-26,0.61928,0.38936505,4,puffery_density → hedge_density → vagueness_ratio → specificity_index,False
+SUPREMEIND,FY2022-23,0.5589931,0.22495152,2,hedge_density → puffery_density,True
+SUPREMEIND,FY2024-25,0.6009446,0.20180683,2,hedge_density → specificity_index,True
+SUPREMEIND,FY2025-26,0.65638655,0.30014926,3,specificity_index → hedge_density → vagueness_ratio,True
+SUVEN,FY2025-26,0.41315734,0.4460062,4,vagueness_ratio → specificity_index → ghg_indep_assessed → scope3_disclosed,False
+SWANCORP,FY2025-26,0.7047333,0.50194097,4,puffery_density → hedge_density → commit_unquantified → ghg_indep_assessed,False
+SYMPHONY,FY2023-24,0.4103762,0.27673167,1,puffery_density,True
+TARC,FY2024-25,0.7284732,0.50934726,4,puffery_density → hedge_density → ghg_indep_assessed → core_assured,False
+TATVA,FY2025-26,0.4736619,0.29670522,2,specificity_index → puffery_density,True
+TCIEXP,FY2022-23,0.4242268,0.2794071,1,hedge_density,True
+TCIEXP,FY2024-25,0.5563654,0.28929198,1,hedge_density,True
+TDPOWERSYS,FY2024-25,0.60728556,0.3006351,4,puffery_density → specificity_index → hedge_density → vagueness_ratio,True
+TEGA,FY2025-26,0.43149337,0.29351562,1,puffery_density,True
+THELEELA,FY2025-26,0.44183823,0.26485503,1,hedge_density,True
+UFLEX,FY2022-23,0.5028243,0.2522223,2,hedge_density → vagueness_ratio,True
+UNIMECH,FY2024-25,0.6507534,0.4366426,4,puffery_density → hedge_density → core_assured → ghg_indep_assessed,False
+UNIMECH,FY2025-26,0.42807618,0.37964267,4,hedge_density → core_assured → ghg_indep_assessed → scope3_disclosed,False
+UNOMINDA,FY2024-25,0.6740778,0.3623819,4,specificity_index → vagueness_ratio → hedge_density → commit_unquantified,False
+UNOMINDA,FY2025-26,0.4502739,0.25887445,2,specificity_index → vagueness_ratio,True
+USHAMART,FY2025-26,0.3295247,0.22434254,1,puffery_density,True
+VALIANTORG,FY2023-24,0.63077337,0.26676494,3,hedge_density → specificity_index → puffery_density,True
+VALIANTORG,FY2024-25,0.67880255,0.2976524,3,hedge_density → puffery_density → specificity_index,True
+VALIANTORG,FY2025-26,0.75265974,0.3200474,4,puffery_density → hedge_density → specificity_index → vagueness_ratio,False
+VEDL,FY2024-25,0.630374,0.3722011,2,puffery_density → hedge_density,False
+VISHNU,FY2023-24,0.46241048,0.23324879,2,puffery_density → vagueness_ratio,True
+VSSL,FY2023-24,0.60492903,0.28753355,2,puffery_density → hedge_density,True
+VSSL,FY2025-26,0.6213603,0.2601764,3,hedge_density → puffery_density → vagueness_ratio,True
+VTL,FY2024-25,0.6373922,0.2599193,2,hedge_density → puffery_density,True
+WESTLIFE,FY2025-26,0.67058074,0.34324202,3,puffery_density → vagueness_ratio → scope3_disclosed,False

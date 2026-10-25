@@ -1,0 +1,384 @@
+{
+  "timestamp": "2026-09-12T19:17:01",
+  "mode_requested": "offline",
+  "mode_used": "offline",
+  "llm_model": null,
+  "score_model": "models/grs_xgb.json",
+  "score_model_sha256": "57d69e77d73b237d",
+  "evidence_sha256": "92afc9f30a52bccb",
+  "guard_issues_initial": [],
+  "guard_issues_final": [],
+  "evidence": {
+    "score": {
+      "symbol": "MAXESTATES",
+      "company": "MAX ESTATES LIMITED",
+      "fy": "FY2025-26",
+      "sector": "Construction & Real Estate",
+      "GRS": 99.9,
+      "band": "Critical",
+      "probability": 0.765,
+      "drivers": [
+        {
+          "id": "S1",
+          "feature": "log_turnover",
+          "description": "log10 turnover (\u20b9 crore) \u2014 size control",
+          "value": 1.744,
+          "sector_percentile": 5,
+          "shap": 1.616,
+          "direction": "raises risk"
+        },
+        {
+          "id": "S2",
+          "feature": "intensity_mismatch",
+          "description": "|log10(reported \u00f7 recomputed intensity)| off a power of ten",
+          "value": 0.444,
+          "sector_percentile": 89,
+          "shap": 0.4,
+          "direction": "raises risk"
+        },
+        {
+          "id": "S3",
+          "feature": "hedge_density",
+          "description": "Hedging words per 100 claim words",
+          "value": 0.321,
+          "sector_percentile": 48,
+          "shap": 0.374,
+          "direction": "raises risk"
+        },
+        {
+          "id": "S4",
+          "feature": "cross_year_sim",
+          "description": "Embedding cosine similarity to own previous-year narrative",
+          "value": 0.979,
+          "sector_percentile": 70,
+          "shap": 0.166,
+          "direction": "raises risk"
+        },
+        {
+          "id": "S5",
+          "feature": "specificity_index",
+          "description": "Share of claims carrying number+unit, or number anchored to a date/baseline",
+          "value": 0.133,
+          "sector_percentile": 65,
+          "shap": 0.152,
+          "direction": "raises risk"
+        },
+        {
+          "id": "S6",
+          "feature": "puffery_density",
+          "description": "Puffery / unqualified superlatives per 100 claim words",
+          "value": 0.642,
+          "sector_percentile": 59,
+          "shap": 0.134,
+          "direction": "raises risk"
+        }
+      ],
+      "mitigants": [
+        {
+          "id": "M1",
+          "feature": "verbatim_carryover",
+          "description": "Share of sentences copied verbatim from own previous year",
+          "value": 0.349,
+          "sector_percentile": 60,
+          "shap": -0.088,
+          "direction": "lowers risk"
+        },
+        {
+          "id": "M2",
+          "feature": "aspiration_density",
+          "description": "Aspirational ('strive', 'journey', 'committed to') words per 100 claim words",
+          "value": 1.713,
+          "sector_percentile": 63,
+          "shap": -0.027,
+          "direction": "lowers risk"
+        }
+      ]
+    },
+    "kpis": [
+      {
+        "id": "K1",
+        "metric": "Scope 1+2 intensity (tCO2e per \u20b9 crore)",
+        "value": 150.4081,
+        "sector_median": 5.4721
+      },
+      {
+        "id": "K2",
+        "metric": "YoY change in intensity (log points)",
+        "value": -0.0738,
+        "sector_median": -0.1093
+      },
+      {
+        "id": "K3",
+        "metric": "Renewable share of energy",
+        "value": 0.096,
+        "sector_median": 0.0082
+      },
+      {
+        "id": "K4",
+        "metric": "Waste recovery rate",
+        "value": 1.0,
+        "sector_median": 0.581
+      },
+      {
+        "id": "K5",
+        "metric": "Core KPI completeness",
+        "value": 1.0,
+        "sector_median": 1.0
+      },
+      {
+        "id": "K6",
+        "metric": "Largest prior-year restatement (log)",
+        "value": 0.7828,
+        "sector_median": 0.0
+      },
+      {
+        "id": "K7",
+        "metric": "Reported vs recomputed intensity mismatch (log10)",
+        "value": 0.4442,
+        "sector_median": 0.0
+      },
+      {
+        "id": "K8",
+        "metric": "BRSR Core assured (1 = yes)",
+        "value": 0.0,
+        "sector_median": 0.0
+      },
+      {
+        "id": "K9",
+        "metric": "GHG independently assessed (1 = yes)",
+        "value": 1.0,
+        "sector_median": 0.0
+      }
+    ],
+    "claims": [
+      {
+        "id": "C1",
+        "text": "Our actions are aligned with the global Sustainable Development Goals (SDGs), as we endeavor to set a new standard for responsible development in the real estate sector.",
+        "field": "StatementByDirectorResponsibleForTheBusinessResponsibilityReportHighlightingESGR",
+        "topic": "Governance & policy",
+        "quantified": false,
+        "has_year": false,
+        "baseline": false,
+        "hedges": 0,
+        "aspirational": 1,
+        "puffery": 0
+      },
+      {
+        "id": "C2",
+        "text": "Innovative building designs can significantly reduce water consumption through the incorporation of efficient fixtures and water reuse systems.",
+        "field": "StatementByDirectorResponsibleForTheBusinessResponsibilityReportHighlightingESGR",
+        "topic": "Water",
+        "quantified": false,
+        "has_year": false,
+        "baseline": false,
+        "hedges": 0,
+        "aspirational": 0,
+        "puffery": 1
+      },
+      {
+        "id": "C3",
+        "text": "Green Building Council LEED and Indian Green Building Council IGBC This comprehensive approach supports Max Estates\u2019 long-term vision of delivering environmentally responsible developments while advancing climate resilience, operational efficiency, and sustainable value creation across its portfolio.",
+        "field": "DiscloseAnySignificantAdverseImpactToTheEnvironmentArisingFromTheValueChainOfThe",
+        "topic": "Governance & policy",
+        "quantified": false,
+        "has_year": false,
+        "baseline": false,
+        "hedges": 0,
+        "aspirational": 1,
+        "puffery": 0
+      },
+      {
+        "id": "C4",
+        "text": "Key focus areas include: \u00bb Sustainable procurement through the use of recycled, certified, and responsibly sourced materials \u00bb Resource efficiency by optimizing energy, water, and material consumption \u00bb Waste management through reduction, segregation, recycling, and landfill diversion initiatives \u00bb Carbon footprint reduction by encouraging low-emission construction practices and renewable energy a",
+        "field": "DiscloseAnySignificantAdverseImpactToTheEnvironmentArisingFromTheValueChainOfThe",
+        "topic": "Waste & circularity",
+        "quantified": false,
+        "has_year": false,
+        "baseline": false,
+        "hedges": 0,
+        "aspirational": 1,
+        "puffery": 0
+      },
+      {
+        "id": "C5",
+        "text": "Continuous efforts are made to minimize environmental impact by ensuring that all waste generated is properly treated, with a strong focus on achieving zero waste to landfill.",
+        "field": "DetailsOfWasteManagementPracticesAdoptedInYourEstablishmentsAndTheStrategyAdopte",
+        "topic": "Waste & circularity",
+        "quantified": false,
+        "has_year": false,
+        "baseline": false,
+        "hedges": 0,
+        "aspirational": 2,
+        "puffery": 1
+      },
+      {
+        "id": "C6",
+        "text": "Through these initiatives, Max Estates seeks to improve energy performance, reduce operational and embodied carbon emissions, and support the development of a more sustainable and climate-resilient real estate portfolio.",
+        "field": "DetailsOfProjectRelatedToReducingGreenHouseGasEmissionExplanatoryTextBlock",
+        "topic": "Biodiversity & land",
+        "quantified": false,
+        "has_year": false,
+        "baseline": false,
+        "hedges": 0,
+        "aspirational": 2,
+        "puffery": 0
+      },
+      {
+        "id": "C7",
+        "text": "Circular Construction and Waste Management Practices: \u00bbConstruction and demolition waste24 generated at project sites is segregated and, where feasible, reused within projects for filling and other suitable applications. \u00bbThe Company emphasises waste reduction, reuse, and recycling practices to minimise landfill disposal and reduce emissions associated with material extraction, transportation, and",
+        "field": "DetailsOfProjectRelatedToReducingGreenHouseGasEmissionExplanatoryTextBlock",
+        "topic": "Waste & circularity",
+        "quantified": false,
+        "has_year": false,
+        "baseline": false,
+        "hedges": 1,
+        "aspirational": 0,
+        "puffery": 0
+      },
+      {
+        "id": "C8",
+        "text": "Renewable Energy Transition \u00bbMax Estates is actively evaluating renewable power procurement opportunities, including green power purchases, to reduce dependence on conventional grid electricity across its commercial portfolio. \u00bbRooftop solar installations are being assessed and deployed, where feasible, to increase the share of renewable energy in the Company\u2019s energy mix.",
+        "field": "DetailsOfProjectRelatedToReducingGreenHouseGasEmissionExplanatoryTextBlock",
+        "topic": "Energy",
+        "quantified": false,
+        "has_year": false,
+        "baseline": false,
+        "hedges": 1,
+        "aspirational": 0,
+        "puffery": 1
+      }
+    ],
+    "verifications": [],
+    "claim_tags": [
+      {
+        "claim_id": "C1",
+        "brsr_core_attribute": "Not a BRSR Core attribute",
+        "ngrbc_principle": "P6",
+        "claim_type": "aspiration",
+        "quantified": false,
+        "has_baseline": false,
+        "has_deadline": false
+      },
+      {
+        "claim_id": "C2",
+        "brsr_core_attribute": "Water footprint",
+        "ngrbc_principle": "P6",
+        "claim_type": "achievement",
+        "quantified": false,
+        "has_baseline": false,
+        "has_deadline": false
+      },
+      {
+        "claim_id": "C3",
+        "brsr_core_attribute": "Not a BRSR Core attribute",
+        "ngrbc_principle": "P6",
+        "claim_type": "aspiration",
+        "quantified": false,
+        "has_baseline": false,
+        "has_deadline": false
+      },
+      {
+        "claim_id": "C4",
+        "brsr_core_attribute": "Circularity / waste",
+        "ngrbc_principle": "P6",
+        "claim_type": "achievement",
+        "quantified": false,
+        "has_baseline": false,
+        "has_deadline": false
+      },
+      {
+        "claim_id": "C5",
+        "brsr_core_attribute": "Circularity / waste",
+        "ngrbc_principle": "P6",
+        "claim_type": "achievement",
+        "quantified": false,
+        "has_baseline": false,
+        "has_deadline": false
+      },
+      {
+        "claim_id": "C6",
+        "brsr_core_attribute": "Not a BRSR Core attribute",
+        "ngrbc_principle": "P6",
+        "claim_type": "achievement",
+        "quantified": false,
+        "has_baseline": false,
+        "has_deadline": false
+      },
+      {
+        "claim_id": "C7",
+        "brsr_core_attribute": "Circularity / waste",
+        "ngrbc_principle": "P6",
+        "claim_type": "achievement",
+        "quantified": false,
+        "has_baseline": false,
+        "has_deadline": false
+      },
+      {
+        "claim_id": "C8",
+        "brsr_core_attribute": "Energy footprint",
+        "ngrbc_principle": "P6",
+        "claim_type": "achievement",
+        "quantified": false,
+        "has_baseline": false,
+        "has_deadline": false
+      }
+    ]
+  },
+  "memo": {
+    "headline": "MAX ESTATES LIMITED (FY2025-26): GRS 100/100 \u2014 Critical triage priority within Construction & Real Estate.",
+    "key_drivers": [
+      {
+        "driver": "log_turnover",
+        "evidence_ids": [
+          "S1"
+        ],
+        "explanation": "log10 turnover (\u20b9 crore) \u2014 size control = 1.744, 5th percentile in sector (SHAP +1.616)."
+      },
+      {
+        "driver": "intensity_mismatch",
+        "evidence_ids": [
+          "S2"
+        ],
+        "explanation": "|log10(reported \u00f7 recomputed intensity)| off a power of ten = 0.444, 89th percentile in sector (SHAP +0.400)."
+      },
+      {
+        "driver": "hedge_density",
+        "evidence_ids": [
+          "S3"
+        ],
+        "explanation": "Hedging words per 100 claim words = 0.321, 48th percentile in sector (SHAP +0.374)."
+      },
+      {
+        "driver": "cross_year_sim",
+        "evidence_ids": [
+          "S4"
+        ],
+        "explanation": "Embedding cosine similarity to own previous-year narrative = 0.979, 70th percentile in sector (SHAP +0.166)."
+      }
+    ],
+    "mitigating_factors": [
+      {
+        "driver": "verbatim_carryover",
+        "evidence_ids": [
+          "M1"
+        ],
+        "explanation": "Share of sentences copied verbatim from own previous year = 0.349, 60th percentile in sector (SHAP -0.088)."
+      },
+      {
+        "driver": "aspiration_density",
+        "evidence_ids": [
+          "M2"
+        ],
+        "explanation": "Aspirational ('strive', 'journey', 'committed to') words per 100 claim words = 1.713, 63th percentile in sector (SHAP -0.027)."
+      }
+    ],
+    "suggested_procedures": [
+      "Recompute emission intensity from Scope 1+2 and turnover; reconcile to the reported figure."
+    ],
+    "limitations": [
+      "The GRS is a statistical triage signal, not a finding of greenwashing or intent.",
+      "Labels are derived from sector-relative talk\u2013performance gaps, not from adjudicated cases.",
+      "Scores rank filings within a fiscal year; they are not comparable as absolute probabilities across years."
+    ]
+  }
+}

@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>GRS Explorer — Explainable Greenwashing Risk Score</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+  <script>
+    // apply a saved theme before first paint (no light flash in dark mode)
+    try { const t = localStorage.getItem('grs.theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (_) {}
+  </script>
+  <link rel="stylesheet" href="/static/css/main.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.5.1/chart.umd.min.js"></script>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark">GRS</span>
+        <span class="brand-name">Explorer</span>
+      </a>
+      <div class="nav-links" role="navigation" aria-label="Views">
+        <a href="#" class="nav-link is-active" data-nav="company">Company</a>
+        <a href="#/market" class="nav-link" data-nav="market">Market</a>
+        <a href="#/portfolio" class="nav-link" data-nav="portfolio">Portfolio <span class="nav-count" id="nav-portfolio-count" hidden></span></a>
+        <a href="#/changes" class="nav-link" data-nav="changes">Changes</a>
+        <a href="#/methodology" class="nav-link" data-nav="methodology">Methodology</a>
+      </div>
+      <div class="nav-right">
+        <span class="nav-stat" id="nav-coverage">Loading coverage…</span>
+        <button id="theme-btn" type="button" class="btn btn-ghost btn-sm theme-btn" aria-label="Theme: automatic" title="Theme: automatic"></button>
+        <button id="refresh-btn" class="btn btn-ghost btn-sm" title="Reload after re-running the quarterly pipeline">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 4v6h-6"/></svg>
+          Refresh
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="alert-wrap">
+    <div id="app-alert" class="alert" role="alert" hidden>
+      <span id="app-alert-text"></span>
+      <button type="button" id="app-alert-close" class="alert-close" aria-label="Dismiss">×</button>
+    </div>
+  </div>
+
+  <div id="view-company" class="view" data-view="company">
+  <header class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">Explainable Greenwashing Risk Score</p>
+      <h1>Search a company.<br>Get the full risk analysis.</h1>
+      <p class="hero-sub">Built on SEBI BRSR filings — an unconstrained XGBoost model, SHAP-explained drivers, sector
+        benchmarking, and a grounded auditor memo, generated on demand for any company already in the dataset.</p>
+
+      <div class="search-wrap">
+        <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="search-input" type="search" placeholder="Search company or NSE symbol — e.g. Reliance, TATASTEEL" autocomplete="off"
+               role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="search-results" aria-label="Search companies">
+        <span class="spinner search-spinner" id="search-spinner" hidden></span>
+        <ul id="search-results" class="search-results" role="listbox" hidden></ul>
+      </div>
+      <p class="hero-hint">Coverage is limited to companies already present in the downloaded NSE BRSR filing set.
+        Use <kbd>↑</kbd> <kbd>↓</kbd> and <kbd>Enter</kbd> to pick a result.</p>
+    </div>
+  </header>
+
+  <main id="workspace" hidden>
+    <section class="company-summary" id="company-summary">
+      <div class="company-summary-id">
+        <p class="eyebrow" id="c-sector"></p>
+        <h2 id="c-name"></h2>
+        <p class="muted mono" id="c-symbol"></p>
+        <p class="drift-note" id="c-drift" hidden></p>
+        <div class="summary-controls">
+          <label class="fy-picker">Filing year
+            <select id="fy-select" aria-label="Filing year to analyse"></select>
+          </label>
+          <button type="button" id="watch-btn" class="btn btn-ghost btn-sm watch-btn" aria-pressed="false">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.5 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>
+            <span class="watch-label">Add to portfolio</span>
+          </button>
+        </div>
+      </div>
+      <div class="score-badge" id="c-latest-badge">
+        <span class="score-num" id="c-score-num"></span>
+        <span class="score-band" id="c-score-band"></span>
+      </div>
+      <button id="run-analysis-btn" type="button" class="btn btn-primary btn-lg">
+        <span class="btn-label-idle">Run full analysis
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </span>
+        <span class="btn-label-busy"><span class="spinner spinner-on-fill"></span> Running…</span>
+      </button>
+    </section>
+
+    <section id="run-panel" class="run-panel" hidden>
+      <div class="run-panel-head">
+        <div>
+          <p class="card-eyebrow">Running full analysis</p>
+          <p class="muted small" id="run-estimate">Usually finishes in a few seconds.</p>
+        </div>
+        <div class="run-panel-actions">
+          <span class="run-elapsed" id="run-elapsed">0.0s</span>
+          <span class="run-percent" id="run-percent">0%</span>
+          <button id="stop-run-btn" type="button" class="btn btn-ghost btn-sm btn-stop">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>
+            Stop
+          </button>
+        </div>
+      </div>
+      <div class="run-progress-track"><div class="run-progress-fill" id="run-progress-fill"></div></div>
+      <ol class="stage-list" id="stage-list"></ol>
+    </section>
+
+    <section id="report" hidden>
+      <div class="report-toolbar">
+        <div>
+          <p class="eyebrow">Generated report</p>
+          <p class="muted small" id="report-meta"></p>
+        </div>
+        <div class="report-actions">
+          <button id="download-md-btn" type="button" class="btn btn-secondary btn-sm">Download report (.md)</button>
+          <button id="download-json-btn" type="button" class="btn btn-secondary btn-sm">Download evidence (.json)</button>
+        </div>
+      </div>
+
+      <div class="kpi-strip" id="kpi-strip"></div>
+
+      <div class="report-tabs" id="report-tabs" role="tablist">
+        <button type="button" class="tab-btn is-active" data-tab="overview" role="tab">Overview</button>
+        <button type="button" class="tab-btn" data-tab="drivers" role="tab">Risk Drivers <span class="tab-count" id="tab-count-drivers"></span></button>
+        <button type="button" class="tab-btn" data-tab="performance" role="tab">Performance</button>
+        <button type="button" class="tab-btn" data-tab="claims" role="tab">Claims &amp; Language <span class="tab-count" id="tab-count-claims"></span></button>
+        <button type="button" class="tab-btn" data-tab="peers" role="tab">Peers</button>
+        <button type="button" class="tab-btn" data-tab="whatif" role="tab">What-if</button>
+        <button type="button" class="tab-btn" data-tab="memo" role="tab">Auditor Memo</button>
+      </div>
+
+      <div class="tab-panel" data-panel="overview">
+        <div class="card" id="flags-card">
+          <div class="card-head-row">
+            <p class="card-eyebrow">Red-flag checklist · audit signals for this filing</p>
+            <div class="flag-summary" id="flag-summary"></div>
+          </div>
+          <ul class="flag-list" id="flag-list"></ul>
+          <details class="passed-checks">
+            <summary id="passed-summary">Checks passed</summary>
+            <ul class="passed-list" id="passed-list"></ul>
+          </details>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <p class="card-eyebrow">GRS trend</p>
+            <div class="chart-box chart-box-md"><canvas id="trend-chart" aria-label="GRS by fiscal year"></canvas></div>
+          </div>
+          <div class="card">
+            <p class="card-eyebrow">Sector risk distribution · latest FY</p>
+            <p class="muted small" id="sector-rank-text"></p>
+            <div class="chart-box chart-box-md"><canvas id="sector-dist-chart" aria-label="Sector GRS distribution"></canvas></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head-row">
+            <p class="card-eyebrow">Talk vs. walk divergence — the mechanism behind the score</p>
+            <div class="flag-badges" id="talk-walk-badges"></div>
+          </div>
+          <p class="muted small">GRS labels a filing high-risk when environmental <em>claims</em> (talk, sector-relative)
+            pull away from <em>measured performance</em> (walk, sector-relative). A rising gap with claims growing while
+            performance stalls or reverses is the pattern the model is trained to flag.</p>
+          <div class="chart-box chart-box-lg"><canvas id="talkwalk-chart" aria-label="Talk vs walk z-scores"></canvas></div>
+        </div>
+
+        <div class="card">
+          <p class="card-eyebrow">Risk by pillar over time</p>
+          <p class="muted small">Each pillar's summed SHAP contribution (model log-odds) per filing. Above zero pushes the score up;
+            below zero pulls it down. Pillars follow the thesis grouping of the model's inputs.</p>
+          <div class="chart-box chart-box-lg"><canvas id="pillar-trend-chart" aria-label="Pillar contributions by year"></canvas></div>
+        </div>
+
+        <div class="card" id="yoy-card">
+          <div class="card-head-row">
+            <p class="card-eyebrow">Why did the score change?</p>
+            <select id="yoy-select" class="inline-select" aria-label="Year pair"></select>
+          </div>
+          <div id="yoy-body"></div>
+        </div>
+      </div>
+
+      <div class="tab-panel" data-panel="drivers" hidden>
+        <div class="card">
+          <p class="card-eyebrow">SHAP waterfall · from the model's baseline to this filing</p>
+          <p class="muted small" id="waterfall-note"></p>
+          <div class="chart-box chart-box-xl"><canvas id="waterfall-chart" aria-label="SHAP waterfall"></canvas></div>
+        </div>
+
+        <div class="card">
+          <p class="card-eyebrow">Top risk drivers · latest FY</p>
+          <div class="chart-box chart-box-lg"><canvas id="drivers-chart" aria-label="Top SHAP risk drivers"></canvas></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head-row">
+            <p class="card-eyebrow">Full model feature panel — every input, not just the top drivers</p>
+            <span class="muted small" id="feature-count-note"></span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table dense-table" id="features-table">
+              <thead><tr><th>#</th><th>Feature</th><th>Value</th><th>Sector percentile</th><th>SHAP contribution</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <p class="card-eyebrow">Environmental KPIs vs. sector median</p>
+          <div class="table-wrap">
+            <table class="data-table dense-table" id="kpi-table"><thead><tr><th>Metric</th><th>Value</th><th>Sector median</th><th>Δ vs. median</th></tr></thead><tbody></tbody></table>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-panel" data-panel="performance" hidden>
+        <div class="lazy-state" data-lazy="performance"></div>
+        <div class="card">
+          <p class="card-eyebrow">Intensity vs. sector median — the “walk” side of the score</p>
+          <p class="muted small">Per ₹ crore of turnover. For intensities lower is better; for shares higher is better.</p>
+          <div class="small-multiples" id="perf-relative"></div>
+        </div>
+        <div class="card">
+          <div class="card-head-row">
+            <p class="card-eyebrow">Absolute footprint as filed</p>
+            <select id="perf-metric" class="inline-select" aria-label="Footprint metric"></select>
+          </div>
+          <div class="chart-box chart-box-md"><canvas id="perf-absolute-chart" aria-label="Absolute footprint by year"></canvas></div>
+          <div class="table-wrap"><table class="data-table dense-table" id="perf-table"><thead></thead><tbody></tbody></table></div>
+        </div>
+        <div class="card">
+          <p class="card-eyebrow">Restatement check · prior-year figures as originally filed vs. as restated</p>
+          <div class="table-wrap"><table class="data-table dense-table" id="restatement-table">
+            <thead><tr><th>Filing</th><th>Metric</th><th>Originally filed</th><th>Restated</th><th>Change</th></tr></thead><tbody></tbody></table></div>
+        </div>
+        <div class="card">
+          <p class="card-eyebrow">Data integrity by filing</p>
+          <div class="table-wrap"><table class="data-table dense-table" id="integrity-table">
+            <thead><tr><th>Filing</th><th>Benford MAD (n)</th><th>Intensity reported</th><th>Intensity recomputed</th><th>Mismatch (log10)</th><th>Turnover unit</th><th>Assurance</th></tr></thead><tbody></tbody></table></div>
+        </div>
+      </div>
+
+      <div class="tab-panel" data-panel="claims" hidden>
+        <div class="card">
+          <p class="card-eyebrow">Claim language breakdown · latest FY</p>
+          <div class="grid-2">
+            <div>
+              <div class="stat-tiles" id="claim-stat-tiles"></div>
+            </div>
+            <div>
+              <div class="chart-box chart-box-md"><canvas id="claim-topic-chart" aria-label="Claims by topic"></canvas></div>
+              <p class="muted small chart-empty" id="claim-topic-empty" hidden>No flagged claims to break down by topic.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <p class="card-eyebrow">Flagged claim sentences</p>
+          <div class="table-wrap">
+            <table class="data-table dense-table" id="claims-table">
+              <thead><tr><th>Topic</th><th>Claim</th><th>Quant.</th><th>Baseline</th><th>Hedges</th><th>Puffery</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card" id="explorer-card">
+          <div class="card-head-row">
+            <p class="card-eyebrow">Claim explorer · every environmental claim in this filing</p>
+            <span class="muted small" id="explorer-count"></span>
+          </div>
+          <div class="lazy-state" data-lazy="claims"></div>
+          <div class="explorer-summary" id="explorer-summary"></div>
+          <div class="filter-row">
+            <input type="search" id="explorer-search" class="filter-input" placeholder="Search claims…" aria-label="Search claims">
+            <select id="explorer-topic" class="inline-select" aria-label="Topic"><option value="">All topics</option></select>
+            <div class="chip-group" id="explorer-chips" role="group" aria-label="Claim filters">
+              <button type="button" class="chip" data-filter="vague">Vague</button>
+              <button type="button" class="chip" data-filter="quantified">Quantified</button>
+              <button type="button" class="chip" data-filter="hedge">Hedged</button>
+              <button type="button" class="chip" data-filter="puffery">Puffery</button>
+              <button type="button" class="chip" data-filter="carried">Copied from last year</button>
+              <button type="button" class="chip" data-filter="boilerplate">Boilerplate</button>
+            </div>
+          </div>
+          <p class="legend-row small"><mark class="hl-hedge">hedge</mark> <mark class="hl-puffery">puffery</mark> <mark class="hl-aspiration">aspiration</mark></p>
+          <ul class="claim-list" id="claim-list"></ul>
+          <button type="button" class="btn btn-ghost btn-sm" id="explorer-more" hidden>Show more</button>
+        </div>
+
+        <div class="card" id="verifications-card" hidden>
+          <p class="card-eyebrow">Numeric claim checks against filed data</p>
+          <div class="table-wrap">
+            <table class="data-table dense-table" id="verifications-table">
+              <thead><tr><th>Claim</th><th>Claimed change</th><th>Actual change</th><th>Status</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-panel" data-panel="peers" hidden>
+        <div class="filter-row">
+          <label class="fy-picker">Match peers by
+            <select id="peer-basis" aria-label="Peer matching basis">
+              <option value="balanced">Balanced (size + industry + footprint)</option>
+              <option value="size">Size (turnover)</option>
+              <option value="industry">Industry (NIC code)</option>
+              <option value="footprint">Environmental footprint</option>
+              <option value="disclosure">Disclosure style</option>
+            </select>
+          </label>
+          <span class="muted small" id="peer-basis-note"></span>
+        </div>
+        <div class="lazy-state" data-lazy="peers"></div>
+        <div class="grid-2">
+          <div class="card">
+            <p class="card-eyebrow">Risk profile vs. closest peers</p>
+            <p class="muted small" id="peers-note"></p>
+            <div class="chart-box chart-box-lg"><canvas id="peers-radar" aria-label="Pillar risk percentiles"></canvas></div>
+          </div>
+          <div class="card">
+            <p class="card-eyebrow">GRS vs. peers</p>
+            <div class="chart-box chart-box-lg"><canvas id="peers-bar" aria-label="GRS of company and peers"></canvas></div>
+          </div>
+        </div>
+        <div class="card">
+          <p class="card-eyebrow">Side-by-side</p>
+          <div class="table-wrap"><table class="data-table dense-table" id="peers-table"><thead></thead><tbody></tbody></table></div>
+        </div>
+      </div>
+
+      <div class="tab-panel" data-panel="whatif" hidden>
+        <div class="lazy-state" data-lazy="whatif"></div>
+        <div class="card whatif-hero">
+          <div class="whatif-scores">
+            <div><span class="muted small">As filed</span><div class="whatif-score" id="wi-before"></div></div>
+            <svg class="whatif-arrow" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            <div><span class="muted small">Simulated</span><div class="whatif-score" id="wi-after"></div></div>
+            <div class="whatif-delta" id="wi-delta"></div>
+          </div>
+          <div class="chart-box chart-box-sm"><canvas id="wi-pillar-chart" aria-label="Pillar contributions before and after"></canvas></div>
+        </div>
+        <div class="card" id="remediation-card">
+          <p class="card-eyebrow">Fastest path to lower risk · fewest disclosure changes</p>
+          <div id="remediation-body"></div>
+        </div>
+        <div class="card">
+          <div class="card-head-row">
+            <p class="card-eyebrow">Adjust the filing’s disclosure practices</p>
+            <div class="whatif-actions">
+              <label class="toggle"><input type="checkbox" id="wi-show-all"> Show all model inputs</label>
+              <button type="button" class="btn btn-ghost btn-sm" id="wi-reset">Reset</button>
+            </div>
+          </div>
+          <p class="muted small">Moves are scored live by the same model. The simulated GRS is re-ranked against every filing in the
+            same year. A planning aid, not a guarantee: real changes move several inputs at once.</p>
+          <div class="whatif-grid" id="wi-controls"></div>
+        </div>
+      </div>
+
+      <div class="tab-panel" data-panel="memo" hidden>
+        <div class="card memo-card">
+          <div class="memo-card-head">
+            <div>
+              <p class="card-eyebrow">Auditor triage memo</p>
+              <p class="muted small" id="memo-status">Generated deterministically — always available, no API key needed.</p>
+            </div>
+            <button id="toggle-llm-btn" type="button" class="btn btn-ghost btn-sm" aria-expanded="false" aria-controls="memo-form">Regenerate with your own AI key →</button>
+          </div>
+
+          <form id="memo-form" class="memo-form" novalidate hidden>
+            <label>Provider
+              <select id="provider-select">
+                {% for key, p in providers.items() %}
+                <option value="{{ key }}" data-default-model="{{ p.default_model or '' }}">{{ p.label }}</option>
+                {% endfor %}
+              </select>
+            </label>
+            <label id="model-field">Model <input id="model-input" type="text" placeholder="uses provider default"></label>
+            <label id="base-url-field" hidden>Base URL <input id="base-url-input" type="text" placeholder="https://your-endpoint/v1"></label>
+            <label id="key-field">API key <input id="api-key-input" type="password" placeholder="sk-... (used once, never stored)"></label>
+            <button type="submit" class="btn btn-primary btn-sm">
+              <span class="btn-label-idle">Generate with AI</span>
+              <span class="btn-label-busy"><span class="spinner spinner-on-fill"></span> Generating…</span>
+            </button>
+            <button type="button" id="stop-memo-btn" class="btn btn-ghost btn-sm btn-stop" hidden>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>
+              Stop
+            </button>
+            <p class="form-error" id="memo-form-error" role="alert" hidden></p>
+            <p class="muted small key-note">Your key is sent only for this one request, held only in memory, and never written to disk or logs.
+              Deterministic mode replies in under a second; an external AI provider usually takes 3–20 seconds depending on the model.</p>
+          </form>
+
+          <div id="memo-output"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  </div>
+
+  <main id="view-market" class="view view-page" data-view="market" hidden>
+    <div class="page-head">
+      <div>
+        <p class="eyebrow">Market overview</p>
+        <h2>Where greenwashing risk concentrates</h2>
+        <p class="muted">Every BRSR filing in the dataset, scored and screened. Click any company to open its report.</p>
+      </div>
+      <div class="filter-row filter-row-tight">
+        <label class="fy-picker">Fiscal year <select id="mk-fy" aria-label="Fiscal year"></select></label>
+        <label class="fy-picker">Sector <select id="mk-sector" aria-label="Sector"><option value="">All sectors</option></select></label>
+      </div>
+    </div>
+    <div class="lazy-state" data-lazy="market"></div>
+    <div class="kpi-strip" id="mk-tiles"></div>
+    <div class="grid-2">
+      <div class="card">
+        <p class="card-eyebrow">Share of filings at High/Critical risk · sector × year</p>
+        <div class="heatmap" id="mk-heatmap"></div>
+      </div>
+      <div class="card">
+        <p class="card-eyebrow">Band mix by year</p>
+        <div class="chart-box chart-box-lg"><canvas id="mk-bands" aria-label="Band mix by year"></canvas></div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="card-eyebrow">Talk vs. walk quadrant · every filing in the selected year</p>
+      <p class="muted small">Right = louder environmental claims than sector peers. Down = weaker measured performance. The lower-right
+        quadrant is where claims outrun performance.</p>
+      <div class="chart-box chart-box-xl"><canvas id="mk-quadrant" aria-label="Talk versus walk scatter"></canvas></div>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <p class="card-eyebrow">What drives risk in each sector · mean pillar contribution</p>
+        <div class="chart-box chart-box-xl"><canvas id="mk-sector-profile" aria-label="Pillar contribution by sector"></canvas></div>
+      </div>
+      <div class="card">
+        <p class="card-eyebrow">Biggest movers vs. previous year</p>
+        <div class="movers" id="mk-movers"></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head-row">
+        <p class="card-eyebrow">Screener</p>
+        <button type="button" class="btn btn-secondary btn-sm" id="mk-export">Export CSV</button>
+      </div>
+      <div class="filter-row">
+        <input type="search" id="mk-search" class="filter-input" placeholder="Filter by company or symbol…" aria-label="Filter companies">
+        <select id="mk-band" class="inline-select" aria-label="Band"><option value="">All bands</option>
+          <option>Critical</option><option>High</option><option>Moderate</option><option>Low</option></select>
+        <div class="chip-group" role="group" aria-label="Screener filters">
+          <button type="button" class="chip" data-mk="decoupled">Decoupled</button>
+          <button type="button" class="chip" data-mk="flags">Has red flags</button>
+          <button type="button" class="chip" data-mk="contradicted">Contradicted claims</button>
+          <button type="button" class="chip" data-mk="unassured">Not assured</button>
+        </div>
+      </div>
+      <p class="muted small" id="mk-count"></p>
+      <div class="table-wrap table-scroll"><table class="data-table dense-table sortable" id="mk-table">
+        <thead><tr>
+          <th data-sort="company">Company</th><th data-sort="sector">Sector</th><th data-sort="GRS" class="num">GRS</th>
+          <th data-sort="delta" class="num">Δ YoY</th><th data-sort="gap" class="num">Talk–walk gap</th>
+          <th data-sort="flags" class="num">Red flags</th><th data-sort="top_driver">Top driver</th><th></th>
+        </tr></thead><tbody></tbody></table></div>
+    </div>
+  </main>
+
+  <main id="view-portfolio" class="view view-page" data-view="portfolio" hidden>
+    <div class="page-head">
+      <div>
+        <p class="eyebrow">Portfolio</p>
+        <h2>Greenwashing risk in your holdings</h2>
+        <p class="muted">Paste holdings or star companies from their report. Each holding uses its latest filing. Saved in this browser only.</p>
+      </div>
+    </div>
+    <div class="grid-2 portfolio-input">
+      <div class="card">
+        <p class="card-eyebrow">Holdings</p>
+        <label class="muted small" for="pf-text">One per line: <span class="mono">SYMBOL, weight</span> (weight optional — defaults to equal)</label>
+        <textarea id="pf-text" rows="8" class="pf-text" placeholder="TATASTEEL, 40&#10;M&amp;M, 30&#10;TCS"></textarea>
+        <div class="filter-row">
+          <button type="button" class="btn btn-primary btn-sm" id="pf-analyse">Analyse portfolio</button>
+          <label class="btn btn-ghost btn-sm file-btn">Upload CSV<input type="file" id="pf-file" accept=".csv,.txt" hidden></label>
+          <button type="button" class="btn btn-ghost btn-sm" id="pf-sample">Load sample</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="pf-clear">Clear</button>
+        </div>
+        <p class="form-error" id="pf-error" hidden></p>
+      </div>
+      <div class="card">
+        <p class="card-eyebrow">Weight by risk band</p>
+        <div class="chart-box chart-box-md"><canvas id="pf-bands" aria-label="Portfolio weight by band"></canvas></div>
+      </div>
+    </div>
+    <div id="pf-results" hidden>
+      <div class="kpi-strip kpi-strip-4" id="pf-tiles"></div>
+      <div class="grid-2">
+        <div class="card">
+          <p class="card-eyebrow">Risk contribution by holding · weight × GRS</p>
+          <div class="chart-box chart-box-lg"><canvas id="pf-contrib" aria-label="Risk contribution by holding"></canvas></div>
+        </div>
+        <div class="card">
+          <p class="card-eyebrow">Sector exposure</p>
+          <div class="table-wrap"><table class="data-table dense-table" id="pf-sectors">
+            <thead><tr><th>Sector</th><th class="num">Weight</th><th class="num">Weighted GRS</th></tr></thead><tbody></tbody></table></div>
+        </div>
+      </div>
+      <div class="card">
+        <p class="card-eyebrow">Holdings</p>
+        <div class="table-wrap"><table class="data-table dense-table" id="pf-table">
+          <thead><tr><th>Company</th><th>Sector</th><th>Filing</th><th class="num">Weight</th><th class="num">GRS</th><th class="num">Contribution</th><th class="num">Red flags</th><th></th></tr></thead>
+          <tbody></tbody></table></div>
+      </div>
+    </div>
+  </main>
+
+  <main id="view-changes" class="view view-page" data-view="changes" hidden>
+    <div class="page-head">
+      <div>
+        <p class="eyebrow">Score drift</p>
+        <h2>What changed between data releases</h2>
+        <p class="muted">A snapshot of every score is kept each time the pipeline output changes. Compare any two releases.</p>
+      </div>
+      <div class="drift-pickers">
+        <label class="fy-picker">From <select id="dr-from" aria-label="Earlier snapshot"></select></label>
+        <label class="fy-picker">To <select id="dr-to" aria-label="Later snapshot"></select></label>
+      </div>
+    </div>
+    <div class="lazy-state" data-lazy="changes"></div>
+    <div class="card drift-empty" id="dr-empty" hidden>
+      <h3>Only one release so far</h3>
+      <p class="muted">The current scores are saved as the baseline. Re-run the pipeline (e.g. <code>src/03…08</code> after new filings),
+        press <strong>Refresh</strong>, and this page shows every score that moved.</p>
+    </div>
+    <div id="dr-results" hidden>
+      <div class="kpi-strip" id="dr-tiles"></div>
+      <div class="grid-2">
+        <div class="card">
+          <p class="card-eyebrow">Band transitions · rows = before, columns = after</p>
+          <div class="table-wrap"><table class="data-table dense-table transition-table" id="dr-transitions"><thead></thead><tbody></tbody></table></div>
+          <p class="muted small">Red cells moved to a riskier band, blue to a safer one.</p>
+        </div>
+        <div class="card">
+          <p class="card-eyebrow">Distribution of score changes (GRS points)</p>
+          <div class="chart-box chart-box-md"><canvas id="dr-hist" aria-label="Histogram of score changes"></canvas></div>
+          <p class="muted small" id="dr-hist-note"></p>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <p class="card-eyebrow">Largest changes</p>
+          <div class="table-wrap"><table class="data-table dense-table" id="dr-movers">
+            <thead><tr><th>Company · filing</th><th>Before → after</th><th class="num">Δ</th></tr></thead><tbody></tbody></table></div>
+        </div>
+        <div class="card">
+          <p class="card-eyebrow">Mean absolute change by sector</p>
+          <div class="chart-box chart-box-xl"><canvas id="dr-sectors" aria-label="Mean absolute change by sector"></canvas></div>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="card"><p class="card-eyebrow">New filings</p><ul class="mover-list" id="dr-added"></ul></div>
+        <div class="card"><p class="card-eyebrow">Filings no longer scored</p><ul class="mover-list" id="dr-removed"></ul></div>
+      </div>
+    </div>
+  </main>
+
+  <main id="view-methodology" class="view view-page" data-view="methodology" hidden>
+    <div class="page-head">
+      <div>
+        <p class="eyebrow">Model card</p>
+        <h2>How the score is built, and how far to trust it</h2>
+        <p class="muted">All figures come from the thesis pipeline's firm-grouped cross-validation (outputs/model_metrics.json).</p>
+      </div>
+    </div>
+    <div class="lazy-state" data-lazy="methodology"></div>
+    <div class="kpi-strip kpi-strip-4" id="md-tiles"></div>
+    <div class="grid-2">
+      <div class="card">
+        <p class="card-eyebrow">Out-of-fold ROC-AUC with 95% firm-bootstrap CI</p>
+        <div class="chart-box chart-box-lg"><canvas id="md-models" aria-label="Model comparison"></canvas></div>
+      </div>
+      <div class="card">
+        <p class="card-eyebrow">Do the bands mean something? Decoupling rate by band</p>
+        <div class="chart-box chart-box-lg"><canvas id="md-bands" aria-label="Decoupling rate by band"></canvas></div>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <p class="card-eyebrow">Persistence · next-year decoupling by GRS quintile</p>
+        <div class="chart-box chart-box-lg"><canvas id="md-persistence" aria-label="Persistence by quintile"></canvas></div>
+      </div>
+      <div class="card">
+        <p class="card-eyebrow">Pillar ablation · AUC lost when a pillar is removed</p>
+        <div class="chart-box chart-box-lg"><canvas id="md-ablation" aria-label="Pillar ablation"></canvas></div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="card-eyebrow">Global feature importance · mean |SHAP| across all filings</p>
+      <div class="chart-box chart-box-xl"><canvas id="md-importance" aria-label="Global SHAP importance"></canvas></div>
+    </div>
+    <div class="card">
+      <p class="card-eyebrow">What the score is — and is not</p>
+      <ul class="md-list" id="md-limits"></ul>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>GRS Explorer — a product built on top of the BRSR Greenwashing Risk Score research pipeline. Scores are a
+      statistical triage signal, not a finding of greenwashing or intent.</p>
+  </footer>
+
+  <script src="/static/js/main.js"></script>
+  <script src="/static/js/company-extra.js"></script>
+  <script src="/static/js/views.js"></script>
+</body>
+</html>

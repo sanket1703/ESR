@@ -1,0 +1,384 @@
+{
+  "timestamp": "2026-09-12T19:17:01",
+  "mode_requested": "offline",
+  "mode_used": "offline",
+  "llm_model": null,
+  "score_model": "models/grs_xgb.json",
+  "score_model_sha256": "57d69e77d73b237d",
+  "evidence_sha256": "43f3701d929b02b9",
+  "guard_issues_initial": [],
+  "guard_issues_final": [],
+  "evidence": {
+    "score": {
+      "symbol": "PCBL",
+      "company": "PCBL CHEMICAL LIMITED",
+      "fy": "FY2025-26",
+      "sector": "Oil, Gas & Mining",
+      "GRS": 99.7,
+      "band": "Critical",
+      "probability": 0.698,
+      "drivers": [
+        {
+          "id": "S1",
+          "feature": "hedge_density",
+          "description": "Hedging words per 100 claim words",
+          "value": 0.141,
+          "sector_percentile": 45,
+          "shap": 0.949,
+          "direction": "raises risk"
+        },
+        {
+          "id": "S2",
+          "feature": "intensity_mismatch",
+          "description": "|log10(reported \u00f7 recomputed intensity)| off a power of ten",
+          "value": 0.0,
+          "sector_percentile": 10,
+          "shap": 0.935,
+          "direction": "raises risk"
+        },
+        {
+          "id": "S3",
+          "feature": "baseline_share",
+          "description": "Share of claims that state a baseline/comparison",
+          "value": 0.03,
+          "sector_percentile": 85,
+          "shap": 0.403,
+          "direction": "raises risk"
+        },
+        {
+          "id": "S4",
+          "feature": "specificity_index",
+          "description": "Share of claims carrying number+unit, or number anchored to a date/baseline",
+          "value": 0.091,
+          "sector_percentile": 40,
+          "shap": 0.346,
+          "direction": "raises risk"
+        },
+        {
+          "id": "S5",
+          "feature": "log_turnover",
+          "description": "log10 turnover (\u20b9 crore) \u2014 size control",
+          "value": 3.746,
+          "sector_percentile": 65,
+          "shap": -0.171,
+          "direction": "lowers risk"
+        },
+        {
+          "id": "S6",
+          "feature": "cross_year_sim",
+          "description": "Embedding cosine similarity to own previous-year narrative",
+          "value": 0.993,
+          "sector_percentile": 90,
+          "shap": 0.161,
+          "direction": "raises risk"
+        }
+      ],
+      "mitigants": [
+        {
+          "id": "M1",
+          "feature": "log_turnover",
+          "description": "log10 turnover (\u20b9 crore) \u2014 size control",
+          "value": 3.746,
+          "sector_percentile": 65,
+          "shap": -0.171,
+          "direction": "lowers risk"
+        },
+        {
+          "id": "M2",
+          "feature": "high_impact",
+          "description": "High-impact sector (oil & gas, cement, metals, power, chemicals, paper, textiles)",
+          "value": 1.0,
+          "sector_percentile": 0,
+          "shap": -0.101,
+          "direction": "lowers risk"
+        }
+      ]
+    },
+    "kpis": [
+      {
+        "id": "K1",
+        "metric": "Scope 1+2 intensity (tCO2e per \u20b9 crore)",
+        "value": 181.9162,
+        "sector_median": 24.8921
+      },
+      {
+        "id": "K2",
+        "metric": "YoY change in intensity (log points)",
+        "value": 0.1249,
+        "sector_median": -0.0267
+      },
+      {
+        "id": "K3",
+        "metric": "Renewable share of energy",
+        "value": 0.0,
+        "sector_median": 0.0494
+      },
+      {
+        "id": "K4",
+        "metric": "Waste recovery rate",
+        "value": 0.6445,
+        "sector_median": 0.5902
+      },
+      {
+        "id": "K5",
+        "metric": "Core KPI completeness",
+        "value": 1.0,
+        "sector_median": 1.0
+      },
+      {
+        "id": "K6",
+        "metric": "Largest prior-year restatement (log)",
+        "value": 3.7227,
+        "sector_median": 0.0
+      },
+      {
+        "id": "K7",
+        "metric": "Reported vs recomputed intensity mismatch (log10)",
+        "value": 0.0,
+        "sector_median": 0.0
+      },
+      {
+        "id": "K8",
+        "metric": "BRSR Core assured (1 = yes)",
+        "value": 0.0,
+        "sector_median": 0.0
+      },
+      {
+        "id": "K9",
+        "metric": "GHG independently assessed (1 = yes)",
+        "value": 1.0,
+        "sector_median": 1.0
+      }
+    ],
+    "claims": [
+      {
+        "id": "C1",
+        "text": "Our sustainability journey this year has been marked by significant progress, reflecting our commitment to responsible business practices and our participation in the UN Global Compact network, which aligns us with its ten guiding principles for a better tomorrow.",
+        "field": "StatementByDirectorResponsibleForTheBusinessResponsibilityReportHighlightingESGR",
+        "topic": "Governance & policy",
+        "quantified": false,
+        "has_year": false,
+        "baseline": false,
+        "hedges": 0,
+        "aspirational": 2,
+        "puffery": 1
+      },
+      {
+        "id": "C2",
+        "text": "As part of our sustainability efforts, we have initiated collaborations with select manufacturing partners to recover carbon black from end-of-life tyres.",
+        "field": "DescribeTheProcessesInPlaceToSafelyReclaimYourProductsForReusingRecyclingAndDisp",
+        "topic": "GHG emissions",
+        "quantified": false,
+        "has_year": false,
+        "baseline": false,
+        "hedges": 0,
+        "aspirational": 1,
+        "puffery": 0
+      },
+      {
+        "id": "C3",
+        "text": "The Company, thus, continues to take substantial measures to reduce its GHG emissions across its value chain.",
+        "field": "DiscloseAnySignificantAdverseImpactToTheEnvironmentArisingFromTheValueChainOfThe",
+        "topic": "GHG emissions",
+        "quantified": false,
+        "has_year": false,
+        "baseline": false,
+        "hedges": 0,
+        "aspirational": 1,
+        "puffery": 1
+      },
+      {
+        "id": "C4",
+        "text": "PCBL actively collaborates with its suppliers and customers to raise awareness about environmental and social issues and encourages the adoption of sustainable practices.",
+        "field": "DiscloseAnySignificantAdverseImpactToTheEnvironmentArisingFromTheValueChainOfThe",
+        "topic": "Governance & policy",
+        "quantified": false,
+        "has_year": false,
+        "baseline": false,
+        "hedges": 1,
+        "aspirational": 0,
+        "puffery": 0
+      },
+      {
+        "id": "C5",
+        "text": "These initiatives reflect PCBL\u2019s commitment to sustainable operations and responsible environmental stewardship.",
+        "field": "DetailsOfWasteManagementPracticesAdoptedInYourEstablishmentsAndTheStrategyAdopte",
+        "topic": "Governance & policy",
+        "quantified": false,
+        "has_year": false,
+        "baseline": false,
+        "hedges": 0,
+        "aspirational": 2,
+        "puffery": 0
+      },
+      {
+        "id": "C6",
+        "text": "Identifying opportunity for improvement and implementing action plan to make the process more energy efficient.",
+        "field": "DetailsOfProjectRelatedToReducingGreenHouseGasEmissionExplanatoryTextBlock",
+        "topic": "Energy",
+        "quantified": false,
+        "has_year": false,
+        "baseline": false,
+        "hedges": 0,
+        "aspirational": 1,
+        "puffery": 0
+      },
+      {
+        "id": "C7",
+        "text": "Generation of electricity from the waste gases produced in our operations and utilising the self-generated electricity in our own operations and exporting rest to the grid leading to reduction in Scope-2 emissions and significant GHG offset.",
+        "field": "DetailsOfProjectRelatedToReducingGreenHouseGasEmissionExplanatoryTextBlock",
+        "topic": "Waste & circularity",
+        "quantified": false,
+        "has_year": false,
+        "baseline": false,
+        "hedges": 0,
+        "aspirational": 0,
+        "puffery": 2
+      },
+      {
+        "id": "C8",
+        "text": "This initiative reduces the reliance on virgin plastic, lowers greenhouse gas emissions, and minimises waste disposal.",
+        "field": "DescribeTheProcessesInPlaceToSafelyReclaimYourProductsForReusingRecyclingAndDisp",
+        "topic": "Waste & circularity",
+        "quantified": false,
+        "has_year": false,
+        "baseline": false,
+        "hedges": 0,
+        "aspirational": 1,
+        "puffery": 0
+      }
+    ],
+    "verifications": [],
+    "claim_tags": [
+      {
+        "claim_id": "C1",
+        "brsr_core_attribute": "Not a BRSR Core attribute",
+        "ngrbc_principle": "P6",
+        "claim_type": "aspiration",
+        "quantified": false,
+        "has_baseline": false,
+        "has_deadline": false
+      },
+      {
+        "claim_id": "C2",
+        "brsr_core_attribute": "GHG footprint",
+        "ngrbc_principle": "P6",
+        "claim_type": "aspiration",
+        "quantified": false,
+        "has_baseline": false,
+        "has_deadline": false
+      },
+      {
+        "claim_id": "C3",
+        "brsr_core_attribute": "GHG footprint",
+        "ngrbc_principle": "P6",
+        "claim_type": "achievement",
+        "quantified": false,
+        "has_baseline": false,
+        "has_deadline": false
+      },
+      {
+        "claim_id": "C4",
+        "brsr_core_attribute": "Not a BRSR Core attribute",
+        "ngrbc_principle": "P6",
+        "claim_type": "initiative",
+        "quantified": false,
+        "has_baseline": false,
+        "has_deadline": false
+      },
+      {
+        "claim_id": "C5",
+        "brsr_core_attribute": "Not a BRSR Core attribute",
+        "ngrbc_principle": "P6",
+        "claim_type": "aspiration",
+        "quantified": false,
+        "has_baseline": false,
+        "has_deadline": false
+      },
+      {
+        "claim_id": "C6",
+        "brsr_core_attribute": "Energy footprint",
+        "ngrbc_principle": "P6",
+        "claim_type": "aspiration",
+        "quantified": false,
+        "has_baseline": false,
+        "has_deadline": false
+      },
+      {
+        "claim_id": "C7",
+        "brsr_core_attribute": "Circularity / waste",
+        "ngrbc_principle": "P6",
+        "claim_type": "achievement",
+        "quantified": false,
+        "has_baseline": false,
+        "has_deadline": false
+      },
+      {
+        "claim_id": "C8",
+        "brsr_core_attribute": "Circularity / waste",
+        "ngrbc_principle": "P6",
+        "claim_type": "achievement",
+        "quantified": false,
+        "has_baseline": false,
+        "has_deadline": false
+      }
+    ]
+  },
+  "memo": {
+    "headline": "PCBL CHEMICAL LIMITED (FY2025-26): GRS 100/100 \u2014 Critical triage priority within Oil, Gas & Mining.",
+    "key_drivers": [
+      {
+        "driver": "hedge_density",
+        "evidence_ids": [
+          "S1"
+        ],
+        "explanation": "Hedging words per 100 claim words = 0.141, 45th percentile in sector (SHAP +0.949)."
+      },
+      {
+        "driver": "intensity_mismatch",
+        "evidence_ids": [
+          "S2"
+        ],
+        "explanation": "|log10(reported \u00f7 recomputed intensity)| off a power of ten = 0.0, 10th percentile in sector (SHAP +0.935)."
+      },
+      {
+        "driver": "baseline_share",
+        "evidence_ids": [
+          "S3"
+        ],
+        "explanation": "Share of claims that state a baseline/comparison = 0.03, 85th percentile in sector (SHAP +0.403)."
+      },
+      {
+        "driver": "specificity_index",
+        "evidence_ids": [
+          "S4"
+        ],
+        "explanation": "Share of claims carrying number+unit, or number anchored to a date/baseline = 0.091, 40th percentile in sector (SHAP +0.346)."
+      }
+    ],
+    "mitigating_factors": [
+      {
+        "driver": "log_turnover",
+        "evidence_ids": [
+          "S5"
+        ],
+        "explanation": "log10 turnover (\u20b9 crore) \u2014 size control = 3.746, 65th percentile in sector (SHAP -0.171)."
+      },
+      {
+        "driver": "high_impact",
+        "evidence_ids": [
+          "M2"
+        ],
+        "explanation": "High-impact sector (oil & gas, cement, metals, power, chemicals, paper, textiles) = 1.0, 0th percentile in sector (SHAP -0.101)."
+      }
+    ],
+    "suggested_procedures": [
+      "Match each environmental claim to a BRSR Core KPI and confirm the underlying calculation."
+    ],
+    "limitations": [
+      "The GRS is a statistical triage signal, not a finding of greenwashing or intent.",
+      "Labels are derived from sector-relative talk\u2013performance gaps, not from adjudicated cases.",
+      "Scores rank filings within a fiscal year; they are not comparable as absolute probabilities across years."
+    ]
+  }
+}

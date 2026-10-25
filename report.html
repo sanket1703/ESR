@@ -1,0 +1,1138 @@
+<title>Greenwashing Risk Score</title>
+<style>
+  /* ============================== TOKENS ============================== */
+  :root{
+    --ground:#EEF0E8; --surface:#FCFCFA; --surface-2:#F4F5F0;
+    --ink:#1B211D; --ink-2:#47504A; --muted:#838C7E; --line:#D9DCD1; --line-strong:#C4C9BB;
+    --teal:#1F6F5C; --teal-ink:#0F4438; --ochre:#A8631E; --ochre-ink:#7A480F; --green:#2E7D46; --green-ink:#1E5A31;
+    --shadow: 0 1px 2px rgba(20,30,20,.05), 0 8px 24px -16px rgba(20,30,20,.18);
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --ground:#141E19; --surface:#1B2721; --surface-2:#223028;
+      --ink:#ECEEE7; --ink-2:#BEC7B9; --muted:#8A9489; --line:#2C3A33; --line-strong:#3A4A41;
+      --teal:#57C0A4; --teal-ink:#8CDFC7; --ochre:#E29A5C; --ochre-ink:#F0BC8E; --green:#6BC189; --green-ink:#9BDCB2;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 12px 32px -18px rgba(0,0,0,.6);
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --ground:#141E19; --surface:#1B2721; --surface-2:#223028;
+    --ink:#ECEEE7; --ink-2:#BEC7B9; --muted:#8A9489; --line:#2C3A33; --line-strong:#3A4A41;
+    --teal:#57C0A4; --teal-ink:#8CDFC7; --ochre:#E29A5C; --ochre-ink:#F0BC8E; --green:#6BC189; --green-ink:#9BDCB2;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 12px 32px -18px rgba(0,0,0,.6);
+    color-scheme: dark;
+  }
+
+  *{box-sizing:border-box}
+  body{ background:var(--ground); }
+  .report{
+    color:var(--ink); background:var(--ground);
+    font-family:"IBM Plex Sans", -apple-system, "Segoe UI", sans-serif;
+    font-size:17px; line-height:1.7; -webkit-font-smoothing:antialiased;
+  }
+  .report h1,.report h2,.report h3,.report h4{
+    font-family:"Source Serif 4", Georgia, "Times New Roman", serif; font-weight:600; color:var(--ink);
+    text-wrap:balance; margin:0;
+  }
+  .report .mono, .report table, .report .num{ font-family:"IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .report table{ font-variant-numeric: tabular-nums; }
+  .report a{ color:var(--teal-ink); text-decoration-color:var(--line-strong); text-underline-offset:3px; }
+  .report a:hover{ text-decoration-color:currentColor; }
+  .report ::selection{ background:var(--teal); color:var(--surface); }
+
+  .page{ max-width:1080px; margin-inline:auto; padding-inline:clamp(16px,4vw,40px); padding-block:44px 100px; }
+  .prose{ max-width:700px; }
+  .prose p{ margin:0 0 1em; }
+  .prose p:last-child{ margin-bottom:0; }
+  .prose ul, .prose ol{ margin:0 0 1em; padding-left:1.3em; }
+  .prose li{ margin-bottom:.4em; }
+  .prose strong{ color:var(--ink); font-weight:600; }
+
+  .eyebrow{ font-family:"IBM Plex Sans",sans-serif; font-size:12px; font-weight:600; letter-spacing:.09em;
+    text-transform:uppercase; color:var(--teal-ink); }
+  .eyebrow.muted{ color:var(--muted); }
+
+  /* ---------- masthead ---------- */
+  .masthead{ border-bottom:1px solid var(--line); padding-bottom:40px; margin-bottom:8px; }
+  .masthead .kicker{ display:flex; align-items:center; gap:10px; margin-bottom:22px; }
+  .masthead .kicker .dot{ width:7px;height:7px;border-radius:50%; background:var(--ochre); flex:none; }
+  .masthead h1{ font-size:clamp(32px,5vw,50px); line-height:1.08; letter-spacing:-.01em; max-width:16ch; }
+  .masthead .dek{ margin-top:16px; max-width:60ch; font-size:19px; color:var(--ink-2); line-height:1.6; }
+  .masthead .coversheet{
+    margin-top:32px; display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:0; border:1px solid var(--line); border-radius:2px; overflow:hidden; background:var(--surface);
+  }
+  .masthead .cs-cell{ padding:14px 18px; border-left:1px solid var(--line); }
+  .masthead .cs-cell:first-child{ border-left:none; }
+  .masthead .cs-label{ font-size:11px; letter-spacing:.07em; text-transform:uppercase; color:var(--muted); margin-bottom:5px; }
+  .masthead .cs-value{ font-size:15px; font-weight:500; }
+
+  /* ---------- stat grid ---------- */
+  .stat-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:1px;
+    background:var(--line); border:1px solid var(--line); margin:28px 0; border-radius:2px; overflow:hidden; }
+  .stat-tile{ background:var(--surface); padding:20px 20px 18px; }
+  .stat-tile .stat-value{ font-size:30px; font-weight:600; color:var(--teal-ink); line-height:1.1; }
+  .stat-tile .stat-value.flag{ color:var(--ochre-ink); }
+  .stat-tile .stat-label{ margin-top:8px; font-size:13.5px; color:var(--ink-2); line-height:1.45; }
+
+  /* ---------- sections ---------- */
+  .section{ padding-top:64px; border-top:1px solid var(--line); }
+  .section-head{ display:flex; gap:18px; align-items:baseline; margin-bottom:22px; }
+  .section-num{ font-family:"IBM Plex Mono",monospace; font-size:14px; color:var(--muted); flex:none;
+    padding-top:.35em; min-width:2.4em; }
+  .section h2{ font-size:clamp(24px,3.4vw,31px); line-height:1.2; }
+  .section .lede{ font-size:17.5px; color:var(--ink-2); max-width:700px; margin:0 0 26px; }
+  h3{ font-size:21px; margin:36px 0 12px; }
+  h4{ font-size:17px; margin:24px 0 8px; font-weight:600; }
+
+  /* ---------- toc ---------- */
+  .toc{ margin-top:34px; display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:6px 28px; }
+  .toc a{ display:flex; gap:10px; padding:6px 0; color:var(--ink); text-decoration:none; border-bottom:1px dotted transparent; }
+  .toc a:hover{ border-bottom-color:var(--line-strong); }
+  .toc .t-num{ font-family:"IBM Plex Mono",monospace; color:var(--muted); font-size:13px; flex:none; width:1.6em; }
+  .toc .t-label{ font-size:14.5px; }
+
+  /* ---------- exhibits (figures) ---------- */
+  .exhibit{ margin:28px 0 8px; }
+  .exhibit-frame{ background:var(--surface); border:1px solid var(--line); border-radius:3px; padding:14px;
+    box-shadow:var(--shadow); }
+  .exhibit-frame img{ display:block; width:100%; height:auto; border-radius:1px; }
+  .exhibit-cap{ display:flex; gap:10px; align-items:baseline; margin-top:10px; padding:0 2px; }
+  .exhibit-tag{ font-family:"IBM Plex Mono",monospace; font-size:12px; color:var(--teal-ink); font-weight:600; flex:none; }
+  .exhibit-text{ font-size:13.5px; color:var(--ink-2); line-height:1.5; }
+  .exhibit-grid{ display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+  @media (max-width:760px){ .exhibit-grid{ grid-template-columns:1fr; } }
+
+  /* ---------- tables ---------- */
+  .table-wrap{ overflow-x:auto; margin:20px 0; border:1px solid var(--line); border-radius:3px; background:var(--surface); }
+  .table-cap{ font-size:13px; color:var(--muted); margin:8px 2px 14px; }
+  table{ width:100%; border-collapse:collapse; font-size:13.5px; min-width:520px; }
+  thead th{ text-align:left; font-family:"IBM Plex Sans",sans-serif; font-weight:600; font-size:11.5px;
+    letter-spacing:.04em; text-transform:uppercase; color:var(--muted); padding:10px 14px; border-bottom:1px solid var(--line-strong);
+    white-space:nowrap; background:var(--surface-2); }
+  tbody td{ padding:9px 14px; border-bottom:1px solid var(--line); white-space:nowrap; }
+  tbody tr:last-child td{ border-bottom:none; }
+  td.num, th.num{ text-align:right; }
+  td.lbl{ font-family:"IBM Plex Sans",sans-serif; white-space:normal; min-width:150px; }
+  tr.hl td{ background:var(--surface-2); font-weight:600; }
+  .sig{ color:var(--teal-ink); font-weight:600; }
+  .nsig{ color:var(--muted); }
+  .neg{ color:var(--ochre-ink); }
+
+  /* ---------- callouts ---------- */
+  .callout{ border:1px solid var(--line); border-left:3px solid var(--teal); background:var(--surface);
+    border-radius:2px; padding:18px 22px; margin:24px 0; }
+  .callout.risk{ border-left-color:var(--ochre); }
+  .callout.good{ border-left-color:var(--green); }
+  .callout .c-label{ font-size:11.5px; font-weight:600; letter-spacing:.07em; text-transform:uppercase;
+    color:var(--teal-ink); margin-bottom:8px; }
+  .callout.risk .c-label{ color:var(--ochre-ink); }
+  .callout.good .c-label{ color:var(--green-ink); }
+  .callout p{ margin:0 0 .7em; font-size:15.5px; color:var(--ink-2); }
+  .callout p:last-child{ margin-bottom:0; }
+
+  /* ---------- chips / pills ---------- */
+  .chip{ display:inline-flex; align-items:center; gap:5px; font-family:"IBM Plex Mono",monospace; font-size:12px;
+    padding:2px 8px; border:1px solid var(--line-strong); border-radius:20px; background:var(--surface-2); color:var(--ink-2); }
+  .chip.up{ border-color:color-mix(in srgb, var(--ochre) 45%, var(--line-strong)); color:var(--ochre-ink); }
+  .chip.down{ border-color:color-mix(in srgb, var(--teal) 45%, var(--line-strong)); color:var(--teal-ink); }
+  .id{ font-family:"IBM Plex Mono",monospace; font-size:12.5px; background:var(--surface-2); border:1px solid var(--line);
+    padding:1px 6px; border-radius:3px; color:var(--ink-2); }
+
+  /* ---------- pull quote ---------- */
+  blockquote.pq{ margin:28px 0; padding:4px 0 4px 24px; border-left:3px solid var(--ochre);
+    font-family:"Source Serif 4",serif; font-size:22px; line-height:1.45; color:var(--ink); max-width:660px; }
+  blockquote.pq cite{ display:block; margin-top:10px; font-family:"IBM Plex Sans",sans-serif; font-style:normal;
+    font-size:13px; color:var(--muted); }
+
+  /* ---------- pipeline diagram ---------- */
+  .flow{ display:flex; flex-wrap:wrap; align-items:stretch; gap:0; margin:26px 0; }
+  .flow-step{ background:var(--surface); border:1px solid var(--line); border-radius:3px; padding:14px 16px;
+    flex:1 1 150px; min-width:150px; }
+  .flow-step .fs-role{ font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); margin-bottom:5px; }
+  .flow-step .fs-name{ font-weight:600; font-size:14.5px; }
+  .flow-step .fs-who{ margin-top:6px; font-size:12.5px; color:var(--ink-2); }
+  .flow-arrow{ display:flex; align-items:center; justify-content:center; padding:0 8px; color:var(--muted); font-size:18px; flex:none; }
+  @media (max-width:820px){ .flow{ flex-direction:column; } .flow-arrow{ transform:rotate(90deg); padding:2px 0; } }
+
+  /* ---------- misc ---------- */
+  .hr-soft{ border:none; border-top:1px solid var(--line); margin:32px 0; }
+  .small{ font-size:13px; color:var(--muted); }
+  .kv{ display:grid; grid-template-columns:auto 1fr; gap:4px 16px; font-size:14px; }
+  .kv dt{ color:var(--muted); }
+  .kv dd{ margin:0; font-family:"IBM Plex Mono",monospace; }
+  .foot{ margin-top:80px; padding-top:24px; border-top:1px solid var(--line); font-size:13px; color:var(--muted); }
+  .two-col{ display:grid; grid-template-columns:1fr 1fr; gap:28px; }
+  @media (max-width:760px){ .two-col{ grid-template-columns:1fr; } }
+  .memo-card{ background:var(--surface); border:1px solid var(--line); border-radius:3px; padding:20px 22px; }
+  .memo-card h4{ margin-top:0; }
+  .memo-card .memo-meta{ font-size:12.5px; color:var(--muted); margin-bottom:12px; }
+  .memo-card ul{ padding-left:1.2em; font-size:14px; }
+  .memo-card li{ margin-bottom:6px; }
+</style>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+
+<div class="report">
+<div class="page">
+
+  <!-- ============================== MASTHEAD ============================== -->
+  <header class="masthead">
+    <div class="kicker"><span class="dot"></span><span class="eyebrow muted">Analytical report · BRSR FY2022&#8211;23 to FY2025&#8211;26</span></div>
+    <h1>Greenwashing Risk Score</h1>
+    <p class="dek">An explainable, statistically grounded model for triaging greenwashing risk in India's
+      mandatory Business Responsibility and Sustainability Reports &mdash; built from 4,713 public XBRL
+      filings, validated NLP classifiers, panel regressions, and a SHAP-audited machine-learning model,
+      with an LLM constrained to extraction and explanation rather than judgment.</p>
+    <div class="coversheet">
+      <div class="cs-cell"><div class="cs-label">Coverage</div><div class="cs-value">FY22-23 &ndash; FY25-26, 19 sectors</div></div>
+      <div class="cs-cell"><div class="cs-label">Filings</div><div class="cs-value">4,713 · 1,382 companies</div></div>
+      <div class="cs-cell"><div class="cs-label">Source</div><div class="cs-value">NSE public XBRL filings</div></div>
+      <div class="cs-cell"><div class="cs-label">Sentences tagged</div><div class="cs-value">163,961 (NLP)</div></div>
+      <div class="cs-cell"><div class="cs-label">Model</div><div class="cs-value">XGBoost + SHAP, AUC 0.695</div></div>
+    </div>
+  </header>
+
+  <!-- ============================== STAT STRIP ============================== -->
+  <div class="stat-grid">
+    <div class="stat-tile"><div class="stat-value">4,713</div><div class="stat-label">BRSR filings parsed, 1,382 companies, 942 in a balanced four-year panel</div></div>
+    <div class="stat-tile"><div class="stat-value flag">&rho; = 0.036</div><div class="stat-label">Correlation between how green a filing <em>sounds</em> and how green its numbers <em>are</em></div></div>
+    <div class="stat-tile"><div class="stat-value">13.4%</div><div class="stat-label">of 43,816 environmental claims carry a verifiable quantity, unit, baseline or date</div></div>
+    <div class="stat-tile"><div class="stat-value flag">22%</div><div class="stat-label">of checkable "we reduced emissions by X%" claims are contradicted by the filer's own XBRL data</div></div>
+    <div class="stat-tile"><div class="stat-value flag">~10%</div><div class="stat-label">of filings tag turnover in the wrong unit scale &mdash; found and corrected in this analysis</div></div>
+    <div class="stat-tile"><div class="stat-value">AUC 0.695</div><div class="stat-label">out-of-fold discrimination of the risk model; 0.693 on a held-out future year</div></div>
+  </div>
+
+  <p class="small">Companion document: a file-by-file <strong>Methodology Report</strong>
+    (<span class="mono">METHODOLOGY.md</span>) records exactly which script was run, on what input, with
+    what parameters, producing what output. Every table and figure below is generated by the scripts in
+    <span class="mono">src/</span> and is traceable to a numbered table (T1&ndash;T21) or figure
+    (F01&ndash;F14) in <span class="mono">outputs/</span>.</p>
+
+  <!-- ============================== TOC ============================== -->
+  <nav class="toc">
+    <a href="#s01"><span class="t-num">01</span><span class="t-label">The regulatory context</span></a>
+    <a href="#s02"><span class="t-num">02</span><span class="t-label">Data &amp; sources</span></a>
+    <a href="#s03"><span class="t-num">03</span><span class="t-label">Greenwashing as decoupling</span></a>
+    <a href="#s04"><span class="t-num">04</span><span class="t-label">Constrained NLP extraction</span></a>
+    <a href="#s05"><span class="t-num">05</span><span class="t-label">Data integrity findings</span></a>
+    <a href="#s06"><span class="t-num">06</span><span class="t-label">How disclosure is changing</span></a>
+    <a href="#s07"><span class="t-num">07</span><span class="t-label">Performance &amp; assurance</span></a>
+    <a href="#s08"><span class="t-num">08</span><span class="t-label">Sector heterogeneity</span></a>
+    <a href="#s09"><span class="t-num">09</span><span class="t-label">Does talk track walk?</span></a>
+    <a href="#s10"><span class="t-num">10</span><span class="t-label">What predicts the gap</span></a>
+    <a href="#s11"><span class="t-num">11</span><span class="t-label">Verifying claims against the data</span></a>
+    <a href="#s12"><span class="t-num">12</span><span class="t-label">The GRS model</span></a>
+    <a href="#s13"><span class="t-num">13</span><span class="t-label">Is the explanation trustworthy?</span></a>
+    <a href="#s14"><span class="t-num">14</span><span class="t-label">Robustness &amp; construct validity</span></a>
+    <a href="#s15"><span class="t-num">15</span><span class="t-label">The agentic triage pipeline</span></a>
+    <a href="#s16"><span class="t-num">16</span><span class="t-label">Limitations</span></a>
+    <a href="#s17"><span class="t-num">17</span><span class="t-label">Corrections &amp; reproducibility</span></a>
+  </nav>
+
+  <!-- ============================== 01 REGULATORY CONTEXT ============================== -->
+  <section class="section" id="s01">
+    <div class="section-head"><span class="section-num">01</span><h2>The regulatory context</h2></div>
+    <p class="lede">Why BRSR exists, what it asks of a filer, and why SEBI's own assurance roadmap creates
+      the exact bottleneck this thesis addresses.</p>
+    <div class="prose">
+      <p>Since FY2022&ndash;23, SEBI has required India's top 1,000 listed companies by market capitalisation
+        to file a <strong>Business Responsibility and Sustainability Report (BRSR)</strong> &mdash; a
+        structured, XBRL-tagged disclosure covering environmental, social and governance performance
+        against nine principles (the National Guidelines on Responsible Business Conduct, or
+        <strong>NGRBC</strong>, P1&ndash;P9). Unlike a voluntary sustainability report, BRSR is machine-
+        readable at the point of filing: every numeric answer and most narrative answers are tagged
+        against a published XBRL taxonomy, which is precisely what makes an analysis like this one
+        possible at national scale.</p>
+      <p>In July 2023, SEBI's <strong>BRSR Core</strong> amendment went further, naming 49 specific KPIs
+        (Scope 1/2/3 emissions, energy and water intensity, waste, employee wellbeing, and more) and
+        mandating independent <strong>assurance</strong> on them &mdash; phased in from the top 150 listed
+        companies in FY2023&ndash;24 to all 1,000 by FY2026&ndash;27. This phase-in is visible directly in
+        the data: BRSR Core assurance coverage rises from <strong>0%</strong> of filings in FY22-23 (before
+        the requirement existed) to <strong>44.5%</strong> by FY25-26 (&sect;07).</p>
+      <p>The bottleneck this thesis targets is scale. Roughly 1,000 companies file a BRSR each year, each
+        report several dozen to over a hundred pages, and generative AI is now used on both sides &mdash;
+        drafting disclosures and, potentially, drafting the assurance review of them. Manual review of
+        every claim against every underlying number does not scale to this volume. SEBI's own
+        <strong>2025 consultation paper on AI/ML in Indian securities markets</strong> names explainability,
+        accountability and auditability as the core governance requirements for any AI/ML system used in
+        this space &mdash; three requirements this thesis's design (&sect;12&ndash;15) is built directly
+        around, rather than treated as an afterthought.</p>
+      <p>A 2024 NSE&ndash;CFA Institute&ndash;CFA Society India review of 300 BRSR filers (representing
+        ~70% of market capitalisation) found persistent inconsistency in units, methodology and
+        verification even as disclosure volume grew (Sharma, 2024) &mdash; and a KPMG-cited Advertising
+        Standards Council of India study found 79% of corporate environmental claims examined were
+        exaggerated or misleading. This report tests both observations directly against XBRL data rather
+        than taking them on faith.</p>
+    </div>
+  </section>
+
+  <!-- ============================== 02 DATA & SOURCES ============================== -->
+  <section class="section" id="s02">
+    <div class="section-head"><span class="section-num">02</span><h2>Data &amp; sources</h2></div>
+    <p class="lede">Everything in this report is built from public data. No proprietary or paid ESG rating
+      is used anywhere &mdash; environmental "performance" comes entirely from what companies themselves
+      tagged in XBRL.</p>
+    <div class="prose">
+      <p>The filing index and every XBRL instance were pulled from NSE's own public filings API
+        (<span class="mono">api/corporate-bussiness-sustainabilitiy</span>), which needs no authentication
+        and is queried by submission-date window. After de-duplicating revised filings (keeping the latest
+        submission per company-year), this yields <strong>4,713 unique filings from 1,382 companies</strong>
+        across four fiscal years, spanning <strong>19 sectors</strong> (a coarse NIC-code grouping chosen so
+        every sector-year cell has enough filers for meaningful comparison). A <strong>942-firm balanced
+        panel</strong> &mdash; companies with a filing in all four years &mdash; underlies every year-over-
+        year comparison in this report, so that trend results are not an artefact of which companies
+        happened to file in a given year.</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th class="lbl">Sector</th><th class="num">FY22-23</th><th class="num">FY23-24</th><th class="num">FY24-25</th><th class="num">FY25-26</th><th class="num">All</th></tr></thead>
+        <tbody>
+          <tr><td class="lbl">Chemicals &amp; Plastics</td><td class="num">138</td><td class="num">145</td><td class="num">149</td><td class="num">143</td><td class="num">575</td></tr>
+          <tr><td class="lbl">Financial Services</td><td class="num">130</td><td class="num">139</td><td class="num">143</td><td class="num">152</td><td class="num">564</td></tr>
+          <tr><td class="lbl">IT, Telecom &amp; Media</td><td class="num">84</td><td class="num">93</td><td class="num">98</td><td class="num">97</td><td class="num">372</td></tr>
+          <tr><td class="lbl">Metals &amp; Mining Products</td><td class="num">84</td><td class="num">90</td><td class="num">88</td><td class="num">97</td><td class="num">359</td></tr>
+          <tr><td class="lbl">Pharma &amp; Healthcare</td><td class="num">79</td><td class="num">87</td><td class="num">90</td><td class="num">88</td><td class="num">344</td></tr>
+          <tr><td class="lbl">Services (Other)</td><td class="num">72</td><td class="num">81</td><td class="num">74</td><td class="num">83</td><td class="num">310</td></tr>
+          <tr><td class="lbl">Electrical &amp; Electronics</td><td class="num">57</td><td class="num">68</td><td class="num">74</td><td class="num">75</td><td class="num">274</td></tr>
+          <tr><td class="lbl">Agri &amp; Food</td><td class="num">57</td><td class="num">59</td><td class="num">61</td><td class="num">59</td><td class="num">236</td></tr>
+          <tr><td class="lbl">Construction &amp; Real Estate</td><td class="num">46</td><td class="num">53</td><td class="num">66</td><td class="num">72</td><td class="num">237</td></tr>
+          <tr><td class="lbl">Trade &amp; Retail</td><td class="num">47</td><td class="num">53</td><td class="num">58</td><td class="num">56</td><td class="num">214</td></tr>
+          <tr><td class="lbl">Capital Goods</td><td class="num">46</td><td class="num">53</td><td class="num">58</td><td class="num">53</td><td class="num">210</td></tr>
+          <tr><td class="lbl">Other Manufacturing</td><td class="num">44</td><td class="num">46</td><td class="num">44</td><td class="num">40</td><td class="num">174</td></tr>
+          <tr><td class="lbl">Textiles &amp; Apparel</td><td class="num">40</td><td class="num">45</td><td class="num">45</td><td class="num">45</td><td class="num">175</td></tr>
+          <tr><td class="lbl">Cement &amp; Building Materials</td><td class="num">38</td><td class="num">44</td><td class="num">43</td><td class="num">41</td><td class="num">166</td></tr>
+          <tr><td class="lbl">Power &amp; Utilities</td><td class="num">33</td><td class="num">38</td><td class="num">40</td><td class="num">42</td><td class="num">153</td></tr>
+          <tr><td class="lbl">Automobiles &amp; Components</td><td class="num">35</td><td class="num">33</td><td class="num">36</td><td class="num">38</td><td class="num">142</td></tr>
+          <tr><td class="lbl">Transport &amp; Logistics</td><td class="num">21</td><td class="num">24</td><td class="num">25</td><td class="num">23</td><td class="num">93</td></tr>
+          <tr><td class="lbl">Oil, Gas &amp; Mining</td><td class="num">15</td><td class="num">19</td><td class="num">23</td><td class="num">22</td><td class="num">79</td></tr>
+          <tr><td class="lbl">Unclassified</td><td class="num">10</td><td class="num">8</td><td class="num">12</td><td class="num">6</td><td class="num">36</td></tr>
+          <tr class="hl"><td class="lbl">All sectors</td><td class="num">1,076</td><td class="num">1,178</td><td class="num">1,227</td><td class="num">1,232</td><td class="num">4,713</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="table-cap">Table 1 &middot; filings by sector and fiscal year (<span class="mono">T1_coverage_sector_year.csv</span>).</div>
+
+    <h3>Source inventory</h3>
+    <div class="table-wrap"><table>
+      <thead><tr><th class="lbl">Source</th><th class="lbl">Used for</th><th class="lbl">Access</th></tr></thead>
+      <tbody>
+        <tr><td class="lbl">NSE <span class="mono">corporate-bussiness-sustainabilitiy</span> API</td><td class="lbl">Filing index + every XBRL instance</td><td class="lbl">Public, no authentication</td></tr>
+        <tr><td class="lbl">SEBI BRSR XBRL taxonomy (2023 &ndash; 2026-02-28 versions)</td><td class="lbl">~600 tagged data points per filing</td><td class="lbl">Embedded schema reference in each filing</td></tr>
+        <tr><td class="lbl"><span class="mono">climatebert/environmental-claims</span> (Stammbach et al., 2023)</td><td class="lbl">Environmental claim detection</td><td class="lbl">HuggingFace, MIT license</td></tr>
+        <tr><td class="lbl"><span class="mono">climatebert/distilroberta-base-climate-*</span> (Bingler et al.)</td><td class="lbl">Commitment / specificity / sentiment classification</td><td class="lbl">HuggingFace</td></tr>
+        <tr><td class="lbl"><span class="mono">sentence-transformers/all-MiniLM-L6-v2</span></td><td class="lbl">Sentence embeddings for topic mapping &amp; cross-year similarity</td><td class="lbl">HuggingFace, Apache 2.0</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <!-- ============================== 03 GREENWASHING AS DECOUPLING ============================== -->
+  <section class="section" id="s03">
+    <div class="section-head"><span class="section-num">03</span><h2>Greenwashing as decoupling</h2></div>
+    <p class="lede">The central theoretical move of this thesis: turning "greenwashing," an intent-laden and
+      legally loaded word, into something that can be measured without ever claiming to read a company's
+      mind.</p>
+    <div class="prose">
+      <p>Delmas &amp; Burbano (2011) define greenwashing as <strong>decoupling</strong>: positive
+        environmental communication that is disconnected from a firm's actual environmental performance.
+        Crucially, this definition says nothing about intent &mdash; it is a measurable gap between two
+        observable things, not an accusation. This report operationalises the two sides of that gap
+        directly from BRSR data:</p>
+      <ul>
+        <li><strong>TALK</strong> &mdash; how green a filing's narrative <em>sounds</em>: the share of its
+          environmental sentences that are claims, the share of claims that are commitments, how often the
+          tone is framed as an opportunity rather than a risk (via a sentiment classifier), and how many
+          claims it makes in total &mdash; each standardised against other filers in the <em>same sector and
+          fiscal year</em>, so a cement company is judged against cement companies, not against a bank.</li>
+        <li><strong>WALK</strong> &mdash; how green a filing's <em>numbers</em> are: emission, energy and
+          water intensity (lower is better), renewable energy share, waste recovery rate, and the year-on-
+          year change in emission intensity &mdash; again standardised within sector and year.</li>
+      </ul>
+      <p>The gap, <strong>GAP&nbsp;=&nbsp;TALK<sub>z</sub>&nbsp;&minus;&nbsp;WALK<sub>z</sub></strong>, is
+        itself standardised within fiscal year, and a filing in the <strong>top 20%</strong> of that gap for
+        its year is labelled <code class="mono">DECOUPLED</code> &mdash; the primary target the machine-
+        learning model in &sect;12 is trained to predict.</p>
+      <p>Two design choices here matter enough to flag before any result is presented. First,
+        <strong>the 22 risk features fed to the model are deliberately built to exclude every input to
+        either TALK or WALK</strong> (&sect;10): the model must learn the gap from <em>how</em> a company
+        writes and reports &mdash; vagueness, consistency, data integrity, assurance &mdash; never from the
+        claim volume or the intensity numbers that define the label itself. Second, because no human-coded
+        ground truth for BRSR greenwashing exists anywhere, a second, entirely independent check is used
+        throughout: a forward-looking label (whether a firm claiming GHG reductions shows <em>rising</em>
+        sector-adjusted intensity the following year) that is never used in training, only in validation
+        (&sect;12&ndash;13).</p>
+    </div>
+    <blockquote class="pq">"Greenwashing" here is a measured gap between sector-relative talk and
+      sector-relative performance &mdash; not a finding of intent, and not a legal conclusion.
+      <cite>Operating definition used throughout this report, after Delmas &amp; Burbano (2011)</cite></blockquote>
+  </section>
+
+  <!-- ============================== 04 NLP EXTRACTION ============================== -->
+  <section class="section" id="s04">
+    <div class="section-head"><span class="section-num">04</span><h2>Constrained NLP extraction</h2></div>
+    <p class="lede">The only stage where a language model touches the disclosure text &mdash; and its role
+      is narrow by design: classify, never judge.</p>
+    <div class="prose">
+      <p>Twenty BRSR narrative fields plausibly about the environment (director's statement, GHG-reduction
+        project description, Principle 6 notes, waste management, biodiversity impact, stated commitments
+        and targets) are split into 163,961 candidate sentences. Four pre-trained, peer-reviewed ClimateBERT
+        models are applied &mdash; never fine-tuned, never asked an open-ended question:</p>
+      <ul>
+        <li><strong>Environmental-claim detector</strong> &mdash; is this sentence an environmental claim?
+          Applied to all sentences.</li>
+        <li><strong>Commitment detector</strong> &mdash; is this a forward commitment? Applied to all
+          sentences.</li>
+        <li><strong>Specificity classifier</strong> &mdash; is this claim specific or generic? Applied only
+          to sentences already flagged as claims.</li>
+        <li><strong>Sentiment classifier</strong> &mdash; is the claim framed as a risk, neutral fact, or
+          opportunity? Applied only to claims.</li>
+      </ul>
+      <p>A sentence counts as an "environmental claim" in this report only if the claim detector fires
+        <strong>and</strong> the sentence matches an environmental-keyword filter &mdash; the detector alone
+        also fires on generic social "positive impact" language in director's letters, and the keyword
+        filter removes that false-positive class. This yields <strong>43,816 environmental claims</strong>
+        across the four years.</p>
+      <p>Every classifier is scored against its own official held-out expert-labelled test set <em>before</em>
+        being applied to BRSR text &mdash; the accuracy numbers below are not self-reported by the model
+        card, they are measured fresh in this pipeline:</p>
+    </div>
+    <div class="table-wrap"><table>
+      <thead><tr><th class="lbl">Classifier</th><th class="num">Test&nbsp;n</th><th class="num">Accuracy</th><th class="num">F1</th><th class="lbl">Notes</th></tr></thead>
+      <tbody>
+        <tr><td class="lbl">Environmental claim</td><td class="num">265</td><td class="num">0.876</td><td class="num">0.703</td><td class="lbl">Precision 0.89, recall 0.58 &mdash; claim counts are conservative</td></tr>
+        <tr><td class="lbl">Commitment</td><td class="num">320</td><td class="num">0.803</td><td class="num">0.727</td><td class="lbl">&mdash;</td></tr>
+        <tr><td class="lbl">Specificity</td><td class="num">320</td><td class="num">0.781</td><td class="num">0.667</td><td class="lbl">&mdash;</td></tr>
+        <tr><td class="lbl">Sentiment (3-class)</td><td class="num">320</td><td class="num">0.797</td><td class="num">0.784 (macro)</td><td class="lbl">Per-class F1: risk 0.86, neutral 0.79, opportunity 0.70</td></tr>
+      </tbody>
+    </table></div>
+    <div class="table-cap">Held-out validation of every classifier used, cached to <span class="mono">outputs/extractor_validation.json</span>.</div>
+
+    <div class="callout">
+      <div class="c-label">Implication &mdash; why validate before use</div>
+      <p>A model card's advertised accuracy is measured on the corpus the model was built for (financial
+        earnings calls and sustainability reports in English, largely from US/EU filers); nothing guarantees
+        it transfers cleanly to Indian BRSR prose. Re-measuring on the official test split, in this exact
+        pipeline, is what makes the 87.6% claim-detection accuracy a number this thesis can defend rather
+        than borrow.</p>
+    </div>
+
+    <p class="prose" style="max-width:700px">Every sentence is additionally tagged by fully auditable regex
+      lexicons &mdash; hedging words, aspirational language ("strive", "committed to", "journey towards"),
+      puffery ("best-in-class", "green future"), and whether it carries a real quantity with a unit, a
+      fiscal-year reference, or a stated baseline. These regex-based tags, not the ClimateBERT probabilities
+      alone, are what define <strong>specificity_index</strong> and <strong>vagueness_ratio</strong> &mdash;
+      a sentence is "specific" only if it carries a number with a unit, or a number anchored to a year or
+      baseline; it is "vague" only if it uses hedging/aspirational/puffery language <em>and</em> carries no
+      quantity at all.</p>
+  </section>
+
+  <!-- ============================== 05 DATA INTEGRITY ============================== -->
+  <section class="section" id="s05">
+    <div class="section-head"><span class="section-num">05</span><h2>Data integrity findings</h2></div>
+    <p class="lede">Before any modelling, the tagged numbers themselves were audited &mdash; and one audit
+      turned into a finding in its own right.</p>
+
+    <div class="callout risk">
+      <div class="c-label">Finding &mdash; turnover tagged in the wrong unit</div>
+      <p>Roughly <strong>10% of filings every year</strong> tag their Turnover figure in &#8377; lakh,
+        &#8377; million or &#8377; crore while declaring the XBRL unit as plain rupees &mdash; an error of
+        anywhere from 100&times; to 10,000,000&times;. Because every emission and energy intensity in this
+        analysis is expressed per &#8377; crore of turnover, an unfixed error like this manufactures
+        extreme, spurious "poor performance" for the affected filings.</p>
+      <p>Each filing's turnover was reconciled against <span class="mono">RevenueFromOperations</span> and
+        <span class="mono">TotalRevenueOfTheCompany</span> from the <em>same</em> filing, or against the
+        same firm's other years, by finding the power-of-ten rescaling that brings it within ~2.2&times; of
+        a plausible reference. Values that cannot be reconciled and fall outside a plausible range
+        (&#8377;10 crore &ndash; &#8377;12 lakh crore) are set to missing rather than guessed. The
+        correction is not just a cleaning step &mdash; whether a filing needed it (<span class="mono">
+        turnover_scale_error</span>) is retained as a data-integrity feature in the risk model itself.</p>
+      <p class="small">An early, uncorrected version of this pipeline reached a headline model AUC of 0.78
+        &mdash; driven almost entirely by this artefact. The corrected AUC, reported throughout this
+        document, is 0.695.</p>
+    </div>
+
+    <div class="prose">
+      <p>Two further integrity checks were run on every filing's own tagged numbers, independent of any
+        judgement about disclosure quality:</p>
+      <ul>
+        <li><strong>Arithmetic consistency</strong> &mdash; does the filing's own <em>reported</em> emission
+          intensity match Scope&nbsp;1+2&nbsp;&divide;&nbsp;turnover recomputed from its own tagged numbers
+          (allowing for any power-of-ten unit choice)? A mismatch beyond that tolerance is flagged
+          (<code class="mono">intensity_mismatch</code>).</li>
+        <li><strong>Prior-year restatement</strong> &mdash; how far does a KPI as re-stated in this year's
+          filing (its own stated prior-year figure) differ from what the company <em>originally</em> filed
+          for that year? (<code class="mono">restatement_max</code>)</li>
+        <li><strong>Benford's Law</strong> &mdash; naturally occurring numeric data follows a predictable
+          first-digit distribution (Nigrini, 1996); a systematic departure is a classic red flag for
+          fabricated or heavily rounded figures.</li>
+      </ul>
+    </div>
+
+    <div class="exhibit">
+      <div class="exhibit-frame"><img src="outputs/figures/F07_benford.png" alt="Bar chart comparing observed first-digit frequencies of 24,267 environmental KPI values against Benford's Law expectation, showing close conformity."></div>
+      <div class="exhibit-cap"><span class="exhibit-tag">FIG. 07</span><span class="exhibit-text">Reported environmental KPIs broadly follow Benford's Law overall (MAD 0.0016, &chi;&sup2; p=0.21); FY22-23 alone shows marginal non-conformity (MAD 0.0051, p=0.021) that resolves in later years, plausibly tracking the assurance rollout.</span></div>
+    </div>
+
+    <div class="table-wrap"><table>
+      <thead><tr><th class="lbl">Segment</th><th class="num">n</th><th class="num">MAD</th><th class="num">&chi;&sup2;</th><th class="num">p</th></tr></thead>
+      <tbody>
+        <tr><td class="lbl">All environmental KPI values</td><td class="num">24,267</td><td class="num">0.0016</td><td class="num">10.8</td><td class="num sig">0.211</td></tr>
+        <tr><td class="lbl">FY22-23 only</td><td class="num">5,171</td><td class="num">0.0051</td><td class="num">18.0</td><td class="num neg">0.021</td></tr>
+        <tr><td class="lbl">FY23-24 only</td><td class="num">5,988</td><td class="num">0.0021</td><td class="num">4.2</td><td class="num sig">0.839</td></tr>
+        <tr><td class="lbl">FY24-25 only</td><td class="num">6,440</td><td class="num">0.0014</td><td class="num">1.1</td><td class="num sig">0.997</td></tr>
+        <tr><td class="lbl">FY25-26 only</td><td class="num">6,668</td><td class="num">0.0020</td><td class="num">4.6</td><td class="num sig">0.800</td></tr>
+        <tr><td class="lbl">BRSR Core assured filings</td><td class="num">6,007</td><td class="num">0.0024</td><td class="num">9.0</td><td class="num sig">0.340</td></tr>
+        <tr><td class="lbl">Not assured</td><td class="num">13,071</td><td class="num">0.0025</td><td class="num">15.8</td><td class="num neg">0.046</td></tr>
+      </tbody>
+    </table></div>
+    <div class="table-cap">Benford's-law conformity by segment. p &lt; 0.05 (marked) indicates a statistically
+      detectable, though numerically small, departure &mdash; not proof of manipulation on its own.</div>
+
+    <div class="table-wrap"><table>
+      <thead><tr><th class="lbl">Integrity signal</th><th class="num">FY22-23</th><th class="num">FY23-24</th><th class="num">FY24-25</th><th class="num">FY25-26</th></tr></thead>
+      <tbody>
+        <tr><td class="lbl">Reported vs. recomputed intensity mismatch</td><td class="num neg">23.6%</td><td class="num">6.7%</td><td class="num">6.8%</td><td class="num">7.7%</td></tr>
+        <tr><td class="lbl">Scope 1+2 restated &gt;10% next filing</td><td class="num">&mdash;</td><td class="num neg">25.3%</td><td class="num">14.0%</td><td class="num">10.3%</td></tr>
+        <tr><td class="lbl">Energy restated &gt;10% next filing</td><td class="num">&mdash;</td><td class="num">18.9%</td><td class="num neg">22.4%</td><td class="num">17.3%</td></tr>
+      </tbody>
+    </table></div>
+    <div class="table-cap">Table 4 (integrity rows) &middot; the FY22-23 intensity-mismatch spike is
+      largely the (now-corrected) turnover-unit issue above; restatement rates fall as BRSR Core assurance scales.</div>
+  </section>
+
+  <!-- ============================== 06 DISCLOSURE TRENDS ============================== -->
+  <section class="section" id="s06">
+    <div class="section-head"><span class="section-num">06</span><h2>How disclosure is changing</h2></div>
+    <p class="lede">Filings are getting longer and making more claims &mdash; the open question is whether
+      they are getting more specific at the same rate.</p>
+
+    <div class="exhibit">
+      <div class="exhibit-frame"><img src="outputs/figures/F01_disclosure_trends.png" alt="Four line charts on the balanced panel of 942 firms showing environmental words per filing, environmental claims per filing, specificity index, and vagueness ratio, from FY22-23 to FY25-26."></div>
+      <div class="exhibit-cap"><span class="exhibit-tag">FIG. 01</span><span class="exhibit-text">Balanced panel of 942 firms with a filing in every year. Line = median, band = interquartile range.</span></div>
+    </div>
+
+    <div class="prose">
+      <p>On the <strong>942-firm balanced panel</strong>, paired Wilcoxon signed-rank tests (FY22-23 vs
+        FY25-26, same firms) show environmental narrative growing sharply: median environmental word count
+        rose from <strong>512 to 813</strong> (+58.8%, 77.3% of firms increased, p&nbsp;=&nbsp;1.6&times;10<sup>&minus;77</sup>),
+        and median claims per filing rose from <strong>6 to 10</strong> (69.5% of firms increased,
+        p&nbsp;=&nbsp;1.5&times;10<sup>&minus;68</sup>). The specificity index also rose, from a median of
+        <strong>0.00 to 0.09</strong> (p&nbsp;=&nbsp;1.5&times;10<sup>&minus;5</sup>) &mdash; a real
+        improvement, but starting from a floor of essentially zero.</p>
+      <p>The critical comparison is the <strong>vagueness ratio</strong>: median 0.413 in FY22-23 versus
+        0.432 in FY25-26, a difference that is <strong>not statistically significant</strong>
+        (p&nbsp;=&nbsp;0.148, only 47.1% of firms improved). Pooling every one of the 43,816 environmental
+        claims tells the same story at greater resolution: the <strong>specific share moved from 12.8% to
+        13.6%</strong> across four years while claim volume rose 75% (7,830 &rarr; 13,674 claims), and the
+        <strong>vague share stayed essentially flat at 41&ndash;43%</strong> throughout.</p>
+    </div>
+
+    <div class="table-wrap"><table>
+      <thead><tr><th class="lbl">Claim-level metric (pooled, n = 43,816)</th><th class="num">FY22-23</th><th class="num">FY23-24</th><th class="num">FY24-25</th><th class="num">FY25-26</th></tr></thead>
+      <tbody>
+        <tr><td class="lbl">Environmental claims (n)</td><td class="num">7,830</td><td class="num">9,940</td><td class="num">12,372</td><td class="num">13,674</td></tr>
+        <tr><td class="lbl">Specific share</td><td class="num">12.8%</td><td class="num">13.2%</td><td class="num">13.7%</td><td class="num">13.6%</td></tr>
+        <tr><td class="lbl">Vague share</td><td class="num">42.2%</td><td class="num">42.7%</td><td class="num">41.7%</td><td class="num">43.4%</td></tr>
+      </tbody>
+    </table></div>
+    <div class="table-cap">Claim-level shares, all filings pooled. Baseline share across all claims: 0.9%.
+      Of 67,226 commitment sentences, <strong>84.6%</strong> carry neither a number nor a target year.</div>
+
+    <blockquote class="pq">More talk, not more specific talk: claim volume grew 75% in four years while
+      the share of claims carrying a verifiable number moved less than one point.
+      <cite>Reading of Figure 01 and the claim-level pooled statistics above</cite></blockquote>
+  </section>
+
+  <!-- ============================== 07 PERFORMANCE & ASSURANCE ============================== -->
+  <section class="section" id="s07">
+    <div class="section-head"><span class="section-num">07</span><h2>Performance &amp; assurance</h2></div>
+    <p class="lede">The "walk" side of the ledger, and SEBI's assurance mandate visibly taking hold.</p>
+
+    <div class="exhibit">
+      <div class="exhibit-frame"><img src="outputs/figures/F02_assurance_and_intensity.png" alt="Left panel: bar chart of BRSR Core assurance uptake rising from 0 to 44 percent. Right panel: line chart of median Scope 1+2 intensity indexed to 100 in FY22-23, showing high-impact sectors flat and other sectors falling to 65."></div>
+      <div class="exhibit-cap"><span class="exhibit-tag">FIG. 02</span><span class="exhibit-text">Assurance: all filers. Intensity: balanced panel of 942 firms, indexed to FY22-23 = 100.</span></div>
+    </div>
+
+    <div class="prose">
+      <p>Median Scope&nbsp;1+2 intensity on the balanced panel fell from <strong>12.33 to 9.43 tCO&#8322;e
+        per &#8377; crore</strong> (&minus;23.5%) across the four years, and the median annual change is a
+        statistically robust <strong>&minus;4.85%</strong> (Wilcoxon p&nbsp;=&nbsp;4.1&times;10<sup>&minus;17</sup>,
+        n&nbsp;=&nbsp;2,337 firm-years). Water intensity fell even further, &minus;30.8%. But
+        <strong>energy intensity rose 13.7%</strong> (65.9 &rarr; 74.9 GJ per &#8377; crore) over the same
+        period &mdash; meaning the emissions improvement is coming from a <em>cleaner energy mix</em>
+        (renewable share rose from 0.6% to 7.1%), not from using less energy per unit of output.</p>
+    </div>
+
+    <div class="table-wrap"><table>
+      <thead><tr><th class="lbl">Metric (balanced panel medians)</th><th class="num">FY22-23</th><th class="num">FY23-24</th><th class="num">FY24-25</th><th class="num">FY25-26</th><th class="lbl">Change</th></tr></thead>
+      <tbody>
+        <tr><td class="lbl">Scope 1+2 intensity (tCO&#8322;e/&#8377;cr)</td><td class="num">12.33</td><td class="num">11.88</td><td class="num">11.17</td><td class="num">9.43</td><td class="num sig">&minus;23.5%</td></tr>
+        <tr><td class="lbl">Energy intensity (GJ/&#8377;cr)</td><td class="num">65.89</td><td class="num">66.04</td><td class="num">71.08</td><td class="num">74.94</td><td class="num neg">+13.7%</td></tr>
+        <tr><td class="lbl">Water intensity (kL/&#8377;cr)</td><td class="num">96.32</td><td class="num">83.42</td><td class="num">76.06</td><td class="num">66.61</td><td class="num sig">&minus;30.8%</td></tr>
+        <tr><td class="lbl">Renewable share of energy</td><td class="num">0.6%</td><td class="num">4.2%</td><td class="num">6.0%</td><td class="num">7.1%</td><td class="num sig">+6.5pp</td></tr>
+        <tr><td class="lbl">Waste recovery rate</td><td class="num">37.7%</td><td class="num">47.3%</td><td class="num">63.2%</td><td class="num">68.7%</td><td class="num sig">+31.0pp</td></tr>
+        <tr><td class="lbl">Firms with falling YoY intensity</td><td class="num">&mdash;</td><td class="num">53.8%</td><td class="num">59.6%</td><td class="num">65.8%</td><td class="lbl"></td></tr>
+        <tr><td class="lbl">Core KPI completeness</td><td class="num">83.4%</td><td class="num">89.4%</td><td class="num">92.0%</td><td class="num">93.4%</td><td class="lbl"></td></tr>
+        <tr><td class="lbl">Scope 3 disclosed</td><td class="num">17.6%</td><td class="num">26.7%</td><td class="num">34.7%</td><td class="num">41.7%</td><td class="lbl"></td></tr>
+        <tr class="hl"><td class="lbl">BRSR Core assessed or assured</td><td class="num">0.0%</td><td class="num">18.6%</td><td class="num">27.4%</td><td class="num">44.5%</td><td class="lbl">SEBI glide path</td></tr>
+        <tr><td class="lbl">GHG data independently assessed</td><td class="num">21.3%</td><td class="num">33.3%</td><td class="num">39.5%</td><td class="num">53.2%</td><td class="lbl"></td></tr>
+      </tbody>
+    </table></div>
+    <div class="table-cap">Table 4 &middot; performance is a balanced-panel median (942 firms); assurance rows are all filers in that year.</div>
+
+    <h3>Does assurance change how firms write?</h3>
+    <div class="prose">
+      <p>For the 290&ndash;323 firms that <em>switch</em> assurance status across the panel &mdash; the only
+        firms a within-firm (two-way fixed-effects) comparison can identify a causal-adjacent effect from
+        &mdash; starting BRSR Core assurance shows <strong>no significant change</strong> in specificity
+        (&beta;&nbsp;=&nbsp;&minus;0.006, p&nbsp;=&nbsp;0.514), vagueness (&beta;&nbsp;=&nbsp;+0.019,
+        p&nbsp;=&nbsp;0.180), restatement size (p&nbsp;=&nbsp;0.406), or intensity-mismatch rate
+        (p&nbsp;=&nbsp;0.722). There are marginal gains in KPI completeness (+2.0pp, p&nbsp;=&nbsp;0.077) and
+        Scope&nbsp;3 disclosure (+4.7pp, p&nbsp;=&nbsp;0.074).</p>
+    </div>
+    <div class="callout">
+      <div class="c-label">Implication</div>
+      <p>Assurance, as currently scoped and phased in, appears to <strong>verify the numbers a company
+        already reports</strong> without changing <strong>how</strong> that company writes about them. If
+        SEBI's policy goal extends beyond numeric accuracy to narrative honesty, this suggests assurance
+        scope may need to explicitly cover claim language, not only KPI figures &mdash; exactly the gap an
+        automated triage layer like the GRS is positioned to help close.</p>
+    </div>
+  </section>
+
+  <!-- ============================== 08 SECTOR HETEROGENEITY ============================== -->
+  <section class="section" id="s08">
+    <div class="section-head"><span class="section-num">08</span><h2>Sector heterogeneity</h2></div>
+    <p class="lede">Disclosure style varies significantly by sector &mdash; small in absolute terms, but real.</p>
+
+    <div class="exhibit">
+      <div class="exhibit-frame"><img src="outputs/figures/F03_sector_specificity_vagueness.png" alt="Two dot-and-line charts ranking 18 sectors by median specificity index and median vagueness ratio."></div>
+      <div class="exhibit-cap"><span class="exhibit-tag">FIG. 03</span><span class="exhibit-text">Claim-level shares, all filings FY22-23&ndash;FY25-26, sorted by specificity.</span></div>
+    </div>
+
+    <div class="prose">
+      <p>A Kruskal&ndash;Wallis test across 19 sectors is statistically decisive for vagueness
+        (H&nbsp;=&nbsp;58.1, p&nbsp;=&nbsp;4.1&times;10<sup>&minus;6</sup>), specificity
+        (H&nbsp;=&nbsp;54.6, p&nbsp;=&nbsp;1.5&times;10<sup>&minus;5</sup>) and boilerplate share
+        (H&nbsp;=&nbsp;47.3, p&nbsp;=&nbsp;1.9&times;10<sup>&minus;4</sup>) &mdash; but the effect sizes are
+        small (&epsilon;&sup2;&nbsp;&asymp;&nbsp;0.01&ndash;0.013 for all three), meaning sector explains
+        real but modest variation. High-impact sectors (oil &amp; gas, cement, metals, power, chemicals,
+        textiles) are, if anything, <em>slightly less</em> vague than other sectors (Cliff's
+        &delta;&nbsp;=&nbsp;&minus;0.046, p&nbsp;=&nbsp;0.011) &mdash; plausibly because these are the
+        sectors under the most direct regulatory and investor scrutiny on emissions specifically.</p>
+      <p>Automobiles &amp; Components and Textiles &amp; Apparel have the highest specificity
+        (12.5% and 11.8% of claims); IT/Telecom/Media, Trade &amp; Retail and Financial Services sit at
+        essentially zero median specificity &mdash; a sector where environmental claims are largely
+        qualitative because the underlying environmental footprint (office energy, not production
+        emissions) is genuinely smaller.</p>
+    </div>
+  </section>
+
+  <!-- ============================== 09 TALK VS WALK ============================== -->
+  <section class="section" id="s09">
+    <div class="section-head"><span class="section-num">09</span><h2>Does talk track walk?</h2></div>
+    <p class="lede">The central empirical result of this thesis, and the reason a screening tool is needed
+      at all: green talk is close to uninformative about green performance.</p>
+
+    <div class="exhibit">
+      <div class="exhibit-frame"><img src="outputs/figures/F08_talk_vs_walk.png" alt="Scatter plot of TALK z-score against WALK z-score for 3,771 filings, colored by decoupled status, showing a near-flat cloud along the diagonal."></div>
+      <div class="exhibit-cap"><span class="exhibit-tag">FIG. 08</span><span class="exhibit-text">Spearman &rho; = 0.036 (n = 3,771); diagonal marks where talk exactly matches walk.</span></div>
+    </div>
+
+    <div class="prose">
+      <p>Across the full analysis sample, the sector-year-standardised correlation between TALK and WALK is
+        <strong>&rho;&nbsp;=&nbsp;0.036</strong> (p&nbsp;=&nbsp;0.025, technically distinguishable from zero
+        at this sample size, but negligible in magnitude). <strong>20.0%</strong> of filings fall in the
+        top-quintile decoupled band by construction; the sector-level correlation ranges from
+        <strong>&minus;0.235</strong> (Textiles &amp; Apparel &mdash; the more a textile filer talks, the
+        <em>worse</em>, on average, its relative performance) to <strong>+0.272</strong> (Transport &amp;
+        Logistics, where talk and walk move together most closely).</p>
+      <p>Oil, Gas &amp; Mining (&rho;&nbsp;=&nbsp;&minus;0.169), Trade &amp; Retail (&minus;0.087) and Metals
+        &amp; Mining (&minus;0.075) also skew negative; IT/Telecom/Media (+0.246) and Automobiles
+        (+0.212) skew most positive.</p>
+    </div>
+    <blockquote class="pq">In India's mandatory disclosure regime, how green a company sounds tells you
+      almost nothing about how green its numbers are &mdash; the empirical premise a screening tool needs
+      to justify existing.
+      <cite>Reading of Figure 08</cite></blockquote>
+  </section>
+
+  <!-- ============================== 10 WHAT PREDICTS THE GAP ============================== -->
+  <section class="section" id="s10">
+    <div class="section-head"><span class="section-num">10</span><h2>What statistically distinguishes decoupled filings</h2></div>
+    <p class="lede">Univariate and multivariate evidence on which disclosure characteristics travel with a
+      large talk&ndash;walk gap &mdash; and where the theory turned out to be only partly right.</p>
+
+    <div class="exhibit">
+      <div class="exhibit-frame"><img src="outputs/figures/F04_univariate_effect_sizes.png" alt="Horizontal bar chart of Cliff's delta effect sizes for 22 features comparing decoupled versus other filings, with significance stars."></div>
+      <div class="exhibit-cap"><span class="exhibit-tag">FIG. 04</span><span class="exhibit-text">Mann&ndash;Whitney tests, Benjamini&ndash;Hochberg FDR; n = 3,771 filings, 756 decoupled.</span></div>
+    </div>
+
+    <div class="prose">
+      <p>The strongest univariate separators of decoupled filings, in order of effect size, are:
+        <strong>puffery density</strong> (&delta;&nbsp;=&nbsp;+0.101), <strong>aspiration density</strong>
+        (+0.093), <strong>vagueness ratio</strong> (+0.088), <strong>ClimateBERT specificity</strong>
+        (+0.076, model-based) and <strong>KPI completeness</strong> (+0.073) on the high side; and
+        <strong>verbatim carry-over</strong> from last year (&minus;0.112), <strong>intensity mismatch</strong>
+        (&minus;0.096), and <strong>unquantified commitments</strong> (&minus;0.070) on the low side. Every
+        effect size here is small (|&delta;|&nbsp;&le;&nbsp;0.11) &mdash; consistent with the GRS being a
+        weak-but-real triage signal, not a bright-line detector.</p>
+    </div>
+
+    <div class="exhibit">
+      <div class="exhibit-frame"><img src="outputs/figures/F06_ols_coefficients.png" alt="Coefficient plot with 95 percent confidence intervals for standardised regression coefficients on the talk-walk gap, holding sector and year fixed."></div>
+      <div class="exhibit-cap"><span class="exhibit-tag">FIG. 06</span><span class="exhibit-text">Pooled OLS, n = 3,771, adj. R&sup2; = 0.069; firm-clustered standard errors. Red/teal = significant at 5%.</span></div>
+    </div>
+
+    <div class="table-wrap"><table>
+      <thead><tr><th class="lbl">Feature</th><th class="num">Pooled OLS &beta;</th><th class="num">p</th><th class="num">Firm+year FE &beta;</th><th class="num">p</th></tr></thead>
+      <tbody>
+        <tr><td class="lbl">KPI completeness</td><td class="num neg">+0.252</td><td class="num sig">&lt;0.001</td><td class="num neg">+0.095</td><td class="num sig">0.031</td></tr>
+        <tr><td class="lbl">ClimateBERT specificity</td><td class="num neg">+0.119</td><td class="num sig">0.002</td><td class="num neg">+0.103</td><td class="num sig">0.014</td></tr>
+        <tr><td class="lbl">Puffery density</td><td class="num neg">+0.118</td><td class="num sig">&lt;0.001</td><td class="num neg">+0.069</td><td class="num sig">0.050</td></tr>
+        <tr><td class="lbl">GHG independently assessed</td><td class="num neg">+0.086</td><td class="num sig">0.031</td><td class="num nsig">&minus;0.057</td><td class="num nsig">0.148</td></tr>
+        <tr><td class="lbl">Aspiration density</td><td class="num nsig">+0.057</td><td class="num nsig">0.152</td><td class="num neg">+0.092</td><td class="num sig">0.026</td></tr>
+        <tr><td class="lbl">Intensity mismatch</td><td class="num nsig">+0.051</td><td class="num nsig">0.098</td><td class="num nsig">+0.007</td><td class="num nsig">0.794</td></tr>
+        <tr><td class="lbl">Lexical specificity index</td><td class="num sig">&minus;0.112</td><td class="num sig">0.012</td><td class="num nsig">+0.022</td><td class="num nsig">0.643</td></tr>
+        <tr><td class="lbl">Unquantified commitments</td><td class="num sig">&minus;0.157</td><td class="num sig">&lt;0.001</td><td class="num nsig">&minus;0.021</td><td class="num nsig">0.647</td></tr>
+        <tr><td class="lbl">Cross-firm boilerplate</td><td class="num sig">&minus;0.096</td><td class="num sig">0.003</td><td class="num nsig">&minus;0.036</td><td class="num nsig">0.178</td></tr>
+        <tr><td class="lbl">log turnover</td><td class="num sig">&minus;0.105</td><td class="num sig">0.009</td><td class="num sig">&minus;1.109</td><td class="num sig">&lt;0.001</td></tr>
+      </tbody>
+    </table></div>
+    <div class="table-cap">Standardised coefficients on GAP (selected rows; full table T9/T10). Two-way FE:
+      n = 3,771, 1,211 entities, within R&sup2; = 0.103. VIF max = 2.88 (vagueness_ratio) &mdash; no
+      multicollinearity concern. A logistic regression of the binary DECOUPLED label (T11) tells a
+      consistent story: significant average marginal effects for ClimateBERT specificity (+2.8pp per SD,
+      p&lt;0.001), intensity mismatch (+1.25pp, p=0.041), KPI completeness (+4.0pp, p&lt;0.001) and size
+      (&minus;2.7pp, p=0.007); pseudo-R&sup2; = 0.026.</div>
+
+    <div class="callout">
+      <div class="c-label">Reading the signs honestly</div>
+      <p><strong>Supports the vagueness hypothesis:</strong> puffery and aspirational language travel with a
+        larger gap, including within the same firm over time &mdash; the fixed-effects estimate rules out
+        the possibility this is just a stable difference between talkative and quiet companies.</p>
+      <p><strong>Mixed on the specificity hypothesis:</strong> the hand-built lexical specificity index
+        <em>lowers</em> the gap cross-sectionally, exactly as expected &mdash; but ClimateBERT's learned
+        specificity classifier <em>raises</em> it. The model-based measure appears to also reward
+        specific-<em>sounding</em> plans and roadmaps, not only verifiable numbers, which is itself a useful
+        finding about the limits of a purely model-based specificity signal.</p>
+      <p><strong>A measurability bias, named rather than hidden:</strong> higher KPI completeness is
+        associated with a <em>larger</em> gap in every specification. This is mechanical, not causal &mdash;
+        a firm that reports more KPIs is measured against more of them, so its WALK score has more chances
+        to disappoint relative to its TALK score. This is a structural limitation of any disclosure-based
+        performance measure and is carried into &sect;16's limitations rather than smoothed over.</p>
+    </div>
+  </section>
+
+  <!-- ============================== 11 CLAIM VERIFICATION ============================== -->
+  <section class="section" id="s11">
+    <div class="section-head"><span class="section-num">11</span><h2>Verifying claims against the company's own data</h2></div>
+    <p class="lede">The most concrete, least statistical result in this report: specific numeric claims,
+      checked against the filer's own tagged numbers.</p>
+    <div class="prose">
+      <p>Every environmental claim stating a percentage reduction in emissions, energy or water was checked
+        against the same filing's XBRL data (current vs. prior year), on <strong>two independent bases</strong>
+        &mdash; the absolute year-on-year change and the year-on-year change in intensity per &#8377;
+        turnover &mdash; requiring <strong>both</strong> to show the metric rising by more than 2% before a
+        claim is marked contradicted (a deliberately conservative bar; an earlier, looser version that used
+        only the absolute basis flagged 33% of claims, see &sect;17). Claims anchored to a multi-year
+        baseline, a future target, or a cumulative period are excluded, since a single year's XBRL data
+        cannot confirm or refute those.</p>
+    </div>
+    <div class="table-wrap"><table>
+      <thead><tr><th class="lbl">Topic</th><th class="num">Consistent</th><th class="num">Contradicted</th><th class="num">Not checkable</th></tr></thead>
+      <tbody>
+        <tr><td class="lbl">Emissions</td><td class="num">136</td><td class="num neg">30</td><td class="num">157</td></tr>
+        <tr><td class="lbl">Energy</td><td class="num">34</td><td class="num neg">18</td><td class="num">31</td></tr>
+        <tr><td class="lbl">Water</td><td class="num">0</td><td class="num">0</td><td class="num">69 (no intensity basis)</td></tr>
+        <tr class="hl"><td class="lbl">Total (of 475 numeric reduction claims)</td><td class="num">170</td><td class="num neg">48 (22.0%)</td><td class="num">257</td></tr>
+      </tbody>
+    </table></div>
+    <div class="table-cap">Table 13 &middot; 42 distinct companies have at least one contradicted claim.</div>
+
+    <h4>Illustrative examples (Table 14)</h4>
+    <div class="table-wrap"><table>
+      <thead><tr><th class="lbl">Filing</th><th class="lbl">Claim (excerpt)</th><th class="num">Claimed</th><th class="num">Actual, absolute</th><th class="num">Actual, intensity</th></tr></thead>
+      <tbody>
+        <tr><td class="lbl">Tata Consumer, FY24-25</td><td class="lbl">"&hellip;resulting in 97% of renewable energy usage" (Eaglescliffe factory)</td><td class="num">97% &darr;</td><td class="num neg">+32% emissions</td><td class="num neg">+209% intensity</td></tr>
+        <tr><td class="lbl">LTIMindtree, FY22-23</td><td class="lbl">"&hellip;83% reduction in particulate matter&hellip; by DG"</td><td class="num">83% &darr;</td><td class="num neg">+29% emissions</td><td class="num neg">+4% intensity</td></tr>
+        <tr><td class="lbl">Praj Industries, FY23-24</td><td class="lbl">"CBG&hellip; will reduce overall carbon emissions by 80% over fossil-based NG"</td><td class="num">80% &darr;</td><td class="num neg">+12% emissions</td><td class="num neg">+13% intensity</td></tr>
+        <tr><td class="lbl">HealthCare Global, FY24-25</td><td class="lbl">"&hellip;expected to reduce our energy costs by approximately 70%"</td><td class="num">70% &darr;</td><td class="num neg">+18% energy</td><td class="num neg">+3% intensity</td></tr>
+      </tbody>
+    </table></div>
+    <div class="table-cap">"Actual" columns are the same filing's own tagged year-on-year change in the
+      relevant metric, in the same reporting period the claim refers to. This is a factual comparison of
+      stated claim vs. tagged data &mdash; not a determination that any statement was made in bad faith;
+      claims can be true for a sub-process, site, or product line not separable in the aggregate XBRL figures.</div>
+  </section>
+
+  <!-- ============================== 12 THE GRS MODEL ============================== -->
+  <section class="section" id="s12">
+    <div class="section-head"><span class="section-num">12</span><h2>The Greenwashing Risk Score model</h2></div>
+    <p class="lede">A gradient-boosted classifier, validated the way a panel-data model has to be, compared
+      honestly against simpler alternatives, and turned into a 0&ndash;100 score.</p>
+
+    <div class="prose">
+      <p><strong>Target:</strong> <code class="mono">DECOUPLED</code> (top-20% talk&ndash;walk gap within
+        fiscal year). <strong>Features:</strong> the 22-feature set defined in &sect;03, which excludes
+        every input to TALK or WALK. <strong>Cross-validation:</strong> 5-fold, grouped by company symbol
+        (<code class="mono">StratifiedGroupKFold</code>) &mdash; no firm's filings ever appear in both the
+        training and test fold of the same run, which is the correct scheme for panel data and is used for
+        every metric below.</p>
+    </div>
+
+    <div class="table-wrap"><table>
+      <thead><tr><th class="lbl">Model</th><th class="num">ROC-AUC</th><th class="lbl">95% CI</th><th class="num">PR-AUC</th><th class="num">Brier</th></tr></thead>
+      <tbody>
+        <tr class="hl"><td class="lbl">XGBoost &mdash; GRS (production)</td><td class="num sig">0.695</td><td class="lbl">[0.672, 0.719]</td><td class="num">0.361</td><td class="num">0.148</td></tr>
+        <tr><td class="lbl">Explainable Boosting Machine (glass-box)</td><td class="num">0.683</td><td class="lbl">[0.661, 0.705]</td><td class="num">0.337</td><td class="num">0.150</td></tr>
+        <tr><td class="lbl">XGBoost, theory-imposed monotone directions</td><td class="num">0.622</td><td class="lbl">[0.598, 0.644]</td><td class="num">0.276</td><td class="num">0.158</td></tr>
+        <tr><td class="lbl">Logistic regression</td><td class="num">0.610</td><td class="lbl">[0.585, 0.634]</td><td class="num">0.257</td><td class="num">0.158</td></tr>
+        <tr><td class="lbl">Baseline: size + verbosity only</td><td class="num">0.597</td><td class="lbl">[0.567, 0.624]</td><td class="num">0.261</td><td class="num">0.158</td></tr>
+      </tbody>
+    </table></div>
+    <div class="table-cap">Table 15 &middot; firm-cluster bootstrap 95% CIs, 500 resamples. Base rate 20.0%. GRS &minus; logit &Delta;AUC 95% CI: [+0.053, +0.118].</div>
+
+    <div class="callout">
+      <div class="c-label">A model-choice decision made from evidence, not assumed in advance</div>
+      <p>Imposing the theoretically expected effect direction on every feature (e.g. "specificity can only
+        ever lower risk") costs <strong>0.073 AUC</strong> versus the unconstrained model, because several
+        pre-registered directions are empirically wrong &mdash; most notably, ClimateBERT-judged specificity
+        travels <em>with</em> higher risk, not against it (&sect;10). <strong>The GRS therefore uses the
+        unconstrained model</strong>; the theory-monotone version is retained and reported only as a
+        sensitivity check, and this decision is recorded as a named constant
+        (<code class="mono">GRS_MONO&nbsp;=&nbsp;False</code>) directly in the modelling code, not just in
+        this narrative.</p>
+    </div>
+
+    <h3>Statistical validity</h3>
+    <div class="prose">
+      <ul>
+        <li><strong>Label-permutation test:</strong> the target is shuffled 100 times and the identical CV
+          procedure re-run each time. Null AUC distribution: mean 0.496, 95th percentile 0.520; observed AUC
+          0.695 exceeds every one but one permutation &mdash; <strong>p&nbsp;=&nbsp;0.0099</strong>.</li>
+        <li><strong>Temporal hold-out:</strong> trained only on FY22-23&ndash;FY24-25 (n&nbsp;=&nbsp;2,717),
+          tested on the entirely unseen FY25-26 filings (n&nbsp;=&nbsp;1,054): <strong>AUC 0.693</strong>
+          &mdash; the model generalises forward in time, not just across a random split.</li>
+        <li><strong>Pillar ablation:</strong> removing the 8 <em>linguistic-quality</em> features costs the
+          most, <strong>&minus;0.067 AUC</strong> (0.628 without them); they alone reach 0.663. Consistency,
+          data-integrity, assurance and control features each cost &le;0.016 AUC when removed individually
+          &mdash; the signal is concentrated in language, but every pillar contributes.</li>
+      </ul>
+    </div>
+
+    <h3>Calibration, triage value, and one honest null result</h3>
+    <div class="exhibit">
+      <div class="exhibit-frame"><img src="outputs/figures/F13_calibration_external.png" alt="Left: calibration curve showing predicted probability closely tracking observed decoupling rate. Right: bar chart of next-year decoupling rate rising monotonically from 10 percent to 30 percent across GRS quintiles."></div>
+      <div class="exhibit-cap"><span class="exhibit-tag">FIG. 13</span><span class="exhibit-text">Left: reliability curve, Brier score 0.148. Right: n = 2,513 firm-years with a following filing.</span></div>
+    </div>
+
+    <div class="table-wrap"><table>
+      <thead><tr><th class="lbl">GRS band</th><th class="lbl">Percentile</th><th class="num">n</th><th class="num">Decoupled rate</th></tr></thead>
+      <tbody>
+        <tr><td class="lbl">Low</td><td class="lbl">0&ndash;50</td><td class="num">1,882</td><td class="num">11.3%</td></tr>
+        <tr><td class="lbl">Moderate</td><td class="lbl">50&ndash;80</td><td class="num">1,130</td><td class="num">23.1%</td></tr>
+        <tr><td class="lbl">High</td><td class="lbl">80&ndash;95</td><td class="num">567</td><td class="num">33.7%</td></tr>
+        <tr class="hl"><td class="lbl">Critical</td><td class="lbl">95&ndash;100</td><td class="num">192</td><td class="num neg">47.9%</td></tr>
+      </tbody>
+    </table></div>
+    <div class="table-cap">Top-decile lift 2.17&times; over base rate; reviewing the top 20% of filings by
+      GRS captures 37.4% of all decoupled filings &mdash; a meaningful reduction in review burden for a
+      volume-constrained assurance team.</div>
+
+    <div class="callout good">
+      <div class="c-label">What the score does predict &mdash; persistence</div>
+      <p>Does a high GRS today predict the gap is still there next year, <em>beyond</em> simply being
+        decoupled today? Yes: an odds ratio of <strong>1.08 per 10 GRS points</strong>
+        (p&nbsp;=&nbsp;3.5&times;10<sup>&minus;5</sup>, n&nbsp;=&nbsp;2,513), with next-year decoupling rate
+        rising monotonically from <strong>9.7% in the lowest GRS quintile to 30.0% in the highest</strong>.</p>
+    </div>
+    <div class="callout risk">
+      <div class="c-label">What the score does not predict &mdash; stated plainly</div>
+      <p>Among firms claiming GHG reductions, does a high GRS predict that sector-adjusted emission
+        intensity will actually <em>rise</em> the following year (the "broken promise" test)? <strong>No</strong>
+        &mdash; AUC 0.497 [0.475, 0.523], indistinguishable from chance, and the effect stays null after
+        controlling for the firm's current intensity level and trend (OR per 10 points 1.007, p&nbsp;=&nbsp;0.735).
+        Next-year intensity change is dominated by ordinary mean reversion (the firm's own current trend
+        alone predicts it with OR 0.879, p&nbsp;&lt;&nbsp;0.001). <strong>The GRS is a disclosure-quality
+        triage signal, not an emissions forecast</strong>, and this report says so rather than omitting the
+        test that shows it.</p>
+    </div>
+
+    <h3>Reading one filing</h3>
+    <div class="exhibit">
+      <div class="exhibit-frame"><img src="outputs/figures/F14_local_explanations.png" alt="Three SHAP waterfall charts for individual filings: highest-scoring, median, and lowest-scoring, showing which features drove each score up or down."></div>
+      <div class="exhibit-cap"><span class="exhibit-tag">FIG. 14</span><span class="exhibit-text">Top 8 SHAP contributions per filing; red raises risk, teal lowers it.</span></div>
+    </div>
+    <div class="prose">
+      <p>PTC Industries Limited (FY22-23, GRS 100) is driven up primarily by size, hedging density and
+        baseline share; Nahar Spinning Mills (FY24-25, GRS 47.2, "Low" band) shows a mix of small positive
+        (aspiration density, ClimateBERT specificity) and negative (intensity mismatch, lexical specificity)
+        contributions netting to a moderate score; PC Jeweller (FY25-26, GRS 0.1) has almost no positive
+        driver at all &mdash; low aspiration, low puffery, no intensity mismatch. These per-filing
+        explanations are exactly what feeds the agentic memo pipeline in &sect;15.</p>
+    </div>
+  </section>
+
+  <!-- ============================== 13 EXPLAINABILITY AUDIT ============================== -->
+  <section class="section" id="s13">
+    <div class="section-head"><span class="section-num">13</span><h2>Is the explanation trustworthy?</h2></div>
+    <p class="lede">A SHAP value is only useful if it is faithful to what the model actually does, stable
+      across data samples, and agrees with an independently transparent model. All three were tested, not
+      assumed.</p>
+
+    <div class="exhibit-grid">
+      <div class="exhibit">
+        <div class="exhibit-frame"><img src="outputs/figures/F09_shap_global.png" alt="Horizontal bar chart of mean absolute SHAP value for 21 features, colored by feature pillar, ranked from intensity mismatch at the top to KPI completeness at the bottom."></div>
+        <div class="exhibit-cap"><span class="exhibit-tag">FIG. 09</span><span class="exhibit-text">Global importance by mean |SHAP|, coloured by pillar.</span></div>
+      </div>
+      <div class="exhibit">
+        <div class="exhibit-frame"><img src="outputs/figures/F10_shap_beeswarm.png" alt="Beeswarm plot showing the direction and spread of SHAP values for the top 15 features, coloured by the feature's own percentile."></div>
+        <div class="exhibit-cap"><span class="exhibit-tag">FIG. 10</span><span class="exhibit-text">Direction and spread of each feature's effect on log-odds.</span></div>
+      </div>
+    </div>
+
+    <div class="prose">
+      <p>The single strongest driver of the score is <strong>intensity mismatch</strong> (mean |SHAP|
+        0.314) &mdash; a filing whose own reported intensity doesn't reconcile with its own tagged emissions
+        and turnover is the clearest integrity signal available. Close behind: <strong>ClimateBERT
+        specificity</strong> (0.245), <strong>hedge density</strong> (0.214), <strong>puffery density</strong>
+        (0.177), firm <strong>size</strong> (0.171), and the <strong>lexical specificity index</strong>
+        (0.166). <strong>44.1% of total SHAP attribution comes from feature interactions</strong>, not
+        additive main effects &mdash; the strongest being intensity mismatch &times; size, intensity
+        mismatch &times; high-impact sector, and hedging &times; intensity mismatch, meaning the same
+        integrity flag reads as more or less risky depending on a filing's size and sector.</p>
+    </div>
+
+    <div class="exhibit">
+      <div class="exhibit-frame"><img src="outputs/figures/F11_shap_dependence.png" alt="Six scatter plots of SHAP value against feature value for the six most important features, with LOWESS trend lines."></div>
+      <div class="exhibit-cap"><span class="exhibit-tag">FIG. 11</span><span class="exhibit-text">SHAP dependence plots for the top six features; the ochre line is the LOWESS trend.</span></div>
+    </div>
+
+    <h3>Four independent trust checks</h3>
+    <div class="table-wrap"><table>
+      <thead><tr><th class="lbl">Test</th><th class="lbl">Result</th><th class="lbl">What it rules out</th></tr></thead>
+      <tbody>
+        <tr><td class="lbl">Cross-method agreement (Kendall &tau; of importance ranks)</td><td class="lbl">SHAP&ndash;EBM <strong>0.81</strong> &middot; SHAP&ndash;permutation 0.69 &middot; EBM&ndash;permutation 0.71 &middot; any vs. logit &beta; &le;0.24</td><td class="lbl">SHAP is not an artefact of tree-based attribution &mdash; a fully transparent glass-box model (EBM) ranks features almost identically</td></tr>
+        <tr><td class="lbl">Fold stability (Spearman of mean |SHAP| across CV folds)</td><td class="lbl">mean <strong>0.939</strong>, min 0.922</td><td class="lbl">The explanation isn't a fluke of which companies landed in the training sample</td></tr>
+        <tr><td class="lbl">Faithfulness (deletion test)</td><td class="lbl">Neutralising the top-5 SHAP features &rarr; AUC <strong>0.601</strong>; 5 random features &rarr; AUC 0.679</td><td class="lbl">SHAP's ranking is not decorative &mdash; removing what it calls important actually breaks the model fastest</td></tr>
+        <tr><td class="lbl">Actionable counterfactuals (top-5% risk filings, n=189)</td><td class="lbl"><strong>84.7%</strong> drop below the triage threshold after a median of <strong>2</strong> realistic disclosure changes</td><td class="lbl">The explanation is not just descriptive &mdash; it points to concrete, achievable fixes (most often: reduce puffery, then hedging, then raise specificity)</td></tr>
+      </tbody>
+    </table></div>
+
+    <div class="exhibit">
+      <div class="exhibit-frame"><img src="outputs/figures/F12_faithfulness_deletion.png" alt="Line chart comparing out-of-fold AUC as features are removed in SHAP-importance order versus random order, showing the SHAP-order curve collapsing much faster."></div>
+      <div class="exhibit-cap"><span class="exhibit-tag">FIG. 12</span><span class="exhibit-text">The faithfulness test above, shown as a full deletion curve from 0 to 10 features removed.</span></div>
+    </div>
+  </section>
+
+  <!-- ============================== 14 ROBUSTNESS ============================== -->
+  <section class="section" id="s14">
+    <div class="section-head"><span class="section-num">14</span><h2>Robustness &amp; construct validity</h2></div>
+    <p class="lede">The question a careful reviewer asks first: is this model actually detecting a
+      talk&ndash;walk gap, or is it secretly just a "big company" or "wordy filer" detector wearing a more
+      interesting label?</p>
+
+    <div class="prose">
+      <p>The same unconstrained-XGBoost specification was retrained against <strong>six different targets</strong>
+        &mdash; high talk alone, low walk alone, the main DECOUPLED label, a size-adjusted version, and the
+        label at the top-10% and top-30% thresholds &mdash; under <strong>three feature sets</strong>: all 22
+        features, all features except firm size, and a text-only set (linguistic + consistency features
+        alone). Eighteen cells in total:</p>
+    </div>
+
+    <div class="table-wrap"><table>
+      <thead><tr><th class="lbl">Target</th><th class="lbl">Feature set</th><th class="num">AUC</th></tr></thead>
+      <tbody>
+        <tr><td class="lbl">TALK_HIGH (sounds green)</td><td class="lbl">all features</td><td class="num">0.728</td></tr>
+        <tr><td class="lbl">TALK_HIGH</td><td class="lbl">text only</td><td class="num sig">0.734</td></tr>
+        <tr><td class="lbl">WALK_LOW (poor performance)</td><td class="lbl">all features</td><td class="num">0.668</td></tr>
+        <tr><td class="lbl">WALK_LOW</td><td class="lbl">text only</td><td class="num neg">0.532</td></tr>
+        <tr class="hl"><td class="lbl">DECOUPLED (GRS label)</td><td class="lbl">all features</td><td class="num sig">0.695</td></tr>
+        <tr><td class="lbl">DECOUPLED</td><td class="lbl">no size control</td><td class="num">0.691</td></tr>
+        <tr><td class="lbl">DECOUPLED</td><td class="lbl">text only</td><td class="num">0.664</td></tr>
+        <tr><td class="lbl">DECOUPLED_SA (size-adjusted walk)</td><td class="lbl">all features</td><td class="num">0.681</td></tr>
+        <tr><td class="lbl">DECOUPLED, top-10%</td><td class="lbl">all features</td><td class="num">0.717</td></tr>
+        <tr><td class="lbl">DECOUPLED, top-30%</td><td class="lbl">all features</td><td class="num">0.701</td></tr>
+      </tbody>
+    </table></div>
+    <div class="table-cap">Table 21 (selected rows; full 18-cell grid in <span class="mono">outputs/robustness.json</span>).</div>
+
+    <div class="callout good">
+      <div class="c-label">What this rules out</div>
+      <p>Text alone predicts how green a filing <em>sounds</em> well (AUC 0.734) but says almost nothing
+        about how green its numbers <em>are</em> (AUC 0.532, barely above chance). The model links the two
+        through <strong>data-integrity features</strong> (chiefly intensity mismatch), not through language
+        volume alone &mdash; ruling out the simplest failure mode, where a "wordiness detector" masquerades
+        as a greenwashing detector. Results are stable to a size-adjusted performance benchmark (Jaccard
+        overlap of flagged filings <strong>0.85</strong> between the two label definitions; the size-decile
+        peer-demeaning reduces the correlation between firm size and the adjusted WALK score to
+        &rho;&nbsp;=&nbsp;&minus;0.007), to dropping the size control entirely, and to moving the label
+        threshold to the top 10% or top 30%.</p>
+    </div>
+
+    <p class="prose" style="max-width:700px">Re-running the univariate analysis of &sect;10 against the
+      size-adjusted label reproduces the same directions: puffery (&delta;&nbsp;=&nbsp;+0.120), ClimateBERT
+      specificity (+0.098) and vagueness (+0.069) remain the strongest positive separators; verbatim
+      carry-over (&minus;0.116) and intensity mismatch (&minus;0.099) remain the strongest negative ones
+      &mdash; the finding is not an artefact of the particular size adjustment chosen.</p>
+  </section>
+
+  <!-- ============================== 15 AGENTIC PIPELINE ============================== -->
+  <section class="section" id="s15">
+    <div class="section-head"><span class="section-num">15</span><h2>The agentic triage pipeline</h2></div>
+    <p class="lede">Where a language model is finally allowed to write prose &mdash; strictly bounded to two
+      roles, with a deterministic control that rejects anything it invents.</p>
+
+    <div class="flow">
+      <div class="flow-step"><div class="fs-role">Role 1</div><div class="fs-name">Extractor</div><div class="fs-who">LLM or rules &middot; fixed JSON schema only</div></div>
+      <div class="flow-arrow">&rarr;</div>
+      <div class="flow-step"><div class="fs-role">Role 2</div><div class="fs-name">Verifier</div><div class="fs-who">Deterministic Python &middot; no LLM</div></div>
+      <div class="flow-arrow">&rarr;</div>
+      <div class="flow-step"><div class="fs-role">Role 3</div><div class="fs-name">Scorer</div><div class="fs-who">Saved XGBoost model &middot; never the LLM</div></div>
+      <div class="flow-arrow">&rarr;</div>
+      <div class="flow-step"><div class="fs-role">Role 4</div><div class="fs-name">Explainer</div><div class="fs-who">LLM with 4 read-only tools</div></div>
+      <div class="flow-arrow">&rarr;</div>
+      <div class="flow-step"><div class="fs-role">Role 5</div><div class="fs-name">Grounding guard</div><div class="fs-who">Rules &middot; rejects &amp; falls back</div></div>
+    </div>
+
+    <div class="prose">
+      <p>This structure is a direct response to SEBI's 2025 consultation paper naming explainability,
+        accountability and auditability as the core governance requirements for AI/ML in securities markets.
+        <strong>The LLM never produces or adjusts the score</strong> at any point; its two permitted roles
+        are narrow and schema-bound &mdash; tagging a claim against a fixed BRSR Core attribute/NGRBC
+        principle enum (Extractor), and turning already-computed SHAP evidence into cited prose
+        (Explainer). Every memo, regardless of which role produced it, passes through a
+        <strong>rule-based grounding guard</strong> that rejects the memo if it contains a number absent
+        from the evidence pack (beyond a 0.006-absolute/0.3%-relative rounding tolerance), cites an evidence
+        ID that doesn't exist, or uses determination language ("is greenwashing", "fraudulent"). A failing
+        memo is discarded and replaced by a deterministic template &mdash; and both the failure and the
+        replacement are written into a hash-stamped audit trail alongside every memo.</p>
+    </div>
+
+    <h3>Worked example &mdash; the same filing, two ways</h3>
+    <div class="two-col">
+      <div class="memo-card">
+        <h4>Template memo (offline mode)</h4>
+        <div class="memo-meta">PCBL Chemical Limited &middot; FY2025-26 &middot; GRS 100/100, Critical</div>
+        <ul>
+          <li><span class="id">S1</span> hedge_density = 0.141, 45th percentile in sector (SHAP +0.949)</li>
+          <li><span class="id">S2</span> intensity_mismatch = 0.0, 10th percentile (SHAP +0.935)</li>
+          <li><span class="id">S3</span> baseline_share = 0.03, 85th percentile (SHAP +0.403)</li>
+        </ul>
+        <p class="small">Reads as a list of data points &mdash; accurate, auditable, but requires the
+          reader to synthesise the story.</p>
+      </div>
+      <div class="memo-card">
+        <h4>Claude-authored memo (same evidence, same guard)</h4>
+        <div class="memo-meta">Same filing &middot; run via <span class="mono">09b_llm_memo.py</span></div>
+        <ul>
+          <li>"Emission intensity is 181.9 tCO&#8322;e/&#8377;cr vs. a sector median of 24.9 <span class="id">K1</span>; the year-on-year change is +0.12 log points while the sector median <em>fell</em> <span class="id">K2</span>."</li>
+          <li>"None of the eight surfaced claims carries a number, baseline or deadline <span class="id">S4, C3, C7, C8</span>."</li>
+          <li>"The largest prior-year restatement is 3.72 log points against a sector median of 0.0 <span class="id">K6</span>."</li>
+        </ul>
+        <p class="small">Combines KPI and claim evidence into one auditor-facing narrative &mdash; still
+          citing only evidence IDs, still guard-checked.</p>
+      </div>
+    </div>
+
+    <div class="callout risk">
+      <div class="c-label">A guard bug this exercise found and fixed</div>
+      <p>The grounding guard's numeric tolerance was originally 0.051 absolute &mdash; loose enough that a
+        deliberately tampered memo stating "hedging density is 0.15" (true value 0.141) passed a
+        negative-control test <strong>undetected</strong>. The tolerance was tightened to 0.006
+        absolute/0.3% relative (wide enough for legitimate two-decimal rounding, nothing wider) and
+        re-verified against seven cases &mdash; invented numbers, wrong KPI values, fabricated citations,
+        determination language, the original near-miss, and two legitimate-rounding cases that must still
+        pass &mdash; plus every existing memo, before being accepted. This is disclosed here for the same
+        reason the turnover-unit finding in &sect;05 is: a control is only worth reporting once it has been
+        adversarially tested, not merely described.</p>
+    </div>
+
+    <p class="prose" style="max-width:700px">The unattended API path (<span class="mono">--mode llm</span>)
+      requires credentials not available in this environment and was exercised as a human-in-the-loop
+      substitute rather than a batch run; this is disclosed in the memo's own audit trail
+      (<span class="mono">mode_used</span>), not glossed over.</p>
+  </section>
+
+  <!-- ============================== 16 LIMITATIONS ============================== -->
+  <section class="section" id="s16">
+    <div class="section-head"><span class="section-num">16</span><h2>Limitations</h2></div>
+    <p class="lede">Stated on the record, not buried &mdash; several of these bound what can be claimed about the GRS.</p>
+    <div class="prose">
+      <ol>
+        <li><strong>No human-coded ground truth exists for BRSR.</strong> The label is a data-derived
+          talk&ndash;walk gap, not an adjudicated finding. A double-coded human validation sample
+          (~150 filings, inter-coder &kappa;) is the natural next step and is not yet done.</li>
+        <li><strong>Measurability bias</strong> (&sect;10): WALK can only use KPIs a firm actually reports;
+          fuller reporters are measured on more dimensions, mechanically raising their apparent gap.</li>
+        <li><strong>Intensity per &#8377; turnover</strong> mixes price and volume effects; physical-output
+          intensities are not consistently tagged across filers to serve as an alternative.</li>
+        <li><strong>Claim-detector recall is 0.58</strong> at the operating threshold &mdash; claim counts
+          throughout this report are conservative lower bounds, not a full census.</li>
+        <li><strong>Only the latest version of each filing is visible</strong> to the NSE API; prior
+          revisions are not retrievable, so the <span class="mono">revised</span> flag counts submissions,
+          not what changed between them.</li>
+        <li><strong>Standalone vs. consolidated</strong> reporting boundaries are not always explicit in the
+          XBRL tagging.</li>
+        <li><strong>Gaming risk:</strong> publishing the specific lexical rules behind vagueness/specificity
+          invites rewording without substantive change; the feature set and model should be refreshed
+          periodically rather than treated as fixed.</li>
+        <li><strong>English-only NLP</strong>; mixed Hindi-English disclosure text is not handled.</li>
+        <li><strong>Moderate discrimination (AUC &asymp; 0.70).</strong> Adequate for ranking a review
+          queue; not adequate, and not offered, as grounds for an individual determination.</li>
+        <li><strong>No emissions forecast.</strong> As shown directly in &sect;12, the model predicts that
+          a disclosure gap persists, not that emissions will rise.</li>
+        <li><strong>Assurance data exist only from FY23-24</strong> onward; assurance features are
+          structurally missing for the first year in the panel.</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============================== 17 CORRECTIONS & REPRODUCIBILITY ============================== -->
+  <section class="section" id="s17">
+    <div class="section-head"><span class="section-num">17</span><h2>Corrections &amp; reproducibility</h2></div>
+    <p class="lede">Six issues were found and fixed during this analysis. Each materially changed a
+      reported number, and each is logged here rather than silently absorbed.</p>
+
+    <div class="table-wrap"><table>
+      <thead><tr><th class="lbl">#</th><th class="lbl">Issue</th><th class="lbl">Effect before fix</th><th class="lbl">Fix</th></tr></thead>
+      <tbody>
+        <tr><td class="num">1</td><td class="lbl">Turnover tagged in wrong unit scale (~10% of filings)</td><td class="lbl">Spurious size effect; early model AUC 0.78</td><td class="lbl">Reconciled against revenue fields + own-firm history; flagged as a feature</td></tr>
+        <tr><td class="num">2</td><td class="lbl">Quantity regex missed numbers immediately before "%"</td><td class="lbl">Specificity understated (7.8% vs. corrected 13.4%)</td><td class="lbl">Regex rewritten and unit-tested</td></tr>
+        <tr><td class="num">3</td><td class="lbl">Linear size adjustment over-corrected the robustness label</td><td class="lbl">Introduced a <em>positive</em> size correlation (+0.19)</td><td class="lbl">Non-parametric peer-decile demeaning (&rho; = &minus;0.007 after)</td></tr>
+        <tr><td class="num">4</td><td class="lbl">Sentiment model label order compared against wrong dataset order</td><td class="lbl">Reported accuracy 37% (near chance)</td><td class="lbl">Labels remapped per model config; corrected to 79.7%</td></tr>
+        <tr><td class="num">5</td><td class="lbl">Claim-contradiction check used only the absolute basis</td><td class="lbl">33% of checkable claims flagged "contradicted"</td><td class="lbl">Requires both absolute <em>and</em> intensity basis to agree &rarr; 22%</td></tr>
+        <tr><td class="num">6</td><td class="lbl">Agentic guard's numeric tolerance too loose (0.051 absolute)</td><td class="lbl">A tampered memo with a wrong value passed a negative-control test</td><td class="lbl">Tightened to 0.006/0.3%; re-verified against 7 tamper/rounding cases</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>How to reproduce every number in this report</h3>
+    <div class="prose">
+      <p>The full script-by-script execution record &mdash; which file was run, on what input, with what
+        parameters, producing what output &mdash; is in the companion <span class="mono">METHODOLOGY.md</span>.
+        In short: ten scripts in <span class="mono">src/</span>, run in numeric order, each checkpointing to
+        <span class="mono">data/interim/</span> or <span class="mono">data/processed/</span>, on a Python
+        3.13 environment (pandas, scikit-learn, statsmodels, linearmodels, xgboost, shap, interpret,
+        transformers, sentence-transformers). Every figure in this report is a PNG written by
+        <span class="mono">src/07_statistics.py</span> or <span class="mono">src/08_model_xai.py</span>;
+        every table traces to a CSV in <span class="mono">outputs/tables/</span>; every scalar traces to
+        <span class="mono">outputs/key_numbers.json</span>, <span class="mono">model_metrics.json</span> or
+        <span class="mono">robustness.json</span>.</p>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p>Prepared from public NSE BRSR XBRL filings, FY2022-23&ndash;FY2025-26. No proprietary ESG rating was
+      used at any stage. Theoretical foundations: Delmas &amp; Burbano (2011) on greenwashing as decoupling;
+      Cho, Roberts &amp; Patten (2010) on disclosure-language obfuscation; Bingler, Kraus, Leippold &amp;
+      Webersinke (2022) and Stammbach et al. (2023) for the ClimateBERT family; Zeng, Wang &amp; Zeng (2025)
+      for ML-based ESG greenwashing prediction; SEBI (2025) consultation paper on AI/ML governance in
+      Indian securities markets.</p>
+  </footer>
+
+</div>
+</div>
