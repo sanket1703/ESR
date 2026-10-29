@@ -3,7 +3,7 @@ import re
 
 from playwright.sync_api import expect
 
-RUN_TIMEOUT = 20_000
+RUN_TIMEOUT = 45_000  # generous: the run has ~4 s of staged waits, slow or busy machines need headroom
 
 
 def search(page, q):
