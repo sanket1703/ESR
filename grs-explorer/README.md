@@ -66,9 +66,10 @@ itself is duplicated or modified here.
 
 ```bash
 cd ..                      # repo root
-.venv/bin/python -m pip install -r grs-explorer/requirements.txt  # if not already installed
-.venv/bin/python grs-explorer/app.py
+python3 quickstart.py      # sets up .venv on first run, then starts the explorer
 ```
+
+For development, `.venv/bin/python grs-explorer/app.py` runs the same app in Flask debug mode with auto-reload.
 
 Then open http://127.0.0.1:5050.
 
@@ -76,9 +77,8 @@ Then open http://127.0.0.1:5050.
 
 ```bash
 cd grs-explorer
-../.venv/bin/python -m pip install pytest pytest-playwright   # once
-../.venv/bin/python -m playwright install chromium             # once
-../.venv/bin/python -m pytest                 # API + browser scenarios (~2 min)
+python3 ../quickstart.py --test               # one-time setup of test tools + full run
+../.venv/bin/python -m pytest                 # API + browser scenarios (~5 min)
 ../.venv/bin/python -m pytest -m slow         # also checks every company's JSON (~1 min)
 ../.venv/bin/python -m pytest tests/test_ui.py --headed   # watch the browser tests
 ```

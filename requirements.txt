@@ -1,0 +1,11 @@
+# GRS Explorer runtime — enough to browse the committed results (python quickstart.py)
+# Versions pinned to the environment the thesis results were produced with.
+flask==3.1.3
+werkzeug==3.1.8
+pandas==3.0.5
+pyarrow==25.0.1
+numpy==2.5.3
+xgboost==3.4.1
+pydantic==2.13.5
+requests==2.34.2
+anthropic==1.5.0

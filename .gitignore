@@ -8,8 +8,10 @@ __pycache__/
 # large or regenerable data (see README → Pipeline)
 # 4,723 NSE XBRL filings (~200 MB) — src/01_download_xbrl.py
 data/raw/xbrl/
-# parsed facts, sentences, embeddings (~210 MB) — src/02, src/04
-data/interim/
+# parsed facts, sentences, embeddings (~210 MB) — src/02, src/04 …
+data/interim/*
+# … except the claim sentences the GRS Explorer reads (16 MB)
+!data/interim/sentences.parquet
 # HuggingFace model cache (~1.3 GB) — downloaded automatically
 models/hf/
 

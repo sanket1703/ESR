@@ -1,0 +1,5 @@
+# Test suite (python quickstart.py --test)
+-r requirements.txt
+pytest==9.1.1
+playwright==1.64.1
+pytest-playwright==0.10.0

@@ -21,7 +21,7 @@ import numpy as np
 import pandas as pd
 import xgboost as xgb
 
-from common import FY_ORDER, INTERIM, PROCESSED, RE_ASPIRE, RE_HEDGE, RE_PUFF, ROOT
+from common import FY_ORDER, PROCESSED, RE_ASPIRE, RE_HEDGE, RE_PUFF, ROOT
 
 # ---------------------------------------------------------------- definitions shared with 08_model_xai.py
 PILLARS = {
