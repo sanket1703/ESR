@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: grs-explorer
+    runtime: python
+    plan: free
+    region: singapore
+    branch: deploy
+    buildCommand: pip install -r requirements.txt gunicorn
+    startCommand: gunicorn --chdir grs-explorer app:app --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 180
+    healthCheckPath: /api/coverage
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.7

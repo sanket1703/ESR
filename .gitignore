@@ -12,6 +12,10 @@ data/raw/xbrl/
 data/interim/*
 # … except the claim sentences the GRS Explorer reads (16 MB)
 !data/interim/sentences.parquet
+# … and the index holding each filing's PDF link
+!data/interim/filing_index.csv
+# filing PDFs, downloaded on demand by the explorer
+data/raw/pdf/
 # HuggingFace model cache (~1.3 GB) — downloaded automatically
 models/hf/
 

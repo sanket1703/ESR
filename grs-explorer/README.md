@@ -24,6 +24,7 @@ BRSR filing set and get its full explainable analysis:
 | View | What it answers |
 |---|---|
 | **Company** (`#SYMBOL`, `#SYMBOL/FY2023-24`) | Full report for any filing year: red-flag checklist, GRS trend, sector rank, talk-vs-walk, risk-by-pillar trend, *why did the score change* (year-over-year SHAP attribution), SHAP waterfall, every feature, KPI benchmarks, auditor memo |
+| ↳ **Filing** tab | The company's own BRSR PDF with claims and reported figures highlighted in place; hover for what was detected, the previous-year value and the related model inputs |
 | ↳ **Performance** tab | Emissions / energy / water / waste as filed, intensities vs. sector median, restatement check (prior year as filed vs. as restated), data-integrity table |
 | ↳ **Claims** tab | Every environmental claim with hedge / puffery / aspiration words highlighted, flags for sentences copied from last year or shared boilerplate, filters and search |
 | ↳ **Peers** tab | Same-sector peers matched by *balanced* (size + NIC industry + footprint), size, industry, environmental footprint, or disclosure style — each peer says why it matched; pillar radar, GRS comparison, side-by-side table |
@@ -126,6 +127,14 @@ done
 
 Then press **Refresh** in the explorer and open **Changes** to see every score the fix moved. `RESULTS.md` is
 hand-written: compare `outputs/model_metrics.json` / `key_numbers.json` with the backup before updating it.
+
+## Filing PDFs
+
+The Filing tab downloads a filing's PDF from NSE the first time it is opened (needs a network connection) and
+caches it in `data/raw/pdf/`. Open your demo companies once beforehand to use them offline. Sentences are
+matched to the PDF's text layer and figures by value; anything unmatched is listed as not located, and scanned
+PDFs without text cannot be highlighted. Reported figures also need `data/interim/facts.parquet` (stage 02),
+which is not committed, so a fresh clone highlights claims only.
 
 ## Data freshness
 

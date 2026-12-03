@@ -130,6 +130,7 @@
 
       <div class="report-tabs" id="report-tabs" role="tablist">
         <button type="button" class="tab-btn is-active" data-tab="overview" role="tab">Overview</button>
+        <button type="button" class="tab-btn" data-tab="filing" role="tab">Filing</button>
         <button type="button" class="tab-btn" data-tab="drivers" role="tab">Risk Drivers <span class="tab-count" id="tab-count-drivers"></span></button>
         <button type="button" class="tab-btn" data-tab="performance" role="tab">Performance</button>
         <button type="button" class="tab-btn" data-tab="claims" role="tab">Claims &amp; Language <span class="tab-count" id="tab-count-claims"></span></button>
@@ -366,6 +367,27 @@
           <p class="muted small">Moves are scored live by the same model. The simulated GRS is re-ranked against every filing in the
             same year. A planning aid, not a guarantee: real changes move several inputs at once.</p>
           <div class="whatif-grid" id="wi-controls"></div>
+        </div>
+      </div>
+
+      <div class="tab-panel" data-panel="filing" hidden>
+        <p class="lazy-state" data-lazy="filing" hidden></p>
+        <div id="filing-body" hidden>
+          <div class="card filing-bar">
+            <p class="small" id="filing-summary"></p>
+            <div class="filing-legend" id="filing-legend"></div>
+            <p class="muted small">Hover or focus a highlight for details. SHAP values describe the whole filing's score, not that single sentence or number.
+              <a id="filing-source" target="_blank" rel="noopener">Open the original PDF on NSE</a></p>
+          </div>
+          <div class="filing-layout">
+            <div class="filing-pages" id="filing-pages"></div>
+            <aside class="card filing-side">
+              <p class="card-eyebrow">Highlights</p>
+              <ol class="filing-list" id="filing-list"></ol>
+              <details id="filing-missing-box"><summary id="filing-missing-title"></summary><ul class="filing-list" id="filing-missing"></ul></details>
+            </aside>
+          </div>
+          <div class="filing-tip" id="filing-tip" role="tooltip" hidden></div>
         </div>
       </div>
 
@@ -622,5 +644,6 @@
   <script src="/static/js/main.js"></script>
   <script src="/static/js/company-extra.js"></script>
   <script src="/static/js/views.js"></script>
+  <script src="/static/js/filing.js"></script>
 </body>
 </html>

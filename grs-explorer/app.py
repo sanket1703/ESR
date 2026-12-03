@@ -20,7 +20,7 @@ import threading
 from pathlib import Path
 
 import pandas as pd
-from flask import Flask, jsonify, render_template, request
+from flask import Flask, Response, jsonify, render_template, request
 from flask.json.provider import DefaultJSONProvider
 from pydantic import ValidationError
 
@@ -32,6 +32,7 @@ import importlib
 pipeline = importlib.import_module("09_agentic_pipeline")  # module name starts with a digit
 
 import analytics  # noqa: E402
+import filing  # noqa: E402
 import history  # noqa: E402
 import llm_providers  # noqa: E402
 
@@ -273,6 +274,33 @@ def api_claims(symbol):
     if err:
         return err
     return jsonify(analytics.claims_explorer(store, symbol, fy))
+
+
+@app.get("/api/company/<symbol>/filing")
+def api_filing(symbol):
+    store = get_store()
+    fy, err = _focus(store, symbol)
+    if err:
+        return err
+    try:
+        return jsonify(filing.annotate(store, symbol, fy))
+    except filing.FilingUnavailable as e:
+        return jsonify({"error": str(e)}), 404
+
+
+@app.get("/api/company/<symbol>/filing/page/<int:number>")
+def api_filing_page(symbol, number):
+    store = get_store()
+    fy, err = _focus(store, symbol)  # also guarantees symbol and fy are known values before touching disk
+    if err:
+        return err
+    try:
+        png = filing.page_png(symbol, fy, number)
+    except filing.FilingUnavailable as e:
+        return jsonify({"error": str(e)}), 404
+    except IndexError:
+        return jsonify({"error": "No such page"}), 404
+    return Response(png, mimetype="image/png", headers={"Cache-Control": "private, max-age=3600"})
 
 
 @app.get("/api/company/<symbol>/whatif")

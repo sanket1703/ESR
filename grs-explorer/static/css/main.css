@@ -700,3 +700,44 @@ label.wi-label input { margin-top: 3px; width: 16px; height: 16px; accent-color:
   .drift-pickers .fy-picker { flex: 1 1 100%; }
   .drift-pickers select { flex: 1; width: 100%; max-width: none; }
 }
+
+/* ---------- filing viewer ---------- */
+.filing-bar { margin-bottom: 16px; }
+.filing-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 10px 0; font-size: 0.82rem; }
+.filing-legend label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+.filing-layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 16px; align-items: start; }
+.filing-side { position: sticky; top: 72px; max-height: calc(100vh - 90px); overflow: auto; min-width: 0; }
+.filing-list { list-style: none; margin: 0; padding: 0; }
+.filing-list li[hidden] { display: none; }
+.filing-list button { display: flex; gap: 8px; align-items: baseline; width: 100%; text-align: left; background: none; border: none;
+  border-bottom: 1px solid var(--border); padding: 8px 2px; color: var(--text); font: inherit; font-size: 0.8rem; cursor: pointer; }
+.filing-list button span.muted { display: block; overflow-wrap: anywhere; }
+#filing-missing-box summary { cursor: pointer; font-size: 0.82rem; margin-top: 12px; }
+.filing-all { display: block; margin-bottom: 10px; }
+.filing-page { margin: 0 0 18px; }
+.filing-pages.only-marked .filing-page.is-plain { display: none; }
+.filing-sheet { position: relative; width: 100%; background: #fff; border: 1px solid var(--border); box-shadow: var(--shadow-md); }
+.filing-sheet img { display: block; width: 100%; height: 100%; }
+.filing-page figcaption { text-align: center; font-size: 0.72rem; color: var(--text-faint); margin-top: 4px; }
+/* highlight colours sit on the white PDF page in both themes */
+.hl-contradicted { --hl: 209, 69, 61; }
+.hl-weak { --hl: 214, 138, 0; }
+.hl-claim { --hl: 15, 157, 110; }
+.hl-figure { --hl: 42, 120, 214; }
+.hl { position: absolute; padding: 0; margin: 0; border: none; border-bottom: 2px solid rgb(var(--hl)); border-radius: 2px;
+  background: rgba(var(--hl), 0.22); mix-blend-mode: multiply; cursor: help; scroll-margin: 120px; }
+.hl[hidden] { display: none; }
+.hl.is-on { background: rgba(var(--hl), 0.45); outline: 2px solid rgb(var(--hl)); }
+.swatch.hl-contradicted, .swatch.hl-weak, .swatch.hl-claim, .swatch.hl-figure {
+  display: inline-block; flex: none; width: 10px; height: 10px; border-radius: 2px; background: rgb(var(--hl)); }
+.filing-tip { position: fixed; z-index: 60; width: min(360px, calc(100vw - 16px)); max-height: 70vh; overflow: auto; pointer-events: none;
+  background: var(--surface); color: var(--text); border: 1px solid var(--border-strong); border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg); padding: 12px 14px; font-size: 0.8rem; }
+.filing-tip[hidden] { display: none; }
+.filing-tip p { margin: 0 0 6px; }
+.filing-tip ul { margin: 0 0 6px; padding-left: 16px; }
+.filing-tip .tip-title { display: flex; gap: 6px; align-items: center; font-weight: 700; }
+.filing-tip .tip-quote { color: var(--text-muted); max-height: 7.5em; overflow: hidden; }
+.filing-tip .tip-head { font-weight: 600; margin-top: 8px; }
+.filing-tip .tip-raise { color: var(--raise); } .filing-tip .tip-lower { color: var(--lower); }
+@media (max-width: 900px) { .filing-layout { grid-template-columns: minmax(0, 1fr); } .filing-side { position: static; max-height: 320px; order: -1; } }
