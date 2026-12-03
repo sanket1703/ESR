@@ -5,6 +5,7 @@ here is found by matching XBRL text and numbers against the PDF's text layer, so
 matched is reported as such rather than guessed.
 """
 import io
+import json
 import logging
 import re
 import threading
@@ -324,6 +325,11 @@ def facts_for(symbol, fy):
 
 # ---------------------------------------------------------------- public API
 def annotate(store, symbol, fy):
+    # Highlights computed ahead of time, for hosts too small to read a large PDF's text layer.
+    # Delete these files whenever the scores or the PDFs change.
+    ready = PDF_DIR / f"{symbol}_{fy}.json"
+    if ready.exists():
+        return json.loads(ready.read_text())
     path = pdf_path(symbol, fy)
     try:
         pages = _read(str(path))
