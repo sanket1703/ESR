@@ -43,6 +43,7 @@ function renderFiling(f, c) {
   const all = [...f.highlights, ...f.missing];
   filingState.byId = new Map(all.map((h) => [h.id, h]));
   $('filing-body').hidden = false;
+  $('filing-fallback').hidden = true; // the filing bar has its own link
   $('filing-source').href = f.source_url;
   $('filing-summary').textContent = `${c.company}, ${f.fy}: ${f.highlights.length} of ${all.length} items from the analysis `
     + `located in the ${f.pages.length}-page PDF.${f.figures_available ? '' : ' Reported figures need data/interim/facts.parquet (pipeline stage 02).'}`;
@@ -84,6 +85,9 @@ TAB_HOOKS.filing = (c) => {
   // clear the previous company's pages while this one loads
   if (lazy.key !== companyKey(c) || !lazy.data.filing) $('filing-body').hidden = true;
   hideFilingTip();
+  // offered while loading and after a failure, so the PDF stays reachable
+  $('filing-fallback').hidden = false;
+  $('filing-fallback').querySelector('a').href = apiUrl(c, 'filing/source');
   loadLazy('filing', apiUrl(c, 'filing'), renderFiling);
 };
 

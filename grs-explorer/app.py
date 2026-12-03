@@ -18,9 +18,10 @@ import os
 import sys
 import threading
 from pathlib import Path
+from urllib.parse import urlparse
 
 import pandas as pd
-from flask import Flask, Response, jsonify, render_template, request
+from flask import Flask, Response, jsonify, redirect, render_template, request
 from flask.json.provider import DefaultJSONProvider
 from pydantic import ValidationError
 
@@ -286,6 +287,23 @@ def api_filing(symbol):
         return jsonify(filing.annotate(store, symbol, fy))
     except filing.FilingUnavailable as e:
         return jsonify({"error": str(e)}), 404
+
+
+@app.get("/api/company/<symbol>/filing/source")
+def api_filing_source(symbol):
+    """Send the browser straight to NSE, for when the server itself cannot load the PDF."""
+    store = get_store()
+    fy, err = _focus(store, symbol)
+    if err:
+        return err
+    try:
+        url = filing.pdf_url(symbol, fy)
+    except filing.FilingUnavailable as e:
+        return jsonify({"error": str(e)}), 404
+    parts = urlparse(url)
+    if parts.scheme != "https" or parts.hostname not in filing.ALLOWED_HOSTS:
+        return jsonify({"error": "The filing's PDF link does not point to NSE."}), 404
+    return redirect(url)
 
 
 @app.get("/api/company/<symbol>/filing/page/<int:number>")

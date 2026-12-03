@@ -5,6 +5,7 @@ here is found by matching XBRL text and numbers against the PDF's text layer, so
 matched is reported as such rather than guessed.
 """
 import io
+import logging
 import re
 import threading
 from functools import lru_cache
@@ -22,6 +23,9 @@ PDF_DIR = ROOT / "data" / "raw" / "pdf"
 ALLOWED_HOSTS = {"nsearchives.nseindia.com", "archives.nseindia.com"}
 MAX_BYTES = 80 * 1024 * 1024
 _PDFIUM = threading.RLock()  # PDFium is not thread-safe
+
+
+log = logging.getLogger(__name__)
 
 
 class FilingUnavailable(Exception):
@@ -55,6 +59,8 @@ def pdf_path(symbol, fy):
                 if len(data) > MAX_BYTES:
                     raise FilingUnavailable("The PDF is too large to load.")
     except requests.RequestException as e:
+        status = getattr(e.response, "status_code", None)
+        log.warning("PDF download failed: %s status=%s url=%s", type(e).__name__, status, url)
         raise FilingUnavailable(f"Could not download the PDF from NSE ({type(e).__name__}).") from e
     if not data.startswith(b"%PDF"):
         raise FilingUnavailable("NSE did not return a PDF for this link.")

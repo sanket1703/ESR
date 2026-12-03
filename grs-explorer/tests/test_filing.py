@@ -53,3 +53,12 @@ def test_neighbouring_sideways_lines_stay_separate():
     column = lambda x: [(x, 0.5 - 0.005 * i, x + 0.018, 0.505 - 0.005 * i) for i in range(20)]  # reads upwards
     rects = filing._line_rects(column(0.56) + column(0.58))
     assert len(rects) == 2 and all(r[2] - r[0] < 0.019 for r in rects)
+
+
+def test_source_redirects_only_to_nse(client, samples, monkeypatch):
+    url = f"/api/company/{samples['multi_year']}/filing/source"
+    monkeypatch.setattr(filing, "pdf_url", lambda s, f: "https://nsearchives.nseindia.com/corporate/x.pdf")
+    r = client.get(url)
+    assert r.status_code == 302 and r.headers["Location"].startswith("https://nsearchives.nseindia.com/")
+    monkeypatch.setattr(filing, "pdf_url", lambda s, f: "https://example.com/x.pdf")
+    assert client.get(url).status_code == 404
